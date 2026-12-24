@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/local/puzzle-review.js?v=7065218ba9"></script>
+<script src="/local/openings-es.js?v=41aed218d1"></script><script src="/local/themes.js?v=1cfad66a56"></script>
+<script src="/local/shim.js?v=4f9ab5a6f7" data-ns="puzzles" data-tool="puzzles"></script><script src="/local/dia.js?v=22490bbb8c"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactics puzzles · Blundertopia</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cj-bg);color:var(--cj-ink);font:16px/1.5 DM,system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.hero{padding:20px 0 8px}
+h1{margin:6px 0 4px}
+.sub{color:var(--cj-mute);margin:0;max-width:66ch}
+main{padding:18px 0 60px}
+.stage{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){.stage{grid-template-columns:minmax(0,1fr)}}
+.bwrap{position:relative;width:100%;aspect-ratio:1;user-select:none;touch-action:none}
+#board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.sq{position:relative;background:var(--sqL,#e2decb)}
+.sq.d{background:var(--sqD,#809a8d)}
+.sq.last::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--ultc) 62%,transparent)}
+.sq.sel::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--sele) 78%,transparent)}
+.sq.wrong::after{content:"";position:absolute;inset:0;background:#d2502fa8}
+.sq.good::after{content:"";position:absolute;inset:0;background:#2aa58fb3}
+.sq.dot::before{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:#0003;z-index:2}
+.sq.cap::before{content:"";position:absolute;inset:4%;border-radius:50%;border:5px solid #0003;z-index:2}
+.sq .co{position:absolute;font-size:11px;font-weight:600;line-height:1;z-index:1;pointer-events:none;color:var(--sqD,#809a8d)}
+.sq.d .co{color:var(--sqL,#e2decb)}
+.sq .co.f{right:3px;bottom:3px}.sq .co.r{left:3px;top:3px}
+.pc{position:absolute;inset:0;background-size:100% 100%;z-index:3;cursor:grab}
+.promo{position:absolute;inset:0;z-index:8;background:#0009;display:flex;align-items:center;justify-content:center;gap:8px}
+.promo button{width:20%;aspect-ratio:1;border:0;background:#e2decb center/90% no-repeat;cursor:pointer;position:relative}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--cj-panel);border:1px solid var(--cj-line);padding:16px 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg{font-size:19px;font-weight:600;min-height:1.6em;margin:0}
+.msg.ok{color:var(--good,#6eb4a4)}.msg.bad{color:var(--bad,#d26f55)}
+.kpis{display:flex;gap:26px;flex-wrap:wrap}
+.kpi b{display:block;font:500 28px/1.1 News,Georgia,serif}
+.kpi small{color:var(--cj-mute)}
+button.b{min-height:44px;padding:0 14px;border:1px solid var(--cj-line2);background:transparent;cursor:pointer}
+button.b:hover{border-color:var(--cj-acc)}
+button.b[disabled]{opacity:.45;cursor:default}
+button.pri{background:var(--cj-acc);color:var(--cj-acc-ink);border-color:var(--cj-acc)}
+label.l{display:grid;gap:4px;font-size:14px;color:var(--cj-mute)}
+select{min-height:44px;background:var(--cj-panel2);border:1px solid var(--cj-line2);padding:0 10px;width:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{border:1px solid var(--cj-line2);padding:2px 8px;font-size:14px}
+.small{font-size:14px;color:var(--cj-mute)}
+.list{display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none}
+.list li a{color:var(--cj-ink,inherit);text-decoration:underline;text-underline-offset:3px}
+.list li{display:grid;grid-template-columns:1fr auto auto;gap:12px;font-size:15px;border-top:1px solid var(--cj-line);padding:5px 0}
+.list li span:not(:first-child){color:var(--cj-mute);text-align:right}
+.seg{display:flex;gap:0;border:1px solid var(--cj-line2);width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:0 14px;border:0;background:transparent;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cj-acc-soft);box-shadow:inset 0 -2px 0 var(--cj-acc)}
+</style>
+<script src="/shared/chess.js?v=25316928fc"></script>
+<script src="/sound.js?v=81580a76b1" data-tool="puzzles"></script>
+<script src="/board.js?v=53954f14a2"></script>
+<link rel="stylesheet" href="/local/v2.css?v=b11b5b1628"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=0708f8902a"></script><script defer src="/local/v2.js?v=e700309859"></script>
+<link rel="stylesheet" href="practice.css?v=1f54527f01">
+</head>
+<body data-studio="puzzles">
+<header class="hero"><div class="in">
+ <h1>Tactics puzzles</h1>
+</div></header>
+<main><div class="in stage">
+ <div>
+  <div class="bwrap" id="bwrap"><div id="board" aria-label="Board"></div></div>
+ </div>
+ <div class="side">
+  <div class="card">
+   <div class="seg" role="group" aria-label="Mode"><button id="mNormal" aria-pressed="true">Practice</button><button id="mStreak" aria-pressed="false">Streak</button></div>
+   <div class="row" style="margin-top:12px;align-items:end">
+    <label class="l" style="flex:1 1 220px">Theme or opening<select id="pick"></select></label>
+   </div>
+   <button id="reviewDue" class="b" hidden style="margin-top:12px" title="Review of mistakes after 1, 3 and 7 days"></button>
+   <p class="msg" id="msg" style="margin-top:14px"></p>
+   <p class="small" id="info" style="margin:2px 0 0"></p>
+   <div class="row" style="margin-top:12px">
+    <button class="b" id="bHint">Hint</button><button class="b" id="bShow">Show solution</button><button class="b pri" id="bNext">Next</button>
+   </div>
+   <div id="after" hidden><div class="tags" id="tags"></div><p class="small" style="margin:8px 0 0" id="link"></p><p class="small" id="invita" hidden style="margin:8px 0 0">These puzzles are general. Connect your Lichess or Chess.com account and every day you will get puzzles personalized to your mistakes. <a href="/connect/">Connect account</a></p></div>
+  </div>
+  <div class="card">
+   <div class="kpis">
+    <div class="kpi"><b id="kRating">—</b><small>Local level</small></div>
+    <div class="kpi"><b id="kToday">0</b><small>Today</small></div>
+    <div class="kpi"><b id="kStreak">0</b><small id="kStreakL">Best streak</small></div>
+   </div>
+   <details class="ratingInfo"><summary>How the level is calculated</summary><p class="small">You start at 1500. Each attempt adjusts your level and the difficulty of the next exercises. This number is independent of your Lichess rating.</p></details>
+  </div>
+  <div class="card">
+   <div class="themesTitle"><h3>Your themes</h3>
+    <select id="themeOrder" aria-label="Theme order">
+     <option value="mine">Most frequent</option><option value="hard">Lowest success</option><option value="played">Most practiced</option>
+    </select></div>
+   <p class="small" id="themeHint">Choose a theme to practice it. The frequency comes from Fix your moves.</p>
+   <div class="themeColumns"><span>Theme</span><span>Mistakes</span><span>Correct</span></div>
+   <ul class="list" id="themeList"></ul>
+   <button type="button" id="allThemes" aria-expanded="false">See all themes</button>
+  </div>
+ </div>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const FILES='abcdefgh';
+// Nombres en español: los mismos que Corregir jugadas.
+const TN=window.journeyThemes.names;
+const HIDE=new Set(['short','long','veryLong','oneMove','advantage','crushing','equality','master','masterVsMaster','superGM']);
+const ON=s=>openingEs(s.replace(/_/g,' '));
+
+let D=null, db=null, moveTimer=null, byId=new Map();
+const store={rating:1500,rd:350,log:[],best:0,theme:{}};
+let cur=null, game=null, step=0, orient='w', sel=null, lastMv=null, wrongSq=null, goodSq=null, hintSq=null, state='idle', failed=false, mode='normal', streak=0;
+const board=$('board');
+
+function sqName(i){const r=Math.floor(i/8),c=i%8;return orient==='w'?FILES[c]+(8-r):FILES[7-c]+(r+1)}
+function draw(){
+ const legal=sel?game.moves({square:sel,verbose:true}):[];
+ let h='';
+ for(let i=0;i<64;i++){
+  const s=sqName(i),f=s.charCodeAt(0)-97,rk=+s[1],dark=(f+rk)%2===1,p=game.get(s);
+  const cls=['sq'];if(dark)cls.push('d');
+  if(lastMv&&(lastMv.from===s||lastMv.to===s))cls.push('last');
+  if(sel===s||hintSq===s)cls.push('sel');if(wrongSq===s)cls.push('wrong');if(goodSq===s)cls.push('good');
+  if(legal.find(m=>m.to===s))cls.push(p?'cap':'dot');
+  let co='';if(i%8===0)co+=`<span class="co r">${s[1]}</span>`;if(i>=56)co+=`<span class="co f">${s[0]}</span>`;
+  h+=`<div class="${cls.join(' ')}" data-s="${s}">${co}${p?`<div class="pc burnett ${p.color}${p.type}"></div>`:''}</div>`;
+ }
+ CB.patch(board,h);
+}
+const canMove=()=>state==='solving'&&cur&&game.turn()===orient;
+CB.input(board,{
+ blocked:()=>state==='wait'?'Loading…':null,
+ canDrag:s=>{if(!canMove())return false;const p=game.get(s);return !!(p&&p.color===game.turn())},
+ isSel:s=>sel===s,
+ drop:(f,t)=>{if(canMove())attempt(f,t)},
+ tap:s=>{
+  if(!canMove())return;const p=game.get(s);
+  if(sel&&s!==sel&&(!p||p.color!==game.turn())){attempt(sel,s);return}
+  if(p&&p.color===game.turn()){sel=sel===s?null:s;hintSq=null;draw()}else{sel=null;draw()}
+ }
+});
+function needsPromo(f,t){const p=game.get(f);return p&&p.type==='p'&&(t[1]==='8'||t[1]==='1')}
+function askPromo(color){
+ return new Promise(res=>{
+  const box=document.createElement('div');box.className='promo';
+  box.addEventListener('cancel',()=>{box.remove();res(null)});
+  for(const k of ['q','r','b','n']){const b=document.createElement('button');b.className='promotionPiece '+color+k;b.setAttribute('aria-label',{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'}[k]);b.onclick=()=>{box.remove();res(k)};box.append(b)}
+  box.onclick=e=>{if(e.target===box){box.remove();res(null)}};
+  $('bwrap').append(box);
+ });
+}
+const ucim=u=>({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||undefined});
+async function attempt(f,t){
+ sel=null;hintSq=null;
+ let promo;if(needsPromo(f,t)){const position=cur;promo=await askPromo(game.turn());if(cur!==position||!canMove())return;if(!promo){draw();return}}
+ const want=cur.moves[step],u=f+t+(promo||'');
+ const test=new Chess(game.fen()),m=test.move({from:f,to:t,promotion:promo});
+ if(!m){draw();return}
+ window.ChessJourney?.moved();
+ // Como en Lichess: vale la jugada de la solución, o cualquier jugada que dé mate.
+ if(u===want||test.in_checkmate()){
+  game.move({from:f,to:t,promotion:promo});lastMv={from:f,to:t};goodSq=t;wrongSq=null;window.ChessSound&&ChessSound.move(m);
+  step++;draw();
+  if(step>=cur.moves.length||game.in_checkmate())return finish(!failed);
+  setMsg('Correct. Continue.','ok');state='wait';
+  moveTimer=setTimeout(()=>{reply();state='solving';setMsg('Your turn.','')},420);
+ }else{
+  window.ChessSound&&ChessSound.play('wrong');
+  wrongSq=t;lastMv={from:f,to:t};
+  const back=game.fen();game.move({from:f,to:t,promotion:promo});draw();
+  state='wait';
+  if(!failed){failed=true;score(false)}
+  moveTimer=setTimeout(()=>{game.load(back);wrongSq=null;lastMv=null;draw();state='solving';
+   setMsg(mode==='streak'?'Incorrect. Streak ended.':'Incorrect. Try another or see the solution.','bad');
+   if(mode==='streak'){showSolution()}},700);
+ }
+}
+function reply(){
+ const u=cur.moves[step];if(!u)return;
+ const m=game.move(ucim(u));lastMv={from:m.from,to:m.to};goodSq=null;window.ChessSound&&ChessSound.move(m);step++;draw();
+}
+function setMsg(t,c){const el=$('msg');el.textContent=t;el.className='msg'+(c?' '+c:'')}
+
+// ---------- elección ----------
+function pool(){
+ const v=$('pick').value;
+ if(v==='mine'){const top=mineTop();return !top.size?D.p:D.p.filter(p=>p[4].some(i=>top.has(i)))}
+ if(v.startsWith('o:')){const k=+v.slice(2);return D.p.filter(p=>p[5]===k)}
+ if(v.startsWith('t:')){const k=+v.slice(2);return D.p.filter(p=>p[4].includes(k))}
+ return D.p;
+}
+function mineTop(){
+ const ranked=Object.entries(D.mine).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t])=>D.themes.indexOf(t)).filter(i=>i>=0);
+ return new Set(ranked);
+}
+function next(){
+ if(!D)return;
+ const P=pool();if(!P.length){setMsg('There are no puzzles for this selection.','bad');return}
+ const recent=new Set(store.log.slice(-400).map(x=>x[0]));
+ const target=mode==='streak'?1200+streak*60:store.rating;
+ let cand=[];
+ for(let w=100;w<=800&&cand.length<15;w+=100)cand=P.filter(p=>Math.abs(p[3]-target)<=w&&!recent.has(p[0]));
+ if(!cand.length)cand=P.filter(p=>!recent.has(p[0]));
+ if(!cand.length)cand=P;
+ load(cand[Math.floor(Math.random()*cand.length)]);
+}
+function load(p){
+ $('bwrap').querySelector('.promo')?.dispatchEvent(new Event('cancel'));
+ clearTimeout(moveTimer);
+ cur={id:p[0],fen:p[1],moves:p[2].split(' '),rating:p[3],themes:p[4].map(i=>D.themes[i]),op:p[5]};
+ game=new Chess(cur.fen);orient=game.turn()==='w'?'b':'w';step=0;failed=false;sel=null;hintSq=null;goodSq=null;wrongSq=null;lastMv=null;
+ $('after').hidden=true;$('bShow').disabled=false;$('bHint').disabled=false;
+ state='wait';draw();renderReview();
+ setMsg('Opponent\'s move…','');
+ $('info').textContent='Puzzle rated '+cur.rating+' on Lichess · you play '+(orient==='w'?'White':'Black')+'.';
+ moveTimer=setTimeout(()=>{reply();state='solving';setMsg('Find the best move for '+(orient==='w'?'White':'Black')+'.','')},650);
+}
+function showSolution(){
+ if(!cur||state!=='solving')return;
+ if(!failed){failed=true;score(false)}
+ state='wait';
+ const run=()=>{if(step>=cur.moves.length){finish(false);return}reply();moveTimer=setTimeout(run,520)};
+ run();
+}
+function finish(ok){
+ state='done';
+ if(ok){score(true);setMsg(mode==='streak'?'Solved. Streak: '+streak+'.':'Solved','ok');window.ChessSound&&ChessSound.play('correct')}
+ else if(mode!=='streak')setMsg('This was the solution.','bad');
+ $('bShow').disabled=true;$('bHint').disabled=true;
+ $('tags').innerHTML=cur.themes.filter(t=>TN[t]&&!HIDE.has(t)).map(t=>`<span>${TN[t]}</span>`).join('')+(cur.op>=0?`<span>${ON(D.openings[cur.op])}</span>`:'');
+ $('link').innerHTML=`<a href="https://lichess.org/training/${encodeURIComponent(cur.id)}" target="_blank" rel="noopener">Open this puzzle on Lichess</a> (needs internet).`;
+ $('after').hidden=false;
+ if(mode==='streak'&&!ok){streak=0}
+ renderStats();
+}
+// Nivel local tipo Glicko simplificado: sube más al principio y se asienta con los puzzles.
+function score(ok){
+ const r=store.rating,k=Math.max(16,Math.min(80,store.rd/4));
+ const exp=1/(1+Math.pow(10,(cur.rating-r)/400));
+ store.rating=Math.round(r+k*((ok?1:0)-exp));
+ store.rd=Math.max(60,store.rd*0.97);
+ store.log.push([cur.id,ok?1:0,Date.now(),cur.rating]);if(store.log.length>3000)store.log=store.log.slice(-3000);
+ for(const t of cur.themes){const s=store.theme[t]=store.theme[t]||[0,0];s[0]++;if(ok)s[1]++}
+ if(mode==='streak'){if(ok){streak++;if(streak>store.best)store.best=streak}}
+ save();renderStats();
+}
+let saveT=null;
+function save(){
+ store.updated=Date.now();
+ try{localStorage.setItem('pz-progress',JSON.stringify(store))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(()=>{if(db)db.doc('progress/main').set(JSON.parse(JSON.stringify(store))).catch(()=>{})},800);
+}
+function renderReview(){
+ const button=$('reviewDue');
+ const due=window.puzzleReview(store.log,Date.now()).filter(id=>byId.has(id)&&id!==cur?.id);
+ button.hidden=mode!=='normal'||!due.length;
+ button.textContent='Review misses ('+due.length+')';
+ button.onclick=()=>{load(byId.get(due[0]));$('info').textContent='Review · '+$('info').textContent};
+}
+function renderStats(){
+ renderReview();
+ $('kRating').textContent=store.rating;
+ const day=journeyDay.key();
+ const today=store.log.filter(x=>journeyDay.key(x[2])===day);
+ $('kToday').textContent=today.length?today.filter(x=>x[1]).length+' / '+today.length:'0';
+ $('kStreak').textContent=mode==='streak'?streak:store.best;
+ $('kStreakL').textContent=mode==='streak'?'Current streak (best: '+store.best+')':'Best streak';
+ renderThemes();
+}
+function renderThemes(){
+ if(!D)return;
+ const order=$('themeOrder').value;
+ const rows=Object.entries(D.mine).filter(([t])=>window.journeyThemes.link(t)&&D.themes.includes(t))
+   .map(([t,n])=>{const [tries,ok]=store.theme[t]||[0,0];return {t,n,tries,ok,rate:tries?ok/tries:2}});
+ rows.sort((a,b)=>(order==='hard'?a.rate-b.rate:order==='played'?b.tries-a.tries:0)||b.n-a.n);
+ const expanded=$('allThemes').getAttribute('aria-expanded')==='true';
+ $('allThemes').hidden=rows.length<=8;
+ $('allThemes').textContent=expanded?'Show less':'See all '+rows.length+' themes';
+ $('themeList').innerHTML=rows.slice(0,expanded?rows.length:8).map(({t,n,tries,ok,rate})=>{
+  const active=$('pick').value==='t:'+D.themes.indexOf(t);
+  const result=tries?`${ok} of ${tries}<i style="--rate:${Math.round(rate*100)}%"></i>`:'No attempts';
+  return `<li><a href="${window.journeyThemes.link(t)}" ${active?'aria-current="true"':''}>${TN[t]} ↗</a><span>${n}</span><span>${result}</span></li>`;
+ }).join('');
+}
+function fillPick(){
+ const sel=$('pick');
+ const opt=(v,t)=>sel.add(new Option(t,v));
+ opt('mine',Object.keys(D.mine).length?'Your most frequent themes (mix)':'Mix of all themes');
+ const g1=document.createElement('optgroup');g1.label='Themes that appear in your mistakes';
+ const seen=new Set();
+ for(const [t] of Object.entries(D.mine).sort((a,b)=>b[1]-a[1])){const i=D.themes.indexOf(t);if(i<0||!TN[t])continue;seen.add(t);g1.append(new Option(TN[t]+' ('+D.mine[t]+')','t:'+i))}
+ sel.append(g1);
+ const g2=document.createElement('optgroup');g2.label='Other themes';
+ const tactical=window.journeyThemes.tactical;
+ for(const t of tactical){if(seen.has(t))continue;const i=D.themes.indexOf(t);if(i>=0)g2.append(new Option(TN[t],'t:'+i))}
+ sel.append(g2);
+ const g3=document.createElement('optgroup');g3.label='Openings you play';
+ D.openings.forEach((o,i)=>g3.append(new Option(ON(o),'o:'+i)));
+ sel.append(g3);
+ opt('all','All puzzles');
+ const requested=window.journeyThemes.requested(location.search,D);
+ if(requested && [...sel.options].some(o=>o.value===requested)){
+   sel.value=requested;
+   return; // Una práctica puntual conserva la preferencia habitual.
+ }
+ try{const v=localStorage.getItem('pz-pick');if(v&&[...sel.options].some(o=>o.value===v))sel.value=v}catch(e){}
+}
+$('themeOrder').onchange=renderThemes;
+$('allThemes').onclick=()=>{const b=$('allThemes');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');renderThemes()};
+$('pick').onchange=()=>{
+ renderThemes();
+ const url=new URL(location.href);
+ if(url.searchParams.has('tema')){url.searchParams.delete('tema');history.replaceState(null,'',url)}
+ try{localStorage.setItem('pz-pick',$('pick').value)}catch(e){};if(mode==='streak')streak=0;next()};
+$('bNext').onclick=()=>next();
+$('bShow').onclick=()=>showSolution();
+$('bHint').onclick=()=>{if(!canMove())return;const u=cur.moves[step];hintSq=u.slice(0,2);draw();if(!failed){failed=true;score(false)}setMsg('The marked piece is the one that moves. (With a hint it doesn\'t count as solved.)','')};
+function setMode(m){if(!D)return;mode=m;streak=0;$('mNormal').setAttribute('aria-pressed',m==='normal');$('mStreak').setAttribute('aria-pressed',m==='streak');$('bHint').hidden=$('bShow').hidden=m==='streak';renderStats();next()}
+$('mNormal').onclick=()=>setMode('normal');$('mStreak').onclick=()=>setMode('streak');
+
+(async()=>{
+ try{Object.assign(store,JSON.parse(localStorage.getItem('pz-progress')||'{}'))}catch(e){}
+ D=await fetch('puzzles.json').then(r=>r.json());
+ byId=new Map(D.p.map(p=>[p[0],p]));
+ fillPick();
+ try{const d=await window.blunderApi?.use?.('db');if(d){const snap=await d.doc('progress/main').get();if(snap.exists){const v=snap.data();if((v.updated||0)>(store.updated||0)){Object.assign(store,v);renderStats()}}db=d}}catch(e){}
+ if(window.ChessJourney?.web)fetch('/api/db/cuentas',{cache:'no-store'}).then(r=>r.json()).then(d=>{const c=d['cuentas/main']?.d||{};$('invita').hidden=!!(c.lista?.length||c.lichess||c.chesscom)}).catch(()=>{});
+ renderStats();if(location.hash==="#repaso"&&!$("reviewDue").hidden)$("reviewDue").click();else next();
+})();
+</script>
+</body>
+</html>

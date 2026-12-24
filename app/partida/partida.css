@@ -1,0 +1,21 @@
+/* Una partida compartida (partida.js). Lo común viene de secciones/estilo.css. */
+#partida [hidden] { display: none; }
+#partida > section { max-width: 560px; padding-top: 6px; }
+#datos { margin-top: 8px; }
+#controles { margin-top: 24px; }
+#controles .b2 { min-height: 46px; justify-content: center; text-align: center; }
+#antes, #despues { width: 54px; font-size: 24px; }
+#jugadas { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 2px; margin-top: 16px; max-height: 232px; overflow: auto; scrollbar-width: thin; }
+#jugadas button { min-height: 38px; padding: 0 7px; background: none; border: 0; color: inherit; }
+#jugadas span { align-self: center; margin-left: 8px; color: var(--mut); }
+#jugadas button[aria-current] { background: var(--pan2, #29302a); color: var(--ac); }
+#final { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ln); }
+#final .fila { margin-top: 16px; }
+#final a.bt { text-decoration: none; }
+@media (max-width: 760px) {
+  #partida { padding-top: 0; gap: 18px; }
+  #controles { margin-top: 16px; }
+  #reproducir { flex: 1; }
+  #jugadas { max-height: 154px; }
+  #final .bt { flex: 1 1 100%; }
+}

@@ -1,0 +1,20 @@
+@import url('/local/tokens.css?v=bdd64abfc4');
+@import url('/local/type.css?v=c265d82e4f');
+@import url('/local/pieces.css?v=43fd2c94b1');
+@import url('/local/tools.css?v=1a934e5878');
+@import url('/local/movil.css?v=65f43c5d8a');
+#cj-nav{display:none!important}
+html:root{--cj-bg:#141815;--cj-panel:#1d221d;--cj-panel2:#29302a;--cj-line:#39413a;--cj-line2:#4a544b;--cj-ink:#e6dfd0;--cj-mute:#aaaa9e;--cj-acc:#e6be72;--cj-acc-ink:#141815;--cj-acc-soft:#e6be7233;--cj-r:2px}
+html:root{--bg:#141815;--card:#1d221d;--pn:#1d221d;--pn2:#29302a;--panel:#1d221d;--ink:#e6dfd0;--mut:#aaaa9e;--mute:#aaaa9e;--line:#39413a;--ln:#39413a;--lt:var(--clara);--dk:var(--oscura);--sqL:var(--clara);--sqD:var(--oscura);--fr:#1d221d;--acc:#e6be72;--good:#6eb4a4;--bad:#d26f55}
+body{background:#141815!important;color:#e6dfd0!important;font-family:DM,system-ui,sans-serif!important}
+body h1{font:460 clamp(32px,3.3vw,48px)/1.1 News,Georgia,serif!important;letter-spacing:-.04em!important}
+body :is(button,select,input,textarea){font-family:DM,system-ui,sans-serif}
+body :is(header,.hero){background:transparent!important}
+body :is(h1,h2,h3){color:#e6dfd0}
+@media(prefers-reduced-motion:no-preference){body main{animation:openTool 260ms ease-out}@keyframes openTool{from{opacity:0;transform:translateY(5px)}}}
+body :is(.small,.mut,small){font-size:max(14px,.9rem)}
+body :is(.card,.panel,.box,.sec){border-radius:2px!important;box-shadow:none!important}
+body :is(button,select,input:not([type=range]),textarea,.btn,.pill){border-radius:2px!important}
+body button.pri,body button.primary{background:#e6be72!important;color:#251b05!important}
+body :focus-visible{outline:3px solid #e6be72!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jugar con Maia · Blundertopia</title>
+<link rel="stylesheet" href="/theme.css?v=fcd1ee75a5">
+<style>
+.wp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.wb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==')}
+.wn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==')}
+.wr{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.wq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=')}
+.wk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==')}
+.bp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.bb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+')}
+.bn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==')}
+.br{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.bq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+')}
+.bk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=')}
+.board{grid-template-rows:repeat(8,1fr)}
+.square:hover{background-size:90%;background-position:center;background-repeat:no-repeat}
+.square:focus-visible{outline:4px double black;background-color:var(--mark)}
+.square:disabled{background-color:transparent}
+</style>
+<link rel="stylesheet" href="/local/movil.css?v=65f43c5d8a">
+<script src="/local/shim.js?v=ccd2b59aa5" data-ns="warmupv2" data-tool="warmupv2"></script><script src="/local/dia.js?v=22490bbb8c"></script><script defer src="/local/enlace.js?v=dff0fc7ede"></script><script defer src="/local/compartir.js?v=4a8ad2cc80"></script><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=71a5a26437"></script><script defer src="/local/guia.js?v=9cb3e510db"></script><script defer src="/local/v2.js?v=d9af67224a"></script><link rel="stylesheet" href="/local/lobby.css?v=f76f68fbba"><script src="/sound.js?v=8a898752bf" data-tool="warmupv2"></script><script src="/local/ritmo.js?v=e335c8c952"></script><script src="/local/nivel.js?v=bf46981a26"></script><script src="/board.js?v=6d31ff9d00"></script><script defer src="/local/wood.js?v=7f60b6ac29"></script><link rel="stylesheet" href="/local/match.css?v=88e39a2ec8">
+<main>
+<figure>
+<div class="board" id="board" aria-label="Tablero" role="group"></div>
+<div class="files" aria-hidden="true"></div><div class="ranks" aria-hidden="true"></div>
+<div class="eval" hidden aria-hidden="true"><i></i></div>
+</figure>
+<section id="setup">
+<div class="row"><span class="label mark">Partida de práctica</span><button id="info" aria-label="Cómo funciona">ⓘ</button></div>
+<h1 style="font-size:clamp(32px,3.6vw,48px)">Jugar con <em>Maia</em></h1>
+<div class="row field"><span>Rival</span><span id="bot">Maia</span></div>
+<label class="row field">Reloj<select id="time"><option>3 + 2</option><option selected>5 + 3</option><option>10 + 5</option><option>15 + 10</option><option value="0">Sin reloj</option></select></label>
+<label class="row field">Color<select id="side"><option value="w">Blancas</option><option value="b">Negras</option><option value="r">Al azar</option></select></label>
+<button class="row field" style="width:100%;padding:0" id="settings">Configuración <span class="mark">＋</span></button>
+<p id="avance-maia" role="status" hidden></p>
+<button class="primary" id="resumeGame" hidden></button>
+<button class="primary" id="start">Empezar <span>→</span></button></section>
+<section id="play" hidden>
+<div class="row matchHeading"><h1>Partida</h1><small id="turnCount"></small></div>
+<div class="clocks">
+<div class="row" id="rival"><div><span id="opponent"></span><div class="captures"></div></div><span class="clock" id="them"></span></div>
+<div class="row" id="mine"><div><span>Vos</span><div class="captures"></div></div><button id="addTime" title="Sumarte 30 segundos (tecla +)" aria-keyshortcuts="+">+30 s</button><span class="clock" id="us"></span></div>
+</div><div class="row feedback"> <span id="status" role="status"></span><output id="score"></output></div>
+<p id="nextLevel" hidden></p><a class="primary" id="toReview" hidden>Analizar esta partida <span>→</span></a><button id="compartir" hidden>Compartir esta partida</button><div class="moves" aria-label="Jugadas"></div>
+<div class="row"><button id="rematch" hidden>Revancha</button><button id="antes" class="paso" aria-label="Jugada anterior">‹</button><button id="despues" class="paso" aria-label="Jugada siguiente">›</button><button id="view">Tablero</button><button id="end">Terminar partida</button></div>
+</section></main>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Cerrar">✕</button></div>
+<div id="options" hidden>
+<div id="level"><label class="row field">Nivel automático<input id="autoLevel" type="checkbox" checked></label>
+<label class="row field">Nivel de Maia<input type="number" min="600" max="2230" step="10" value="1360" id="rating" disabled></label></div>
+<label class="row field">Coordenadas<input id="coords" type="checkbox" checked></label>
+<label class="row field">Balance material<input id="balance" type="checkbox" checked></label>
+</div>
+<div id="content"></div></dialog>
+<script src="/shared/chess.js?v=25316928fc"></script><script src="/tools/warmup/maia3/maia.js?v=01c3b0d328"></script><script>
+'use strict'
+const q=s=>document.querySelector(s), id=s=>document.getElementById(s)
+const dialog=q('dialog'), board=id('board'), content=id('content')
+let game=new Chess(), me='w', active=false, selected='', last=[], timer={}, stamp, increment, run=0, demo=location.protocol==='file:', loading=false
+function panel(title,html='',settings=false){
+ id('title').textContent=title
+ id('options').hidden=!settings
+ id('level').hidden=demo||!id('play').hidden
+ content.innerHTML=html
+ dialog.showModal()
+}
+id('close').onclick=()=>dialog.close()
+id('info').onclick=()=>panel('Cómo funciona','<p>Maia es una red entrenada con partidas humanas. Juega y comete errores como una persona de su nivel.</p><br><p>El nivel inicial se estima con el rating de tu cuenta conectada, si hay una. Después sube cuando ganás y baja cuando perdés, para que las partidas sean parejas. Es una escala propia de Maia: no equivale a tu rating de Lichess ni de Chess.com. En Configuración podés fijarlo.</p><br><p>5 + 3 son cinco minutos y tres segundos extra por jugada. Con <b>+30 s</b> se agrega tiempo al reloj.</p>')
+id('settings').onclick=()=>panel('Configuración','',true)
+id('view').onclick=()=>panel('Tablero','',true)
+id('coords').onchange=id('balance').onchange=draw
+id('side').onchange=()=>{me=id('side').value==='b'?'b':'w';draw()}
+const names={p:'peón',r:'torre',n:'caballo',b:'alfil',q:'dama',k:'rey'}
+for(let i=0;i<64;i++){
+ const b=document.createElement('button')
+ 
+ b.onkeydown=e=>{
+ // ← → recorren la partida, salvo que hayas elegido una pieza con el teclado.
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!selected)return
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key]
+ if(d){e.preventDefault();const next=board.children[i+d];if(next&&(Math.abs(d)>1||i>>3===(i+d)>>3)){b.tabIndex=-1;next.tabIndex=0;next.focus()}}
+ }
+ board.append(b)
+}
+// Render the score only when the position changes. Board selection doesn't reset scroll.
+let shownFen=''
+// Ver jugadas anteriores: ← →, Inicio y Fin. null = posición actual.
+let view=null
+function shown(){
+ if(view===null)return game
+ const past=new Chess()
+ for(const m of game.history().slice(0,view))past.move(m)
+ return past
+}
+function goTo(n){
+ const total=game.history().length
+ n=Math.max(0,Math.min(total,n))
+ view=n===total?null:n
+ selected='';draw()
+}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||dialog.open)return
+ const t=e.target
+ if(t&&(t.isContentEditable||/^(input|textarea|select)$/i.test(t.tagName)))return
+ const total=game.history().length,at=view??total
+ const n={ArrowLeft:at-1,ArrowRight:at+1,Home:0,End:total}[e.key]
+ if(n===undefined||!total)return
+ e.preventDefault();goTo(n)
+})
+for(const [k,d] of [['antes',-1],['despues',1]])id(k).onclick=()=>{const total=game.history().length;if(total)goTo((view??total)+d)}
+// No es una partida real: podés sumarte tiempo para pensar más.
+let addedTime=0
+// Cuánto llevó cada jugada y cuánto reloj quedó después, en centésimas: lo muestra el análisis de la partida.
+let thinking=0,spent=[],clocks=[]
+function addTime(){
+ if(!active||!isFinite(timer[me]))return
+ tick();timer[me]+=30;addedTime+=30;tick()
+}
+id('addTime').onclick=addTime
+document.addEventListener('keydown',e=>{
+ if(e.key!=='+'||e.ctrlKey||e.metaKey||e.altKey||dialog.open)return
+ if(/^(input|textarea|select)$/i.test(e.target?.tagName||''))return
+ e.preventDefault();addTime()
+})
+q('.moves').addEventListener('click',e=>{const s=e.target.closest('[data-ply]');if(s)goTo(+s.dataset.ply)})
+function scoresheet(){
+ const fen=me+'|'+game.fen()+'|'+view
+ if(fen===shownFen)return
+ shownFen=fen
+ const moves=game.history({verbose:true})
+ const notation=q('.moves')
+ notation.replaceChildren()
+ for(const [i,m] of moves.entries()){
+  if(i%2===0){
+   const pair=document.createElement('div')
+   pair.className='move'
+   const n=document.createElement('small')
+   n.textContent=(1+i/2)+'.'
+   pair.append(n);notation.append(pair)
+  }
+  const san=document.createElement('span')
+  san.textContent=m.san;san.dataset.ply=i+1;san.style.cursor='pointer'
+  if(i===(view??moves.length)-1)san.className='lastSan'
+  notation.lastElementChild.append(san)
+ }
+ if(!moves.length){
+  const first=document.createElement('div')
+  first.className='move'
+  first.innerHTML='<small>1.</small><span class="mark">…</span>'
+  notation.append(first)
+ }
+ if(view===null){notation.scrollTop=notation.scrollHeight;notation.scrollLeft=notation.scrollWidth}
+ else notation.querySelector('.lastSan')?.scrollIntoView({block:'nearest',inline:'center'})
+ id('turnCount').textContent=view===null?'Jugada '+(Math.floor(moves.length/2)+1):'Viendo '+(view?Math.ceil(view/2)+(view%2?'.':'...')+' '+moves[view-1].san:'el inicio')+' · Fin vuelve'
+ for(const [key,side] of [['mine',me],['rival',me==='w'?'b':'w']]){
+  const row=id(key)
+  row.dataset.color=side
+  const captured=row.querySelector('.captures')
+  captured.replaceChildren()
+  const taken=moves.filter(m=>m.color===side&&m.captured).map(m=>m.captured)
+  taken.sort((a,b)=>'pnbrq'.indexOf(a)-'pnbrq'.indexOf(b))
+  for(const p of taken){
+   const piece=document.createElement('i')
+   piece.className=(side==='w'?'b':'w')+p
+   captured.append(piece)
+  }
+  captured.setAttribute('aria-label',taken.length+' piezas capturadas')
+ }
+}
+function matchState(){
+ id('addTime').hidden=!active||!isFinite(timer[me])
+ id('play').classList.toggle('ended',!active)
+ for(const key of ['mine','rival']){
+  const row=id(key)
+  row.classList.toggle('turn',active&&row.dataset.color===game.turn())
+ }
+}
+
+let dropping=false
+ CB.input(board,{
+  tap:choose,isSel:s=>selected===s,
+  canDrag:s=>active&&game.turn()===me&&game.get(s)?.color===me,
+  drop:(from,to)=>{
+   dropping=true
+   try{choose(to)}finally{dropping=false}
+  }
+ })
+ function pastLast(pos){const h=pos.history({verbose:true}).at(-1);return h?[h.from,h.to]:[]}
+ function draw(){
+ board.inert=!active
+ const pos=shown(),past=view!==null
+ board.classList.toggle('viewing',past)
+ const files=me==='w'?'abcdefgh':'hgfedcba', ranks=me==='w'?'87654321':'12345678'
+ for(const [sel,chars] of [['.files',files],['.ranks',ranks]]){
+ q(sel).hidden=!id('coords').checked
+ q(sel).innerHTML=[...chars].map(x=>'<span>'+x+'</span>').join('')
+ }
+ let points=0
+ const targets=selected&&!past?game.moves({square:selected,verbose:true}).map(m=>m.to):[]
+ Array.from(board.children).forEach((b,i)=>{
+ const s=files[i%8]+ranks[i>>3], p=pos.get(s)
+ b.dataset.s=s
+ const key=p?p.color+p.type:''
+ if(b.dataset.piece!==key){
+  b.dataset.piece=key
+  b.replaceChildren()
+  if(key){
+   const piece=document.createElement('i')
+   piece.className='piece '+key;piece.setAttribute('aria-hidden','true');b.append(piece)
+  }
+ }
+ b.tabIndex=active&&i===48?0:-1
+ b.setAttribute('aria-label',s+(p?' '+names[p.type]+(p.color==='w'?' de blancas':' de negras'):' vacía'))
+ b.className=['square',(i%8+(i>>3))%2?'dark':'',selected===s?'selected':'',targets.includes(s)?(p?'target capture':'target'):'',(past?pastLast(pos):last).includes(s)?'last':''].join(' ')
+ if(p)points+=(p.color==='w'?1:-1)*({p:1,n:3,b:3,r:5,q:9,k:0}[p.type])
+ })
+ q('.eval').hidden=id('score').hidden=id('play').hidden||!id('balance').checked
+ q('.eval i').style.height=(50+Math.max(-48,Math.min(48,points*5)))+'%'
+ id('score').textContent='Material '+(points>0?'+':'')+points
+ scoresheet();matchState()
+}
+function choose(s){
+ if(view!==null){view=null;selected='';draw()}
+ if(!active||game.turn()!==me)return
+ const p=game.get(s)
+ if(p&&p.color===me){selected=selected===s?'':s;draw();return}
+ if(!selected)return
+ const move=game.moves({square:selected,verbose:true}).find(m=>m.to===s)
+ if(!move){id('status').textContent='Jugada ilegal';return}
+ if(move.promotion){
+ panel('Coronar',['q','r','b','n'].map(x=>'<button class="option" data-piece="'+x+'">'+names[x][0].toUpperCase()+names[x].slice(1)+'</button>').join(''))
+ content.querySelectorAll('button').forEach(b=>b.onclick=()=>{dialog.close();commit({...move,promotion:b.dataset.piece})})
+ }else commit(move)
+}
+let ended=null // para compartir: tu color, el resultado (0, 1 o 2) y el nivel que tuvo Maia
+function finish(msg,detail=''){
+ const record={date:Date.now(),result:msg,color:me,clock,bot:id('opponent').textContent,pgn:game.pgn(),addedTime,spent,clocks}
+ if(!demo){record.level=rating;if(startLevel)record.start=startLevel}
+ ended={yo:me,resultado:journeyLevel.outcome(record)*2,nivel:rating}
+ if(record.pgn)window.blunderApi.use('db').then(async db=>{
+   await db.collection('games').doc(String(record.date)).set(record)
+   if(active||!db.isOnline())return
+   id('toReview').href='/tools/review/?abrir=maia'+record.date;id('toReview').hidden=false
+   if(!id('autoLevel').checked||demo)return
+   const before=rating;await autoLevel()
+   if(active||rating===before)return
+   id('nextLevel').textContent='Próximo rival: Maia '+rating+(rating>before?' ↑':' ↓');id('nextLevel').hidden=false
+ }).catch(e=>console.error(e))
+ active=false;run++;selected='';dialog.close();draw();forget()
+ id('status').textContent=msg+detail;id('end').textContent=celular?'Volver a Jugar':'Cambiar ajustes';id('rematch').hidden=false
+ id('compartir').hidden=demo||!journeyCompartir.activo||!record.pgn
+}
+// Una partida sin terminar queda guardada en este navegador: si salís de la página, la podés seguir.
+const SAVED='cj-maia-partida'
+// En el celular el nivel, el reloj y el color se eligen en Jugar: acá se llega con la partida ya elegida.
+const celular=matchMedia('(max-width: 760px)').matches,JUGAR='/secciones/#jugar'
+function forget(){try{localStorage.removeItem(SAVED)}catch{}}
+function remember(){
+ if(!active||game.history().length<2)return
+ tick();if(!active)return
+ const left=c=>isFinite(timer[c])?timer[c]:null
+ try{localStorage.setItem(SAVED,JSON.stringify({at:Date.now(),pgn:game.pgn(),me,clock,w:left('w'),b:left('b'),rating,addedTime,thinking,spent,clocks}))}catch{}
+}
+window.addEventListener('pagehide',remember)
+function saved(){
+ try{const g=JSON.parse(localStorage.getItem(SAVED));return g&&Date.now()-g.at<24*3600e3?g:null}catch{return null}
+}
+function offerResume(){
+ const g=saved(),b=id('resumeGame');b.hidden=!g
+ id('start').classList.toggle('second',!!g)
+ if(!g)return
+ const c=new Chess();c.load_pgn(g.pgn)
+ b.innerHTML='Seguir la partida · jugada '+(Math.floor(c.history().length/2)+1)+' <span>→</span>'
+}
+function tick(){
+ if(!active)return
+ const now=performance.now(),turn=game.turn()
+ // El reloj arranca con la primera jugada de la partida, la haga quien la haga.
+ if(game.history().length>=1){timer[turn]-=(now-stamp)/1000;thinking+=(now-stamp)/10}
+ stamp=now
+ for(const c of ['w','b']){
+ const t=Math.max(0,Math.ceil(timer[c])), el=id(c===me?'us':'them')
+ el.textContent=isFinite(t)?String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'):'—'
+ el.className='clock '+(t<30?'low':turn===c?'active':'')
+ }
+ if(timer[turn]<=0)finish(turn===me?'Perdiste por tiempo':'Ganaste por tiempo')
+}
+setInterval(tick,100)
+function commit(m){
+ tick();if(!active)return
+ const played=game.move(m);if(!played)return
+ view=null
+ if(played.color===me)window.ChessJourney?.moved()
+ window.moveSound?.(played,dropping);timer[played.color]+=increment
+ spent.push(Math.round(thinking));thinking=0;clocks.push(isFinite(timer[played.color])?Math.round(timer[played.color]*100):null)
+ selected='';last=[played.from,played.to];draw();turn();remember()
+}
+function turn(){
+ if(game.in_checkmate())return finish(game.turn()===me?'Jaque mate · Perdiste':'Jaque mate · Ganaste')
+ if(game.in_draw())return finish('Tablas',game.in_stalemate()?' por ahogado':game.in_threefold_repetition()?' por repetición':game.insufficient_material()?' por falta de material':' por la regla de 50 jugadas')
+ tick();if(!active)return
+ id('status').textContent=game.turn()===me?(game.in_check()?'Jaque · Tu turno':'Tu turno'):'Pensando…'
+ if(game.turn()!==me)replyToken()
+ function replyToken(){if(active&&game.turn()!==me)reply(run)}
+}
+// Maia mira cómo se llegó a la posición: los últimos 8 tableros.
+function recent(){
+ const c=new Chess(),fens=[c.fen()]
+ for(const san of game.history()){c.move(san);fens.push(c.fen())}
+ return fens.slice(-8)
+}
+async function reply(token){
+ const started=performance.now()
+ const moves=game.moves({verbose:true})
+ let pick,pickP=.5,topP=null
+ if(!demo){
+ try{
+ const u=moves.map(m=>m.from+m.to+(m.promotion||'')), p=Maia3.params(rating)
+ const result=await Maia3.policy(recent(),u,p.selfElo,1360,p.temperature)
+ let r=Math.random()
+ const chosen=result.moves.find(m=>(r-=m.p)<=0)||result.moves[0]
+ pick=moves[u.indexOf(chosen.u)];pickP=chosen.p;topP=result.moves[0].p
+ }catch(e){if(token!==run)return;console.error(e);demo=true;labelBot()}
+ }
+ const pool=moves.filter(m=>m.captured||m.san.includes('#'))
+ const candidates=pool.length?pool:moves
+ pick=pick||candidates[Math.floor(Math.random()*candidates.length)]
+ // Piensa más en jugadas difíciles y con más reloj; en la apertura y el final juega rápido (ritmo.js).
+ const wait=thinkTime(pickP,moves.length,topP)-(performance.now()-started)
+ setTimeout(()=>{if(token===run&&active)commit(pick)},Math.max(0,wait))
+}
+// El modelo no predice tiempo (solo da probabilidades de jugada y de resultado). Usamos su seguridad:
+// si Maia pone casi toda la probabilidad en una jugada (una retoma obvia, por ejemplo), responde rápido.
+function thinkTime(p,legal,top){
+ return journeyPace.think({p,legal,top,plies:game.history().length,left:timer[game.turn()]*1000,inc:increment*1000,
+  pieces:(game.fen().split(' ')[0].match(/[qrbn]/gi)||[]).length})
+}
+let rating=1360,clock='5 + 3'
+// El nivel inicial según tu rating: se guarda con la primera partida, para que después no cambie.
+let startLevel=null
+journeyLevel.start().then(n=>startLevel=n).catch(e=>console.error(e))
+function labelBot(){id('bot').textContent=id('opponent').textContent=demo?'Bot de práctica':'Maia '+rating}
+async function autoLevel(){
+ try{rating=await journeyLevel.current()}catch(e){console.error(e)}
+ id('rating').value=rating;if(!active)id('bot').textContent=demo?'Bot de práctica':'Maia '+rating
+}
+const picks={time:'value',side:'value',autoLevel:'checked',rating:'value',coords:'checked',balance:'checked'}
+const stored=journeyLevel.options.read()
+for(const [key,prop] of Object.entries(picks)){
+ const el=id(key)
+ if(stored[key]!==undefined&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===stored[key])))el[prop]=stored[key]
+ el.addEventListener('change',()=>journeyLevel.options.write({[key]:el[prop]}))
+}
+async function syncLevel(){
+ const auto=id('autoLevel').checked;id('rating').disabled=auto
+ if(auto)return autoLevel()
+ if(id('rating').checkValidity())rating=+id('rating').value
+ labelBot()
+}
+id('autoLevel').addEventListener('change',syncLevel);id('rating').addEventListener('change',syncLevel)
+async function begin(side,old){
+ if(loading)return
+ id('toReview').hidden=id('nextLevel').hidden=id('rematch').hidden=id('compartir').hidden=true
+ if(!demo&&!id('rating').checkValidity()){id('settings').click();id('rating').reportValidity();return}
+ if(!demo&&!Maia3.ready()){
+ loading=true;id('start').disabled=id('resumeGame').disabled=true;id(old?'resumeGame':'start').textContent='Cargando Maia…'
+ try{
+ id('avance-maia').hidden=false;id('avance-maia').textContent='Preparando Maia…'
+ await Maia3.load((n,total)=>{id('avance-maia').textContent='Preparando Maia'+(total>n?'… '+Math.round(n/total*100)+' %':'…')})
+ }catch{demo=true;labelBot()}
+ loading=false;id('avance-maia').hidden=true;id('start').disabled=id('resumeGame').disabled=false;id('start').innerHTML='Empezar <span>→</span>';offerResume()
+ if(demo){panel('Maia no disponible','Podés jugar con el bot de práctica.');return}
+ }
+ dialog.close();run++;game=new Chess();view=null;addedTime=thinking=0;spent=[];clocks=[];last=[];selected=''
+ clock=id('time').value
+ if(old){
+  game.load_pgn(old.pgn);me=old.me;clock=old.clock;rating=old.rating;addedTime=old.addedTime;thinking=old.thinking||0;spent=old.spent||[];clocks=old.clocks||[];last=pastLast(game)
+  // Si la partida empezó antes de que se guardaran los tiempos, esas jugadas quedan sin dato.
+  for(const list of [spent,clocks])while(list.length<game.history().length)list.unshift(null)
+ }else me=side==='r'?(Math.random()<.5?'w':'b'):side
+ const [minutes,inc]=clock.split('+').map(Number)
+ timer.w=timer.b=minutes*60||Infinity;increment=inc||0
+ if(old)for(const c of ['w','b'])timer[c]=old[c]??Infinity
+ forget();labelBot()
+ id('setup').hidden=true;id('play').hidden=false;id('end').textContent='Abandonar'
+ active=true;stamp=performance.now();draw();turn();if(!celular)board.children[48].focus({preventScroll:true})
+}
+id('start').onclick=()=>begin(id('side').value)
+id('resumeGame').onclick=()=>{const g=saved();if(g)begin(g.me,g);else offerResume()}
+id('compartir').onclick=()=>journeyCompartir.partida({jugadas:game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||'')),...ended})
+id('rematch').onclick=()=>begin(me==='w'?'b':'w')
+id('end').onclick=()=>{
+ if(!active&&celular){location.href=JUGAR;return}
+ if(!active){id('setup').hidden=false;id('play').hidden=true;game=new Chess();last=[];view=null;id('side').onchange();offerResume();id('start').focus();return}
+ panel('¿Abandonar la partida?','<button class="primary" id="confirm">Abandonar</button><button id="resume">Continuar partida</button>')
+ id('confirm').onclick=()=>finish('Abandonaste')
+ id('resume').onclick=()=>dialog.close()
+}
+const auto=new URLSearchParams(location.search)
+for(const key of ['side','time'])if([...id(key).options].some(o=>o.value===auto.get(key))){id(key).value=auto.get(key);id(key).dispatchEvent(new Event('change'))}
+id('side').onchange();offerResume()
+syncLevel().finally(()=>{
+ if(celular){
+  const g=saved(),seguir=auto.get('seguir')&&g,nueva=auto.get('side')&&auto.get('time')&&(auto.get('nueva')||!g)
+  if(!seguir&&!nueva)return location.replace(JUGAR)
+  history.replaceState(null,'',location.pathname+'?seguir=1')
+  if(nueva)forget()
+  return begin(seguir?g.me:id('side').value,seguir||undefined)
+ }
+ const g=saved()
+ if(auto.get('seguir')&&g){history.replaceState(null,'',location.pathname);return begin(g.me,g)}
+ if(!auto.get('side')||!auto.get('time'))return
+ history.replaceState(null,'',location.pathname)
+ if(!g||auto.get('nueva')){forget();id('start').click()}
+})
+</script></html>

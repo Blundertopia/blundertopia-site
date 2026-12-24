@@ -1,0 +1,2 @@
+onnxruntime-web 1.31.1 (Microsoft), MIT License: https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+Maia2 chess model (CSSLab, University of Toronto): https://github.com/CSSLab/maia2 ; ONNX export from npm package maia2-js 1.0.3 (MIT). Weights re-encoded to int8 (MatMul) and float16 (Conv) to fit the file size limit.

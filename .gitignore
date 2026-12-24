@@ -1,0 +1,13 @@
+data/
+respaldos/
+*.zip
+.DS_Store
+Thumbs.db
+__pycache__/
+*.csv.zst
+app/tools/warmup/maia3/maia3_23m.onnx
+servidor-local*
+/sitio/
+/node_modules/
+/.wrangler/
+.dev.vars

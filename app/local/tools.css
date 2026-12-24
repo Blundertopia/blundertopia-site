@@ -1,0 +1,174 @@
+body[data-studio]{min-height:100vh;--acc:#e6be72;--cj-acc:#e6be72;--cj-acc-soft:#e6be7216;--cj-ink:#e6dfd0;--cj-sans:DM,system-ui;--mute:#aaaa9e;--cj-mute:#aaaa9e;--line:#39413a;--ln:#39413a;--cj-line:#39413a;--cj-line2:#4a544b;--lt:var(--clara);--dk:var(--oscura)}
+body[data-studio] .burnett{position:absolute;inset:4%;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
+body[data-studio] :is(.sq,.square){border-radius:0!important}
+body[data-studio] button.sq:focus-visible{outline-offset:-4px}
+body[data-studio] button.sq .c{color:#18241d;font-weight:550;font-size:12px}
+body[data-studio] :is(.side,.side>.card,.side>.panel,.bwrap){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+body[data-studio] .side>.card{padding:0 0 10px!important}
+body[data-studio] .side :is(.lbl,label,.note,.small){font-size:15px}
+body[data-studio] .side :is(select,button:not(.pri)){background-color:transparent;color:#aaaa9e;font-weight:500;border:1px solid #4a544b}
+body[data-studio] :is(select,option){background:#1d221d;color:#e6dfd0}
+body[data-studio] .side :is(.seg,.modes) button{border:0;min-height:42px;border-bottom:1px solid #4a544b;box-shadow:none;font-size:16px}
+body[data-studio] .side .seg button[aria-pressed=true],body[data-studio] .side .modes button[aria-pressed=true]{color:#e6be72;box-shadow:inset 0 -2px #e6be72;background:#e6be720a;border-color:transparent}
+body[data-studio] .side .pri{background:#e6be72!important;font-weight:600}
+body[data-studio] :is(.side,.row2) button:not(.sq),body[data-studio] select{border-radius:5px!important;min-height:42px}
+body[data-studio] .side button:not(.sq):hover:enabled{background:#29302a;color:#fff}
+body[data-studio] .side .pri:hover:enabled{background:#f0cd8a!important;color:#141815}
+body[data-studio] header.band.top{padding-top:24px}
+body[data-studio] header p{font-size:16px}
+body[data-studio] main.band{padding-top:16px}
+body[data-studio] h1{margin-bottom:4px}
+body[data-studio] h2,body[data-studio] .side h2{font:480 26px/1.16 News,Georgia,serif;letter-spacing:-.03em}
+body[data-studio] .side .read b{font:500 42px News,Georgia,serif}
+body[data-studio] .read span{font-size:15px;color:#aaaa9e}
+body[data-studio] .side .btns,body[data-studio] #ctrl{gap:10px}
+body[data-studio] .side summary{min-height:42px!important;cursor:pointer;color:#aaaa9e;line-height:42px}
+body[data-studio] :is(.board,#board){box-shadow:0 18px 32px #060f0a36}
+body[data-studio] .status{font-weight:500}
+body[data-studio] :is(.status,.under,.bwrap):has(.sq){overflow:visible}
+#steps20{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;height:6px}
+#steps20 i{background:#39413a}
+#steps20 .done{background:#6eb4a4}
+#steps20 .prior{background:#65716b;height:2px;align-self:center}
+#steps20 .missed{background:#d26f55}
+body[data-studio=clean20] .side .read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body[data-studio=clean20] .side .read b{font:500 clamp(30px,3vw,44px)/1.1 News,serif;font-variant-numeric:tabular-nums}
+body[data-studio=clean20] .side .read span{font-size:15px;color:var(--mute)}
+body.blindMode .lower>div:last-child,body.blindMode #links,body.blindMode #moves{display:none}
+body.blindMode .lower{grid-template-columns:1fr}
+body[data-studio=clean20] .pauseNav button:disabled{opacity:.4}
+@media(max-height:820px) and (min-width:941px){
+ body[data-studio=clean20] header p{display:none}
+ body[data-studio=clean20] main.band{padding-top:0}
+ body[data-studio=clean20] .side{gap:9px}
+}
+body[data-studio=clean20] .side .read{padding-block:6px}
+body[data-studio=clean20] #pickrow select{width:100%}
+body[data-studio=clean20] .side .read div{display:grid;gap:4px}
+body[data-studio=clean20] .board{overflow:hidden}
+body[data-studio=clean20] #moves:empty{display:none}
+body[data-studio=clean20] .trainingStyle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+body[data-studio=clean20] #trainingStyle{color:var(--acc);font-weight:600;padding-inline:9px}
+body[data-studio=clean20] #mbtns [hidden],body[data-studio=clean20] #mbtns[hidden],
+body[data-studio=clean20] #openPast[hidden],
+body.blindMode :is(.sctog,#hint,#fb,.opt:has(#evalon,#stop),.setrow>div:has(#lockt)),
+body.blindRun :is(#moves,#links,.cb-hbar,.under,section.band),
+body.isPaused :is(.cb-hbar,.under,section.band),
+body.isPaused .side>:not(#mbtns,#steps20,.read){display:none!important}
+body.blindMode .setrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.blindMode .side .read{padding-block:14px}
+body[data-studio=clean20] .side .btns:has(#new){display:flex;flex-wrap:wrap;gap:5px 13px;border-block:1px solid var(--line);padding-block:5px}
+body[data-studio=clean20] .side .btns:has(#new) button:not(.pri){border:none;padding:4px;font-size:15px}
+body[data-studio=clean20] #new{margin-left:auto}
+body.blindMode #trainingStyle{max-width:100%}
+body[data-studio=clean20] .side .read #tme{white-space:nowrap}
+body.isPaused .side #steps20{order:2}
+body.isPaused .side .read{order:3}
+#mbtns{min-width:0;padding:8px 0 12px}
+#mbtns .pauseLabel{font-size:14px;color:var(--acc);text-transform:uppercase;letter-spacing:.11em}
+#mbtns .pauseTitle,#mbtns .pauseActions,#mbtns .pauseNav,#pastActions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#mbtns .pauseTitle{margin:12px 0 14px}
+#pauseGrade{font:500 clamp(24px,2.3vw,34px)/1.2 News,serif;letter-spacing:-.025em;color:#e6be72}
+#mbtns[data-grade=blun] #pauseGrade{color:#d26f55}
+#pauseScore{font:500 18px DM,sans-serif;font-variant-numeric:tabular-nums}
+#pauseWhy{font-size:17px;line-height:1.45;min-height:3em}
+#pauseLine{display:flex;flex-wrap:wrap;border-block:1px solid var(--line);margin:10px 0 4px}
+body .side #mbtns button:not(.pri){color:#aaaa9e;border:0;padding:4px 8px;font-size:16px;min-width:40px}
+body .side #pauseLine button[aria-current=true]{color:var(--acc);background:#e6be7217}
+body .side #mbtns #revealPause{color:var(--acc);padding-left:0}
+#mbtns #showbest{margin-left:auto}
+#mbtns .pauseNav{justify-content:flex-start;gap:2px}
+#mbtns .pauseActions{margin-top:18px}
+#mbtns .pauseActions button{flex:1;min-height:46px;white-space:nowrap}
+#mbtns details{font-size:14px;color:#aaaa9e;line-height:1.45;margin-top:12px}
+#mbtns summary{min-height:40px;line-height:40px;cursor:pointer}
+#pastActions{margin-bottom:16px}
+@media(prefers-reduced-motion:no-preference){
+ #mbtns:not([hidden]),#pauseDetails:not([hidden]){animation:openTool .2s ease-out}
+}
+body[data-studio=openings] .side{gap:19px}
+body[data-studio=openings] #lname{font-size:clamp(30px,3vw,44px);margin:10px 0;color:#e6be72}
+body[data-studio=openings] .card .msg{font-size:18px;font-weight:500}
+body[data-studio=openings] .warn{background:none;color:#6eb4a4;border-left:2px solid #6eb4a4;border-radius:0}
+body[data-studio=openings] :is(.moves,.moves button){font-size:16px}
+body[data-studio=openings] .lineOptions{border-block:1px solid #39413a;padding:4px 0}
+body[data-studio=openings] .lineOptions .row{display:grid;grid-template-columns:1fr 1fr;padding-block:10px}
+body[data-studio=openings] .credits{margin-top:22px;color:#aaaa9e;font-size:14px}
+body[data-studio=openings] .credits summary{cursor:pointer;min-height:44px}
+body[data-studio=review] header .in{padding-block:22px 0}
+body[data-studio=review] #v-pick .in{padding-block:24px}
+body[data-studio=review] #games{display:grid;grid-template-columns:1fr;gap:0}
+body[data-studio=review] #games .gc{padding:15px 8px;display:grid;grid-template-columns:minmax(145px,1fr) minmax(180px,2fr) 100px 110px;gap:16px;border:0;border-top:1px solid #39413a;background:transparent;align-items:center;color:#e6dfd0;text-align:left;font-weight:400}
+body[data-studio=review] #games .gc:hover{background:#29302a}
+.gc .opponent,.gc .openingName{display:grid;min-width:0;gap:4px;overflow-wrap:anywhere}
+.gc .opponent b{font-weight:550;font-size:18px}
+.gc small{color:#aaaa9e}
+.result.loss{color:#d26f55}.result.win{color:#6eb4a4}.reviewAction{color:#e6be72;text-align:right}
+body[data-studio=review] #inboxNote{margin:0;font-size:15px}
+body[data-studio=review] #pasteBox{background:transparent;grid-row:3;border:0;padding:0}
+body[data-studio=review] #pasteBox summary{color:#e6be72;font-weight:500!important}
+body[data-studio=tilt-guard] .hero .brand{display:none}
+#v2navigation .cs-snd.in>button{width:42px;height:42px;border:0;background:none;color:#e6be72;opacity:1}
+#v2navigation .cs-pop{background:#1d221d;top:48px;bottom:auto;color:#e6dfd0;font:15px DM}
+#v2navigation .cs-snd.in .cs-pop{border-radius:5px;padding:16px}
+.drillSelect{display:grid;gap:6px;color:#aaaa9e;font:15px DM}
+.drillSelect select{width:100%;min-height:44px;padding:8px;font-size:16px}
+body[data-studio=vision] #panel{background:transparent;border:0;box-shadow:none}
+body[data-studio=vision] .drillSelect{display:none}
+body[data-studio=review] header.band,body[data-studio=review] #v-pick{padding-block:0}
+body[data-studio=review] #v-pick .in{gap:12px!important}
+body[data-studio=review] #inboxNote{display:none}
+body[data-studio=review] #v-pick .row2 h2{display:none}
+body[data-studio=review] #v-pick>.in>.row2{justify-content:flex-start!important}
+body[data-studio=review] #v-pick .row2 .small{display:none}
+body[data-studio=review] #pasteBox:not([open]){grid-row:1;justify-self:end;align-self:center}
+body[data-studio=review] #v-pick .in:has(#pasteBox:not([open]))>.row2{grid-row:1;grid-column:1}
+body[data-studio=review] #games{grid-column:1/-1}
+body[data-studio=review] #pasteBox[open]{grid-row:2}
+body[data-studio=review] #v-pick .in:has(#pasteBox[open]) #games{grid-row:3}
+@media(max-width:1040px){
+ body[data-studio=vision] .drillSelect{display:flex;align-items:center;gap:12px;margin-block:15px}
+ body[data-studio=vision] #tabs{display:none}
+}
+@media(max-width:520px){
+ body[data-studio=vision] .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+ body[data-studio=vision] .kpi span{font-size:13px}
+ body[data-studio=review] #pasteBox:not([open]){grid-row:2;justify-self:start}
+ body[data-studio=review] #v-pick .in,body[data-studio=openings] .play,body[data-studio=blunder] .play{grid-template-columns:minmax(0,1fr);min-width:0}
+ body[data-studio] :is(.side,.view,.card,.row,details,#pgn,select,.filters,.row2){min-width:0;max-width:100%}
+ body[data-studio=openings] .lineOptions .row{grid-template-columns:1fr}
+ body[data-studio=blunder] .filters{grid-template-columns:1fr}
+ body[data-studio=review] header nav a,body[data-studio=openings] #nav button{font-size:14px;padding-inline:5px;min-height:42px}
+ body[data-studio=openings] #nav{justify-content:space-between;width:100%;gap:0}
+ body[data-studio=review] header nav{gap:2px;justify-content:space-between}
+ body[data-studio=review] #v-pick .in{padding-block:12px}
+ body[data-studio=review] #v-pick .row2{gap:4px}
+}
+@media(min-width:861px){
+ body[data-studio=clean20] .bwrap,body[data-studio=clean20] .status{max-width:min(640px,calc(100svh - 230px))}
+ body[data-studio=clean20] .side{padding:16px 0}
+ body[data-studio=clean20] main .wrap{grid-template-columns:minmax(390px,1.14fr) minmax(330px,1fr)}
+}
+@media(max-width:760px){
+ body[data-studio=review] #games .gc{grid-template-columns:1fr auto;gap:6px 10px}
+ .gc .openingName{grid-column:1;grid-row:2;font-size:14px}
+ .gc .result{grid-column:2;grid-row:1;text-align:right}
+ .gc .reviewAction{grid-column:2;grid-row:2}
+ body[data-studio] .side{padding:6px 0}
+ body[data-studio] .side .seg{gap:4px}
+ body[data-studio] .side .seg button{padding-inline:9px;font-size:15px}
+ body[data-studio] button.sq .c{font-size:10px}
+ body[data-studio] header p{font-size:15px}
+}
+@media(max-width:430px){
+ body[data-studio] :is(.lineOptions,.filters,.lineOptions .row,.filters label){width:100%;min-width:0;box-sizing:border-box}
+ body[data-studio] .lineOptions .row{display:grid;grid-template-columns:minmax(0,1fr)}
+ body[data-studio] :is(.lineOptions,.filters) select{width:100%;min-width:0;box-sizing:border-box}
+ body[data-studio=review] #graph{max-width:100%;overflow:hidden}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-studio] button:not(.sq){transition:background-color .15s,color .15s,box-shadow .15s}
+ body[data-studio] .gc .reviewAction{transition:transform .18s}
+ body[data-studio] .gc:hover .reviewAction{transform:translateX(-4px)}
+ body[data-studio] details[open]>div{animation:openTool .22s ease-out}
+}

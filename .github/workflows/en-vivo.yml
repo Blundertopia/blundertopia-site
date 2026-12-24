@@ -1,0 +1,26 @@
+# Revisa blundertopia.com después de cada publicación y una vez por día. Si falla, GitHub avisa por correo.
+name: En vivo
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: en-vivo
+  cancel-in-progress: true
+jobs:
+  en-vivo:
+    name: Sitio en vivo
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node dev/pruebas/en-vivo.cjs
+        env:
+          COMMIT: ${{ github.ref == 'refs/heads/main' && github.sha || '' }}

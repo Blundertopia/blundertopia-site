@@ -1,0 +1,14 @@
+{
+  "name": "blundertopia",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "sitio": "node dev/sitio/armar.cjs",
+    "test": "node dev/pruebas/todo.cjs",
+    "probar": "wrangler dev",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

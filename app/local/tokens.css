@@ -1,0 +1,25 @@
+/* Paleta «Oro y humo». Un color por tema, el mismo en toda la app:
+   oro = vos, tu progreso y las acciones · turquesa = calidad de juego · coral = errores
+   azul = tiempo y actividad · orquídea = aperturas · gris = el rival.
+   Ganadas en oro, perdidas en humo, tablas en gris claro. */
+html:root{
+ color-scheme:dark;
+ --bg:#141815;--pan:#1d221d;--alto:#29302a;--ln:#39413a;--ink:#e6dfd0;--mut:#aaaa9e;
+ --ac:#e6be72;--acf:#41351a;--sobre:#251b05;
+ --cal:#6eb4a4;--mal:#d26f55;--tpo:#6496ca;--ape:#cd92bb;
+ --gan:#e6be72;--emp:#94a3a0;--per:#586b62;--pert:#e3decf;
+ --med:#dacc87;--err:#e1a263;--riv:#6d746c;--bien:var(--cal);
+ --fle:#2f9c8a;--fmal:#d2502f;
+ /* tablero Salvia (el de siempre) */
+ --clara:#d8d2bc;--oscura:#72907f;--ultc:#dccb68;--ulto:#a9a154;--sele:#e8bd6c
+}
+/* Los otros tableros se eligen en Ajustes (local/v2.js guarda la elección). */
+html[data-tabl=nogal]{--clara:#d8c09a;--oscura:#93694a;--ulto:#b0963c}
+html[data-tabl=torneo]{--clara:#d3d2b4;--oscura:#64845a;--ulto:#aba03c}
+html[data-tabl=ciruela]{--clara:#d6c6c8;--oscura:#876379;--ulto:#b49a50}
+/* Coordenadas y piezas que se deslizan, también de Ajustes. */
+html[data-coord=no] :is(.board .co,.board .c.r,.board .c.f,.files>span,.ranks>span,.tab b,.tab u){visibility:hidden}
+html[data-desliza=no] :is(.cb-anim,.cb-ghost,.tab .pz){transition:none!important}
+/* El pie (local/v2.js): abajo de la pantalla aunque haya poco contenido, y escondido mientras se juega contra Maia o se resuelve la sesión. */
+body{min-height:100svh}
+body:has(> main > #play:not([hidden],.ended)) > #pie,body:has(> #lesson:not([hidden])) > #pie{display:none}

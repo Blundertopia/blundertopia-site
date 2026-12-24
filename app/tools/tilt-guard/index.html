@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<link rel="stylesheet" href="/local/fonts/plex.css?v=30fadd6752">
+<script src="/local/shim.js?v=ccd2b59aa5" data-ns="tilt" data-tool="tilt"></script><script src="/local/dia.js?v=22490bbb8c"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pausa mental · Blundertopia</title><meta name="description" content="Control previo a la partida.">
+<style>
+:root{color-scheme:dark;--bg:#141815;--panel:#141815;--ink:#e6dfd0;--mute:#aaaa9e;--line:#39413a;--wood:#1d221d;--cream:#e6dfd0;--soft:#b8c1c8;--lt:#dfe4e8;--dk:#7b8e9b;--acc:#6eb4a4;--go:#6eb4a4;--wait:#f2b53c;--stop:#d26f55}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 IBM Plex Sans,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:var(--cj-bg);color:var(--cj-ink);border-bottom:1px solid var(--cj-line)}
+nav{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.brand i{width:30px;height:30px;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==') center/contain no-repeat;display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid rgba(230,235,239,.25);text-decoration:none;font-weight:500;font-size:15px;background:transparent}
+.pill:hover{border-color:var(--cream)}
+.sync{font-size:13px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);padding:clamp(8px,2vw,24px) 0 clamp(36px,5vw,60px);align-items:start}
+.when{color:var(--soft);font-weight:500;margin:0 0 4px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0 0 18px}
+/* signal */
+.sig{background:#1a1f1b;border-radius:8px;padding:clamp(16px,2.4vw,26px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.5vw,28px);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.lamps{display:grid;gap:12px;align-content:start;background:#141815;border-radius:6px;padding:12px}
+.lamp{width:clamp(44px,6vw,64px);aspect-ratio:1;border-radius:50%;background:#262c27;box-shadow:inset 0 3px 8px rgba(0,0,0,.6);transition:background .3s,box-shadow .3s}
+.s-go .lamp.g{background:var(--go);box-shadow:0 0 28px var(--go)}
+.s-wait .lamp.y,.s-check .lamp.y{background:var(--wait);box-shadow:0 0 28px var(--wait)}
+.s-stop .lamp.r{background:var(--stop);box-shadow:0 0 30px var(--stop)}
+.s-check .lamp.y{background:#6f695a;box-shadow:none}
+.vt{font-size:clamp(34px,5.4vw,60px);line-height:1;font-weight:700;letter-spacing:-.025em;margin:4px 0 8px}
+.s-go .vt{color:var(--go)}.s-wait .vt{color:var(--wait)}.s-stop .vt{color:var(--stop)}.s-check .vt{color:var(--cream)}
+.vs{color:var(--soft);margin:0 0 12px;font-size:17px}
+.why{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.why li{background:rgba(230,235,239,.06);border-radius:6px;padding:9px 12px;font-size:15px;color:#e6dfd0}
+.why b{color:var(--cream)}
+.cd{font-size:clamp(40px,6vw,64px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--wait);margin:6px 0 12px;font-family:var(--cj-mono)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--acc);color:var(--cj-acc-ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid rgba(230,235,239,.3);color:var(--cream)}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.rules{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rules li{border-top:3px solid var(--c);padding-top:10px;font-size:15px;color:#e6dfd0;line-height:1.35}
+.rules b{display:block;color:var(--cream);font-size:16px}
+@media(max-width:560px){.rules{grid-template-columns:minmax(0,1fr)}}
+.reset{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+.reset li{display:flex;gap:10px;align-items:center;font-size:15px;color:#e6dfd0}
+.reset input{width:20px;height:20px;accent-color:var(--wait)}
+.note{display:grid;gap:6px;margin:0 0 14px}
+.note label{font-size:14px;color:var(--soft)}
+.note input{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1px solid rgba(230,235,239,.25);background:#141815;color:var(--cream);padding:0 12px}
+/* cards */
+.card{background:rgba(230,235,239,.07);border:1px solid rgba(230,235,239,.1);border-radius:8px;padding:clamp(16px,2vw,22px)}
+.card+.card{margin-top:14px}
+.card h2{font-size:21px;line-height:1.2;margin:0 0 4px;font-weight:700}
+.card>p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.q{margin:12px 0 0}.q>span{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{min-height:48px;border-radius:6px;border:1px solid rgba(230,235,239,.2);background:transparent;color:var(--cream);font-weight:600;font-size:14px;line-height:1.15;padding:4px 2px}
+.seg button b{display:block;font-size:17px}
+.seg button[aria-pressed=true]{background:var(--cj-acc-soft);color:var(--cj-ink);border-color:var(--cj-acc);box-shadow:inset 0 0 0 1px var(--cj-acc)}
+.seg.two button[aria-pressed=true].yes{background:var(--wait);border-color:var(--wait)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.pool button{min-height:44px;border-radius:6px;border:1px solid rgba(230,235,239,.2);background:transparent;color:var(--cream);font-size:14px;font-weight:600;line-height:1.2;padding:4px 8px}
+.pool button[aria-pressed=true]{background:var(--cj-acc-soft);color:var(--cj-ink);border-color:var(--cj-acc);box-shadow:inset 0 0 0 1px var(--cj-acc)}
+.wdl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wdl button{min-height:64px;border-radius:8px;border:0;font-weight:700;font-size:19px}
+.w{background:var(--gan);color:var(--sobre)}.d{background:var(--emp);color:#141815}.l{background:var(--per);color:var(--pert)}
+.tally{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--soft)}
+.tally b{color:var(--cream);font-size:20px;font-variant-numeric:tabular-nums;font-family:var(--cj-mono)}
+.tiny{font-size:13px;color:var(--soft);margin:10px 0 0}
+.linkbtn{background:none;border:0;padding:0;text-decoration:underline;color:inherit;min-height:32px}
+/* main */
+main{padding:clamp(36px,5vw,60px) 0}
+.sec{margin-bottom:clamp(40px,5vw,64px)}
+.sec>h2{font-size:clamp(26px,3vw,32px);line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:0 0 6px}
+.sec>p{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.games{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.games li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.res{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:18px}
+.games small{display:block;color:var(--mute);font-size:14px}.games li.empty{display:block;color:var(--mute)}
+.flag{font-size:13px;font-weight:700;border-radius:6px;padding:3px 10px;white-space:nowrap}
+.f-go{background:color-mix(in srgb,var(--go) 22%,transparent)}.f-wait,.f-check{background:color-mix(in srgb,var(--wait) 28%,transparent)}.f-stop{background:var(--stop);color:#fff}
+.empty{color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.panel h3{margin:0 0 4px;font-size:19px;line-height:1.25}
+.panel>p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:26px;border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent);position:relative;overflow:hidden}
+.bar .fl{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--dk)}
+.bar .fl.hot{background:var(--acc)}.bar .fl.thin{opacity:.45}.bar .fl.good{background:var(--go)}
+.bar .tr i{position:absolute;top:-3px;bottom:-3px;left:50%;border-left:2px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums;font-family:var(--cj-mono)}
+.bar small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
+.big{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
+.big div{flex:1 1 120px}.big b{display:block;font-size:34px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;font-family:var(--cj-mono)}
+.big b.hot{color:var(--acc)}.big span{color:var(--mute);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.day b{display:block;font-size:15px}.day small{color:var(--mute);font-size:13px;display:block}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.dots i{width:14px;height:14px;border-radius:4px;display:block}
+.dots i.x{outline:2px solid var(--ink);outline-offset:1px}
+.day.today{border-color:var(--acc)}
+.set{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.set label{display:flex;gap:10px;align-items:center;font-weight:600}
+.set select{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px}
+footer{color:var(--soft);padding:28px 0;font-size:15px}
+footer a{color:var(--cream)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.sig{grid-template-columns:minmax(0,1fr)}.lamps{grid-auto-flow:column;justify-self:start;border-radius:6px}.lamp{width:36px}.seg button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="cj-theme">
+/* Blundertopia design system, style A "Sala de análisis".
+   Source of truth: shared/theme.css. shared/restyle.py inlines it into every tool
+   between the cj-theme markers and recolours each tool's own CSS to these tokens. */
+:root{color-scheme:dark;
+--cj-bg:#141815;--cj-panel:#1d221d;--cj-panel2:#29302a;--cj-line:#39413a;--cj-line2:#4a544b;
+--cj-ink:#e6dfd0;--cj-soft:#c9c4b6;--cj-mute:#aaaa9e;
+--cj-acc:#6eb4a4;--cj-acc-ink:#251b05;--cj-acc-soft:#6eb4a433;
+--cj-good:#6eb4a4;--cj-warn:#dacc87;--cj-bad:#d26f55;--cj-info:#6496ca;
+--cj-sq-l:#dfe4e8;--cj-sq-d:#7b8e9b;
+--cj-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+--cj-mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+--cj-r:6px;--cj-ease:cubic-bezier(.2,.7,.2,1)}
+[hidden]{display:none!important}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--cj-sans);font-feature-settings:"ss02"}
+:where(button,input,select,textarea){font-family:inherit}
+:where(h1,h2,h3){letter-spacing:-.015em}
+:where(code,kbd,samp,.mono,.san,.moves,.pgn,.fen){font-family:var(--cj-mono)}
+:where(button,a,input,select,textarea,summary,label){transition:background-color .16s var(--cj-ease),border-color .16s var(--cj-ease),color .16s var(--cj-ease),box-shadow .16s var(--cj-ease),opacity .16s var(--cj-ease),transform .09s var(--cj-ease),filter .16s var(--cj-ease)}
+:where(button:not(:disabled)):active{transform:translateY(1px)}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){background-color:var(--cj-panel2);color:var(--cj-ink);border:1px solid var(--cj-line);border-radius:var(--cj-r)}
+:where(input,select,textarea):focus{border-color:var(--cj-acc);outline:none;box-shadow:0 0 0 3px var(--cj-acc-soft)}
+:focus-visible{outline:2px solid var(--cj-acc)!important;outline-offset:2px}
+input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:var(--cj-acc)}
+::placeholder{color:var(--cj-mute);opacity:1}
+::selection{background:#6eb4a455;color:#fff}
+*{scrollbar-color:var(--cj-line2) transparent;scrollbar-width:thin}
+.cb-toast{font-family:var(--cj-sans)!important;background:#141815ee!important;color:var(--cj-ink)!important;border:1px solid var(--cj-line2)!important;border-radius:var(--cj-r)!important}
+.cb-hover{box-shadow:inset 0 0 0 3px #6eb4a4cc!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+</style>
+<link rel="stylesheet" href="/local/v2.css?v=b11b5b1628"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=71a5a26437"></script><script defer src="/local/guia.js?v=9cb3e510db"></script><script defer src="/local/v2.js?v=d9af67224a"></script><link rel="stylesheet" href="/local/desktop.css?v=0a48c56ae1">
+</head><body data-studio="tilt-guard">
+<header class="hero"><div class="in">
+<nav><a class="brand" href="/"><i></i>Blundertopia</a><span class="sync" id="sync">Cargando…</span></nav>
+<div class="top">
+<section aria-live="polite">
+<p class="when" id="when"></p>
+<h1>Pausa mental</h1>
+<div class="sig s-check" id="sig">
+<div class="lamps" aria-hidden="true"><div class="lamp r"></div><div class="lamp y"></div><div class="lamp g"></div></div>
+<div id="vbody"><p class="vt">Registrar</p><p class="vs">Tres preguntas antes de jugar.</p></div>
+</div>
+<ul class="rules">
+<li style="--c:var(--stop)"><b>Dos derrotas seguidas</b>Evitá más partidas por puntos hoy.</li>
+<li style="--c:var(--wait)"><b>Después de perder</b>Descansá antes de volver a jugar.</li>
+<li style="--c:#aaaa9e"><b>Poco ánimo o energía</b>Elegí una amistosa o un ejercicio.</li>
+</ul>
+</section>
+<div>
+<section class="card" id="checkin">
+<h2 id="cih">Antes de jugar</h2>
+<p id="cip">¿Cómo estás ahora?</p>
+<div class="q"><span>Ánimo</span><div class="seg" id="mood"></div></div>
+<div class="q"><span>Energía</span><div class="seg" id="energy"></div></div>
+<div class="q"><span>¿Querés recuperar puntos perdidos?</span><div class="seg two" id="rev"><button type="button" data-v="1" class="yes" aria-pressed="false">Un poco</button><button type="button" data-v="0" aria-pressed="false">No</button></div></div>
+<div class="row"><button class="btn" id="ciSave" type="button" disabled>Registrar</button><span class="tiny" id="ciHint" style="margin:0">Elegí las tres respuestas.</span></div>
+</section>
+<section class="card" id="log">
+<h2>Después de jugar</h2>
+<p>Registrá el resultado al terminar.</p>
+<div class="pool" id="pool"><button type="button" data-v="focus" aria-pressed="true">Con concentración</button><button type="button" data-v="audio" aria-pressed="false">Con audio</button></div>
+<div class="wdl"><button type="button" class="w" data-r="w">Victoria</button><button type="button" class="d" data-r="d">Tablas</button><button type="button" class="l" data-r="l">Derrota</button></div>
+<div class="tally" id="tally"></div>
+</section>
+</div>
+</div></div></header>
+<main><div class="in">
+<section class="sec" id="today">
+<h2 id="todayH">Partidas de hoy</h2>
+<p id="todayP">Cada partida guarda la recomendación que recibiste al empezar. Después podés revisar si la seguiste.</p>
+<ul class="games" id="games"></ul>
+<div class="row"><button class="btn" id="done" type="button">Terminar por hoy</button><button class="linkbtn" id="undo" type="button">Deshacer última partida</button></div>
+</section>
+<section class="sec">
+<h2 id="neH">Tus registros</h2>
+<p>Se actualiza con cada partida que registrás. Interpretá con cautela los grupos de menos de 10 partidas.</p>
+<div class="cols">
+<div class="panel"><h3>Puntos según tu ánimo inicial</h3><div class="bars" id="n1"></div></div>
+<div class="panel"><h3>Puntos según tu energía inicial</h3><div class="bars" id="n2"></div></div>
+<div class="panel"><h3>¿Seguiste tus propias reglas?</h3><p>Partidas iniciadas con cada recomendación.</p><div class="bars" id="n3"></div><div class="big" id="n4"></div></div>
+</div>
+</section>
+<section class="sec">
+<h2>Últimos 14 días</h2>
+<p>El contorno marca una partida iniciada después del aviso de parar.</p>
+<div class="days" id="days"></div>
+</section>
+<section class="sec">
+<h2>Ajustes</h2>
+<div class="set panel">
+<label for="cap">Partidas con concentración por día <select id="cap"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label for="cool">Pausa después de perder <select id="cool"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>
+</div>
+<p class="tiny" style="color:var(--mute)">El día cambia a las 5 de la mañana. Las partidas de madrugada cuentan para el día anterior.</p>
+</section>
+</div></main>
+<footer><div class="in">Volver al <a href="/">inicio de Blundertopia</a>.</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOODS=['Muy mal','Mal','Bien','Muy bien','Genial'],ENERGY=['Nula','Baja','Media','Alta','Plena'];
+const STALE=4*3600e3;
+const LS='tilt-v1';
+let S={days:{},settings:{cap:2,cool:10}};
+try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c&&c.days)S=Object.assign(S,c)}catch(e){}
+let draft={mood:0,energy:0,rev:-1},pool='focus',db=null,ready=false,pend=Promise.resolve();
+const hot=window.blunderApi?.hot;
+const dayKey=t=>journeyDay.key(t);
+const today=()=>{const k=dayKey(Date.now());return S.days[k]||(S.days[k]={date:k,checkins:[],games:[],closed:false})};
+const hm=t=>new Date(t).toLocaleTimeString('es-AR',{hour:'numeric',minute:'2-digit'});
+const lossRun=g=>{let n=0;for(let i=g.length-1;i>=0&&g[i].r==='l';i--)n++;return n};
+const score=a=>a.length?Math.round(100*a.reduce((s,g)=>s+(g.r==='w'?1:g.r==='d'?.5:0),0)/a.length):0;
+
+function verdict(now){
+  const d=today(),g=d.games,last=g[g.length-1],ci=d.checkins[d.checkins.length-1],L=lossRun(g),cool=S.settings.cool*60e3;
+  const focus=g.filter(x=>x.pool==='focus').length;
+  if(d.closed)return{k:'stop',t:'Día cerrado',s:'Sesión cerrada. Volvé mañana.',why:[]};
+  if(L>=2)return{k:'stop',t:'Evitá más partidas por puntos hoy',s:'Dos derrotas seguidas. Se recomienda terminar la sesión.',why:['Seguir jugando para recuperar puntos suele dar malos resultados. Se recomienda descansar.'],acts:'stop'};
+  if(!ci||now-ci.t>STALE)return{k:'check',t:'Antes de empezar',s:g.length?'Pasó un tiempo desde tu último registro.':'Tres preguntas antes de jugar.',why:[]};
+  if(last&&last.r==='l'&&ci.t<last.t)return{k:'check',t:'Volvé a evaluar cómo estás',s:'Acabás de perder. Registrá cómo estás antes de volver a jugar.',why:[]};
+  if(ci.mood<=1||ci.energy<=1)return{k:'stop',t:'Hoy evitá jugar por puntos',s:'Indicás que estás '+(ci.mood<=1?'muy mal':'sin energía')+'. Se sugiere un ejercicio.',why:['Podés entrenar sin arriesgar puntos.'],acts:'train'};
+  if(last&&last.r==='l'&&now-last.t<cool)return{k:'wait',t:'Hacé una pausa',cd:last.t+cool,s:'Descansá antes de volver a jugar.',why:['Volvé cuando ya no estés pensando en la partida que perdiste.'],acts:'reset'};
+  if(ci.rev===1&&now-ci.t<cool)return{k:'wait',t:'Hacé una pausa',cd:ci.t+cool,s:'El deseo de recuperar puntos puede llevar a jugar en exceso.',why:['Concentrate en la posición. Si al terminar la pausa seguís pensando en recuperar puntos, jugá una amistosa.'],acts:'reset'};
+  if(ci.mood===2||ci.energy===2)return{k:'wait',t:'Jugá una amistosa',s:'Estás '+(ci.mood===2?'con poco ánimo':'cansado')+'. Elegí una amistosa o una partida con audio.',why:['Guardá las partidas por puntos para cuando te sientas bien.']};
+  if(focus>=S.settings.cap)return{k:'wait',t:'Completaste las partidas de concentración',s:focus+' partida'+(focus>1?'s':'')+' de concentración'+' hoy. Podés jugar con audio o entrenar.',why:['Reservá entre 30 y 45 minutos al día para jugar con plena concentración.']};
+  const why=[];
+  if(last&&last.r==='w')why.push('Última partida ganada. Mantené la rutina.');
+  if(L===1)why.push('Una derrota hoy. Con otra, la sesión termina.');
+  if(!why.length)why.push('Antes de mover, revisá jaques, capturas y amenazas.');
+  return{k:'go',t:'Jugar',s:L===1?'Si volvés a perder, cerrá la sesión.':'Estás listo para jugar.',why};
+}
+
+let tick=null;
+function renderSig(){
+  const v=verdict(Date.now());
+  $('sig').className='sig s-'+v.k;
+  let h=`<p class="vt">${v.t}</p><p class="vs">${v.s}</p>`;
+  if(v.cd){const r=Math.max(0,v.cd-Date.now()),m=Math.floor(r/60e3),s=Math.floor(r%60e3/1e3);h+=`<div class="cd" id="cd">${m}:${String(s).padStart(2,'0')}</div>`}
+  if(v.why.length)h+='<ul class="why">'+v.why.map(w=>`<li>${w}</li>`).join('')+'</ul>';
+  if(v.acts==='reset'){
+    const last=today().games.at(-1);
+    h+='<ul class="reset">'+['Levantate y tomá agua','Respirá cuatro veces, soltando el aire despacio','Apartá la vista del tablero'].map((t,i)=>`<li><input type="checkbox" id="rs${i}"><label for="rs${i}">${t}</label></li>`).join('')+'</ul>';
+    if(last&&last.r==='l')h+=`<div class="note"><label for="mist">¿Dónde cambió la partida? Una línea, sin volver a verla.</label><input id="mist" maxlength="140" value="${esc(last.note||'')}" placeholder="No vi un jaque de alfil en la jugada 14"></div>`;
+  }
+  if(v.acts==='stop'||v.acts==='train')h+=`<div class="acts"><a class="btn" href="/">Volver a entrenar</a>${today().closed?'':'<button class="btn ghost" type="button" id="close2">Cerrar el día</button>'}</div>`;
+  if(v.k==='check')h+=`<div class="acts"><a class="btn" href="#checkin">Registrar</a></div>`;
+  $('vbody').innerHTML=h;
+  const mi=$('mist');if(mi)mi.onchange=()=>{const l=today().games.at(-1);if(l){l.note=mi.value.trim();save()}};
+  const c2=$('close2');if(c2)c2.onclick=closeDay;
+  clearInterval(tick);
+  if(v.cd)tick=setInterval(()=>{const r=v.cd-Date.now();if(r<=0){clearInterval(tick);renderAll();return}const e=$('cd');if(e)e.textContent=Math.floor(r/60e3)+':'+String(Math.floor(r%60e3/1e3)).padStart(2,'0')},500);
+  else if(v.k!=='stop')tick=setInterval(()=>{if(verdict(Date.now()).k!==v.k)renderAll()},30e3);
+}
+
+function segs(id,labels,key){
+  $(id).innerHTML=labels.map((l,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${draft[key]===i+1}"><b>${i+1}</b>${l}</button>`).join('');
+}
+function renderCheckin(){
+  segs('mood',MOODS,'mood');segs('energy',ENERGY,'energy');
+  for(const b of $('rev').children)b.setAttribute('aria-pressed',String(+b.dataset.v===draft.rev));
+  const ok=draft.mood&&draft.energy&&draft.rev>=0;$('ciSave').disabled=!ok;$('ciHint').textContent=ok?'':'Elegí las tres respuestas.';
+  const d=today(),ci=d.checkins.at(-1),last=d.games.at(-1);
+  const re=last&&ci&&last.r==='l'&&ci.t<last.t;
+  $('cih').textContent=re?'Nuevo control después de la derrota':ci&&Date.now()-ci.t<STALE?'Control de las '+hm(ci.t):'Antes de jugar';
+  $('cip').textContent=re?'¿Cambió tu estado después de la derrota?':ci&&Date.now()-ci.t<STALE?'Si te sentís distinto, podés volver a registrarlo.':'¿Cómo estás ahora?';
+}
+function renderLog(){
+  for(const b of $('pool').children)b.setAttribute('aria-pressed',String(b.dataset.v===pool));
+  const g=today().games,w=g.filter(x=>x.r==='w').length,dr=g.filter(x=>x.r==='d').length,l=g.filter(x=>x.r==='l').length,f=g.filter(x=>x.pool==='focus').length;
+  $('tally').innerHTML=`<span><b>${w}</b> victorias</span><span><b>${dr}</b> tablas</span><span><b>${l}</b> derrotas</span><span><b>${lossRun(g)}</b> derrotas seguidas</span><span><b>${f}/${S.settings.cap}</b> con concentración</span>`;
+}
+const RES={w:'Victoria',d:'Tablas',l:'Derrota'},FL={go:'Con recomendación favorable',wait:'Durante la pausa',check:'Sin registro',stop:'Después del aviso'};
+function renderToday(){
+  const d=today(),g=d.games;
+  $('todayH').textContent=g.length?`Hoy: ${g.length} partida${g.length>1?'s':''}, ${score(g)}%`:"Partidas de hoy";
+  $('games').innerHTML=g.length?g.map(x=>`<li><span class="res ${x.r}">${x.r.toUpperCase()}</span><div><b>${RES[x.r]}</b> · ${x.pool==='focus'?'Con concentración':'Con audio'}<small>${hm(x.t)}${x.note?' · '+esc(x.note):''}</small></div><span class="flag f-${x.v}">${FL[x.v]||''}</span></li>`).join(''):'<li class="empty">Sin partidas hoy. Registrá tu estado antes de jugar.</li>';
+  $('undo').hidden=!g.length;$('done').hidden=d.closed;
+}
+function bars(id,rows){
+  $(id).innerHTML=rows.map(r=>`<div class="bar"><span>${r.l}${r.n!=null?`<small>${r.n} partida${r.n===1?'':'s'}</small>`:''}</span><div class="tr"><div class="fl ${r.c||''}" style="width:${Math.min(100,r.p)}%"></div>${r.mid?'<i></i>':''}</div><b>${r.txt??r.p+'%'}</b></div>`).join('');
+}
+function renderNew(){
+  const all=[];
+  for(const d of Object.values(S.days))for(const g of d.games||[]){const ci=(d.checkins||[]).filter(c=>c.t<=g.t).at(-1);all.push({...g,ci:ci&&g.t-ci.t<STALE?ci:null})}
+  $('neH').parentElement.hidden=$('days').parentElement.hidden=!all.length;
+  $('neH').textContent=all.length?`Tus registros: ${all.length} partida${all.length>1?'s':''}`:'Tus registros';
+  const grp=(f,labs)=>labs.map((l,i)=>{const a=all.filter(g=>g.ci&&f(g.ci)===i);return{l,n:a.length,p:score(a),mid:1,txt:a.length?score(a)+'%':'–',c:a.length>=10?'':'thin'}});
+  const lv=v=>v<=2?0:v===3?1:2;
+  bars('n1',grp(c=>lv(c.mood),['Muy mal o mal','OK','Bien o genial']));
+  bars('n2',grp(c=>lv(c.energy),['Sin energía o cansado','OK','Con energía']));
+  const by=k=>all.filter(g=>g.v===k);
+  bars('n3',[['go','Con recomendación favorable'],['wait','Con pausa o amistosa'],['stop','Con aviso de parar'],['check','Sin registro']].map(([k,l])=>{const a=by(k);return{l,n:a.length,p:score(a),txt:a.length?score(a)+'%':'–',mid:1,c:k==='stop'?'hot':k==='go'?'good':''}}));
+  const ds=Object.values(S.days),broke=ds.filter(d=>(d.games||[]).some(g=>g.v==='stop')).length;
+  $('n4').innerHTML=`<div><b>${ds.filter(d=>d.closed).length}</b><span>días que cerraste</span></div><div><b class="${broke?'hot':''}">${broke}</b><span>días que seguiste jugando tras el aviso</span></div>`;
+}
+function renderDays(){
+  const out=[];
+  for(let i=13;i>=0;i--){const k=dayKey(Date.now()-i*864e5),d=S.days[k],g=d?.games||[];
+    const dt=new Date(k+'T12:00:00');
+    out.push(`<div class="day${i===0?' today':''}"><b>${dt.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'})}</b><div class="dots">${g.map(x=>`<i class="${x.r}${x.v==='stop'?' x':''}" title="${RES[x.r]}"></i>`).join('')}</div><small>${g.length?g.length+' partida'+(g.length>1?'s':'')+', '+score(g)+'%':d?.checkins?.length?'Registro sin partidas':'Descanso'}</small></div>`)}
+  $('days').innerHTML=out.join('');
+}
+function renderAll(){
+  $('when').textContent=journeyDay.start().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+  renderSig();renderCheckin();renderLog();renderToday();renderNew();renderDays();
+  $('cap').value=String(S.settings.cap);$('cool').value=String(S.settings.cool);
+}
+
+function cacheLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function save(key){
+  key=key||dayKey(Date.now());cacheLocal();
+  if(!db||!ready)return;
+  const body=JSON.parse(JSON.stringify(S.days[key]));
+  pend=pend.then(()=>db.collection('days').doc(key).set(body)).then(()=>status('')).catch(e=>status(e?.code==='quota_exceeded'?'El almacenamiento está lleno.':'No se pudo sincronizar. Guardado en este dispositivo.'));
+}
+function saveSettings(){cacheLocal();if(db&&ready)pend=pend.then(()=>db.doc('settings/main').set({...S.settings})).catch(()=>{})}
+function status(t){$('sync').textContent=t}
+
+$('mood').onclick=e=>{const b=e.target.closest('button');if(b){draft.mood=+b.dataset.v;renderCheckin()}};
+$('energy').onclick=e=>{const b=e.target.closest('button');if(b){draft.energy=+b.dataset.v;renderCheckin()}};
+$('rev').onclick=e=>{const b=e.target.closest('button');if(b){draft.rev=+b.dataset.v;renderCheckin()}};
+$('ciSave').onclick=()=>{const c={t:Date.now(),mood:draft.mood,energy:draft.energy,rev:draft.rev};today().checkins.push(c);c.v=verdict(c.t).k;draft={mood:0,energy:0,rev:-1};save();use('checkins',c.v);renderAll();$('sig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+$('pool').onclick=e=>{const b=e.target.closest('button');if(b){pool=b.dataset.v;renderLog()}};
+document.querySelector('.wdl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const d=today(),prev=d.games.at(-1),now=Date.now();
+  // signal when the game started: estimate the start from a typical game length, never before the previous game ended
+  const v=verdict(Math.max(prev?prev.t+1e3:0,now-(pool==='focus'?25:15)*60e3)).k;
+  d.games.push({t:Date.now(),r:b.dataset.r,pool,v});save();use('games',v);renderAll()};
+$('undo').onclick=()=>{const d=today();if(d.games.length){d.games.pop();save();use('undos');renderAll()}};
+function closeDay(){today().closed=true;save();use('closed');renderAll()}
+// usage log shared by all tools: usage/<day> {date, tool, sessions:[...], last}
+const SID=Date.now(),visit={id:SID,start:SID,end:SID,secs:0,mode:'visit',items:0,correct:0,checkins:0,games:0,undos:0,closed:0,signals:[],opened_on:null};
+let U=null,uDirty=true;
+function use(ev,sig){if(ev)visit[ev]++;if(sig){visit.signals.push(sig);if(ev==='games'&&sig==='go')visit.correct++}visit.items=visit.checkins+visit.games;visit.mode=visit.games?'play':visit.checkins?'checkin':'visit';uDirty=true;if(ev)writeUse()}
+function writeUse(){
+  if(!db||!U||!uDirty)return;uDirty=false;
+  const k=dayKey(SID),now=Date.now();visit.end=now;visit.secs=Math.round((now-SID)/1e3);
+  const ss=U.sessions.filter(x=>x.id!==SID).concat([{...visit,signals:[...visit.signals]}]);
+  U={...U,sessions:ss};
+  pend=pend.then(()=>db.doc('usage/'+k).set({date:k,tool:'tilt',sessions:ss,last:now})).catch(()=>{});
+}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){uDirty=true;writeUse()}});
+$('done').onclick=closeDay;
+$('cap').onchange=e=>{S.settings.cap=+e.target.value;saveSettings();renderAll()};
+$('cool').onchange=e=>{S.settings.cool=+e.target.value;saveSettings();renderAll()};
+hot?.snapshot(()=>({draft,pool}));
+const boot=d=>{if(d?.draft)draft=d.draft;if(d?.pool)pool=d.pool;renderAll()};
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+const jump=()=>{const t={'#log':'log','#checkin':'checkin'}[location.hash];if(t)$(t).scrollIntoView({block:'start'})};
+addEventListener('hashchange',jump);setTimeout(jump,50);
+
+(async()=>{
+  const timer=setTimeout(()=>status('Esperando al servidor local. Guardando en este dispositivo.'),10e3);
+  try{db=await window.blunderApi?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);status('Guardado solo en este dispositivo');return}
+  db.doc('usage/'+dayKey(SID)).onSnapshot(s=>{if(s.metadata.fromCache&&!U)return;const v=s.exists?s.data():{};if(!U){U={sessions:[...(v.sessions||[])]};visit.opened_on=verdict(Date.now()).k;writeUse()}else U={sessions:[...(v.sessions||[])]}},()=>{});
+  db.doc('settings/main').onSnapshot(s=>{if(s.exists){const v=s.data();S.settings={cap:+v.cap||2,cool:+v.cool||10};renderAll()}},()=>{});
+  db.collection('days').orderBy('date','desc').limit(120).onSnapshot(snap=>{
+    const local=S.days;const fresh={};
+    for(const doc of snap.docs){const v=doc.data();fresh[doc.id]={date:doc.id,checkins:[...(v.checkins||[])],games:[...(v.games||[])],closed:!!v.closed}}
+    if(!snap.metadata.fromCache){
+      clearTimeout(timer);
+      const first=!ready;ready=true;
+      // days logged on this device before the account answered get uploaded once
+      const up=[];
+      if(first)for(const k in local){const a=local[k],b=fresh[k],n=x=>x?x.games.length+x.checkins.length:0;if(n(a)>n(b)){fresh[k]=a;up.push(k)}}
+      S.days=fresh;up.forEach(k=>save(k));
+      status('');
+    }
+    S.days=ready?fresh:Object.assign({},local,fresh);cacheLocal();renderAll();
+  },e=>{clearTimeout(timer);status('Sin conexión al servidor local. Guardando en este dispositivo.')});
+})();
+}
+</script>
+</body></html>

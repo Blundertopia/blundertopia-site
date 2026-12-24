@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/local/fonts/plex.css?v=30fadd6752">
+<script src="/local/shim.js?v=4f9ab5a6f7" data-ns="endgames" data-tool="endgames"></script><script src="/local/dia.js?v=22490bbb8c"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My endgames · Blundertopia</title>
+<meta name="description" content="Practice endgames against the engine.">
+<style>
+:root{color-scheme:dark;--bg:#141815;--pn:#1d221d;--ln:#39413a;--ink:#e6dfd0;--mute:#aaaa9e;--lt:#dfe4e8;--dk:#7b8e9b;--fr:#1d221d;--acc:#6eb4a4;--good:#6eb4a4;--fine:#dacc87}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 IBM Plex Sans,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{padding-bottom:0}
+h1{font-weight:700;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px}
+h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+.top p{margin:0;color:var(--mute);max-width:62ch}
+.wrap,.top>div,.lower{max-width:1240px;margin:auto}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.play{display:grid;gap:12px;justify-items:center}
+.status{width:100%;max-width:640px;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.status .dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--mute)}
+.status.w .dot{background:#e6dfd0}.status.b .dot{background:#090b0c;outline:2px solid var(--mute)}
+.status.win{color:var(--good)}.status.lose{color:var(--acc)}
+.bwrap{width:100%;max-width:min(640px,78vh);padding:10px;background:var(--fr);border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 #39413a}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:3px;overflow:hidden;touch-action:manipulation}
+[hidden]{display:none!important}
+.sq{position:relative;border:0;padding:0;margin:0;border-radius:0;min-height:0;aspect-ratio:1;cursor:pointer;background:var(--dk);display:block}
+.sq.l{background:var(--lt)}
+.sq:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;z-index:2}
+.sq.last::before,.sq.sel::before,.sq.hint::before{content:"";position:absolute;inset:0;pointer-events:none}
+.sq.last::before{background:color-mix(in srgb,var(--ultc) 62%,transparent)}
+.sq.sel::before{background:color-mix(in srgb,var(--sele) 78%,transparent)}
+.sq.hint::before{box-shadow:inset 0 0 0 5px var(--good)}
+.sq .tg{position:absolute;inset:36%;border-radius:50%;background:rgba(14,17,20,.38);pointer-events:none}
+.sq .tg.cap{inset:4%;background:none;border:5px solid rgba(14,17,20,.38)}
+.sq svg{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.sq .c{position:absolute;font-size:13px;font-weight:600;pointer-events:none;line-height:1}
+.sq .c.r{top:3px;left:4px}.sq .c.f{bottom:3px;right:4px}
+.sq.l .c{color:var(--dk)}.sq:not(.l) .c{color:var(--lt)}
+.side hr{border:0;border-top:1px solid var(--ln);margin:4px 0;width:100%}
+.clk{margin-left:auto;font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;background:var(--pn);padding:4px 12px;border-radius:8px;color:var(--ink);font-family:var(--cj-mono)}.clk.low{color:var(--acc)}
+details.known summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:32px;padding:4px 0}details.known .seg{margin-top:6px}
+button.ghost{background:none;border:1px solid var(--ln);color:var(--mute);font-weight:400;font-size:15px}
+.glink{color:var(--lt)}.daily{display:grid;gap:6px}.fb,#mast{margin:0}
+.promo{display:flex;gap:10px;align-items:center;font-weight:600}
+.side{display:grid;gap:16px;background:var(--pn);border-radius:6px;padding:clamp(16px,2vw,24px)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+#drills{display:grid;gap:10px}.grp>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+button{font:600 16px/1.2 IBM Plex Sans,system-ui,sans-serif;color:var(--ink);background:var(--ln);border:0;border-radius:8px;min-height:44px;padding:10px 14px;cursor:pointer}
+button:hover{background:#39413a}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--cj-acc-soft);color:var(--cj-ink);border-color:var(--cj-acc);box-shadow:inset 0 0 0 1px var(--cj-acc)}
+button.pri{background:var(--acc);color:#141815}
+button:disabled{opacity:.45;cursor:default}
+.seg.lv button{min-height:40px;padding:8px 12px;font-size:15px}
+.read b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:700}
+.read span{color:var(--mute)}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.moves{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto}
+.moves li{background:var(--bg);border-radius:6px;padding:4px 8px;font-size:15px;display:flex;gap:6px;align-items:center}
+.moves li i{font-style:normal;font-size:13px;font-weight:600}
+.g-best{color:var(--good)}.g-fine{color:var(--fine)}.g-bad{color:var(--acc)}.g-cpu{color:var(--mute)}
+.fb{min-height:48px;margin:0;font-size:16px}
+.opt{display:flex;gap:10px;align-items:center;color:var(--mute);min-height:44px}
+.opt input{width:20px;height:20px;accent-color:var(--acc)}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px)}
+@media(max-width:820px){.lower{grid-template-columns:minmax(0,1fr)}}
+.tips ul{margin:0;padding-left:20px}.tips li{margin-bottom:8px;max-width:66ch}
+.rows{display:grid;gap:14px}
+.row .nm{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.row .nm span{color:var(--mute);font-weight:400;font-size:15px}
+.bar{height:12px;background:var(--pn);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.small{color:var(--mute);font-size:14px}
+.load{width:100%;max-width:640px}
+.load .bar{background:var(--ln)}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<script src="chess.js?v=25316928fc"></script>
+<script src="/sound.js?v=81580a76b1" data-tool="endgame-trainer"></script>
+<script src="/board.js?v=53954f14a2"></script>
+<style id="cj-theme">
+/* Blundertopia design system, style A "Sala de análisis".
+   Source of truth: shared/theme.css. shared/restyle.py inlines it into every tool
+   between the cj-theme markers and recolours each tool's own CSS to these tokens. */
+:root{color-scheme:dark;
+--cj-bg:#141815;--cj-panel:#1d221d;--cj-panel2:#29302a;--cj-line:#39413a;--cj-line2:#4a544b;
+--cj-ink:#e6dfd0;--cj-soft:#c9c4b6;--cj-mute:#aaaa9e;
+--cj-acc:#6eb4a4;--cj-acc-ink:#251b05;--cj-acc-soft:#6eb4a433;
+--cj-good:#6eb4a4;--cj-warn:#dacc87;--cj-bad:#d26f55;--cj-info:#6496ca;
+--cj-sq-l:#dfe4e8;--cj-sq-d:#7b8e9b;
+--cj-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+--cj-mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+--cj-r:6px;--cj-ease:cubic-bezier(.2,.7,.2,1)}
+[hidden]{display:none!important}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--cj-sans);font-feature-settings:"ss02"}
+:where(button,input,select,textarea){font-family:inherit}
+:where(h1,h2,h3){letter-spacing:-.015em}
+:where(code,kbd,samp,.mono,.san,.moves,.pgn,.fen){font-family:var(--cj-mono)}
+:where(button,a,input,select,textarea,summary,label){transition:background-color .16s var(--cj-ease),border-color .16s var(--cj-ease),color .16s var(--cj-ease),box-shadow .16s var(--cj-ease),opacity .16s var(--cj-ease),transform .09s var(--cj-ease),filter .16s var(--cj-ease)}
+:where(button:not(:disabled)):active{transform:translateY(1px)}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){background-color:var(--cj-panel2);color:var(--cj-ink);border:1px solid var(--cj-line);border-radius:var(--cj-r)}
+:where(input,select,textarea):focus{border-color:var(--cj-acc);outline:none;box-shadow:0 0 0 3px var(--cj-acc-soft)}
+:focus-visible{outline:2px solid var(--cj-acc)!important;outline-offset:2px}
+input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:var(--cj-acc)}
+::placeholder{color:var(--cj-mute);opacity:1}
+::selection{background:#6eb4a455;color:#fff}
+*{scrollbar-color:var(--cj-line2) transparent;scrollbar-width:thin}
+.cb-toast{font-family:var(--cj-sans)!important;background:#141815ee!important;color:var(--cj-ink)!important;border:1px solid var(--cj-line2)!important;border-radius:var(--cj-r)!important}
+.cb-hover{box-shadow:inset 0 0 0 3px #6eb4a4cc!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+</style>
+<link rel="stylesheet" href="/local/v2.css?v=b11b5b1628"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=0708f8902a"></script><script defer src="/local/v2.js?v=e700309859"></script><link rel="stylesheet" href="/local/desktop.css?v=0a48c56ae1">
+</head>
+<body data-studio="endgames">
+<header class="band top"><div>
+<h1>My endgames</h1>
+</div></header>
+<main class="band">
+<div class="wrap">
+<section class="play">
+<div class="status" id="status"><i class="dot"></i><span id="stxt">Preparing the endgame tablebases…</span><span class="clk" id="clk" hidden></span></div>
+<div class="load" id="load"><div class="small" id="ltxt">Calculating queen endgames</div><div class="bar"><i id="lbar" style="width:0%"></i></div></div>
+<div class="bwrap"><div class="board" id="board" aria-label="Board"></div></div>
+<div class="promo" id="promo" hidden><span>Promote to</span><button id="pQ">Queen</button><button id="pR">Rook</button></div>
+</section>
+<aside class="side">
+<div class="read"><b id="big">…</b><span id="sub"></span></div>
+<p class="fb" id="fb"></p>
+<p class="small" id="mast"></p>
+<a class="small glink" id="glink" hidden target="_blank" rel="noopener">View game on Lichess</a>
+<div class="btns"><button id="hint">Hint</button><button id="undo">Undo</button><button id="retry">Restart</button><button id="new" class="pri">Another position</button></div>
+<ol class="moves" id="moves" aria-label="Moves"></ol>
+<hr>
+<div class="daily"><button id="set">Set of the day</button><span class="small" id="setinfo"></span></div>
+<label class="drillSelect">Exercise<select id="endChoice"></select></label><div hidden><div class="seg" id="drills" role="group" aria-label="Exercise"></div></div>
+<button id="known" class="ghost"></button>
+<div><div class="small">Difficulty</div><div class="seg lv" id="lvls" role="group" aria-label="Difficulty"></div></div>
+<label class="opt"><input type="checkbox" id="dtm" checked> Evaluation and distance to mate</label>
+<label class="opt"><input type="checkbox" id="coords" checked> Coordinates</label>
+<label class="opt"><input type="checkbox" id="clock"> 5 + 5 clock</label>
+</aside>
+</div>
+</main>
+<section class="band tips">
+<div class="lower">
+<div><h2 id="tiph">Technique</h2><ul id="tips"></ul></div>
+<div><h2>Your results</h2><div class="rows" id="stats"></div><p class="small" id="last"></p></div>
+</div>
+</section>
+<script>
+// Perfect-play solver for KQK, KRK and KPK (White has the extra piece).
+// Index = wk*4096 + bk*64 + p. Values: plies to mate (>=0), -1 draw, -2 illegal.
+const EG = (() => {
+  const N = 262144, ILL = -2, DRAW = -1;
+  const fl = s => s & 7, rk = s => s >> 3;
+  const KM = [], ADJ = new Uint8Array(4096);
+  for (let s = 0; s < 64; s++) {
+    KM[s] = [];
+    for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) {
+      if (!df && !dr) continue;
+      const f = fl(s) + df, r = rk(s) + dr;
+      if (f >= 0 && f < 8 && r >= 0 && r < 8) { KM[s].push(r * 8 + f); ADJ[s * 64 + r * 8 + f] = 1; }
+    }
+  }
+  const DIRS = { R: [[1,0],[-1,0],[0,1],[0,-1]], Q: [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]] };
+  const adj = (a, b) => ADJ[a * 64 + b] === 1;
+  // squares the piece attacks; sliders blocked by `block` squares
+  function pieceAttacks(t, p, blocks) {
+    const out = [];
+    if (t === 'P') {
+      const f = fl(p), r = rk(p);
+      if (r < 7) { if (f > 0) out.push(p + 7); if (f < 7) out.push(p + 9); }
+      return out;
+    }
+    for (const [df, dr] of DIRS[t]) {
+      let f = fl(p) + df, r = rk(p) + dr;
+      while (f >= 0 && f < 8 && r >= 0 && r < 8) {
+        const s = r * 8 + f; out.push(s);
+        if (blocks.includes(s)) break;
+        f += df; r += dr;
+      }
+    }
+    return out;
+  }
+  // is square s attacked by white (black king removed, so x-ray behind it counts)
+  function attacked(t, wk, p, s) {
+    if (adj(wk, s)) return true;
+    return pieceAttacks(t, p, [wk]).includes(s);
+  }
+  // black king moves: returns list of {to, cap} ; cap = captures the piece (draw)
+  function blackMoves(t, wk, bk, p) {
+    const out = [];
+    for (const n of KM[bk]) {
+      if (n === p) { if (!adj(n, wk)) out.push({ to: n, cap: true }); continue; }
+      if (n === wk) continue;
+      if (!attacked(t, wk, p, n)) out.push({ to: n, cap: false });
+    }
+    return out;
+  }
+  // white moves: {piece:'K'|t, to, idx (black-to-move index in table of type nt), nt}
+  function whiteMoves(t, wk, bk, p) {
+    const out = [];
+    for (const n of KM[wk]) {
+      if (n === p || n === bk || adj(n, bk)) continue;
+      out.push({ piece: 'K', from: wk, to: n, nt: t, idx: n * 4096 + bk * 64 + p });
+    }
+    if (t === 'P') {
+      const one = p + 8;
+      if (one !== wk && one !== bk) {
+        if (rk(one) === 7) {
+          for (const nt of ['Q', 'R']) out.push({ piece: 'P', from: p, to: one, nt, promo: nt, idx: wk * 4096 + bk * 64 + one });
+        } else {
+          out.push({ piece: 'P', from: p, to: one, nt: 'P', idx: wk * 4096 + bk * 64 + one });
+          const two = p + 16;
+          if (rk(p) === 1 && two !== wk && two !== bk) out.push({ piece: 'P', from: p, to: two, nt: 'P', idx: wk * 4096 + bk * 64 + two });
+        }
+      }
+    } else {
+      for (const n of pieceAttacks(t, p, [wk, bk])) {
+        if (n === wk || n === bk) continue;
+        out.push({ piece: t, from: p, to: n, nt: t, idx: wk * 4096 + bk * 64 + n });
+      }
+    }
+    return out;
+  }
+  const T = {}; // T[t] = {W, B}
+  function legalBase(t, wk, bk, p) {
+    if (wk === bk || wk === p || bk === p || adj(wk, bk)) return false;
+    if (t === 'P' && (rk(p) === 0 || rk(p) === 7)) return false;
+    return true;
+  }
+  function childVal(m) { return T[m.nt].B[m.idx]; }
+  // async solve, calls onPass(ply) between passes
+  async function solve(t, onPass) {
+    const W = new Int16Array(N).fill(ILL), B = new Int16Array(N).fill(ILL);
+    T[t] = { W, B };
+    const wl = [], bl = [];
+    // Suelta el hilo cada 12 ms, para que la página responda mientras calcula.
+    let desde = performance.now();
+    const pausa = () => performance.now() - desde > 12 && new Promise(r => setTimeout(r)).then(() => { desde = performance.now(); });
+    for (let i = 0; i < N; i++) {
+      if (!(i & 255)) await pausa();
+      const wk = i >> 12, bk = (i >> 6) & 63, p = i & 63;
+      if (!legalBase(t, wk, bk, p)) continue;
+      B[i] = DRAW; bl.push(i);
+      const ms = blackMoves(t, wk, bk, p);
+      if (!ms.length) { B[i] = attacked(t, wk, p, bk) ? 0 : DRAW; if (B[i] === DRAW) B[i] = -3; } // -3 stalemate (final draw)
+      if (!attacked(t, wk, p, bk)) { W[i] = DRAW; wl.push(i); }
+    }
+    // pre-generate moves to save time
+    const mapa = async (l, f) => { const out = []; for (let k = 0; k < l.length; k++) { if (!(k & 255)) await pausa(); out.push(f(l[k])); } return out; };
+    const wm = await mapa(wl, i => whiteMoves(t, i >> 12, (i >> 6) & 63, i & 63));
+    const bm = await mapa(bl, i => { const ms = blackMoves(t, i >> 12, (i >> 6) & 63, i & 63); return ms.some(m => m.cap) ? null : ms.map(m => (i >> 12) * 4096 + m.to * 64 + (i & 63)); });
+    let quiet = 0;
+    for (let n = 1; quiet < 2 && n < 400; n++) {
+      let ch = 0;
+      if (n & 1) {
+        for (let k = 0; k < wl.length; k++) {
+          const i = wl[k]; if (W[i] !== DRAW) continue;
+          for (const m of wm[k]) if (childVal(m) === n - 1) { W[i] = n; ch++; break; }
+        }
+      } else {
+        for (let k = 0; k < bl.length; k++) {
+          const i = bl[k]; if (B[i] !== DRAW || !bm[k]) continue;
+          let all = true;
+          for (const c of bm[k]) if (W[c] < 0) { all = false; break; }
+          if (all) { B[i] = n; ch++; }
+        }
+      }
+      quiet = ch ? 0 : quiet + 1;
+      if (onPass) await onPass(t, n);
+    }
+    for (let i = 0; i < N; i++) if (B[i] === -3) B[i] = DRAW;
+    return T[t];
+  }
+  return { solve, T, whiteMoves, blackMoves, attacked, adj, KM, legalBase, DRAW, ILL };
+})();
+if (typeof module !== 'undefined') module.exports = EG;
+</script><script>
+/*cj-restyled*/
+{
+const $ = id => document.getElementById(id);
+const FILES = 'abcdefgh';
+const nm = s => FILES[s & 7] + ((s >> 3) + 1);
+const ix = (wk, bk, p) => wk * 4096 + bk * 64 + p;
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+const DRILLS = {
+  Q: { name: 'Queen mate', group: 'Basic mates', t: 'Q', user: 'w', tips: [
+    'Put the queen a knight\'s move away from the enemy king. It follows like a shadow and shrinks the box with every move.',
+    'Once the king is on the edge with two squares to shuffle between, leave the queen alone and bring your king closer.',
+    'Before every queen move, ask yourself if the king has any move left. If it has none and isn\'t in check, it\'s stalemate.',
+    'Mate comes with the queen on the edge protected by your king, or with your king facing the enemy\'s.'] },
+  R: { name: 'Rook mate', group: 'Basic mates', t: 'R', user: 'w', tips: [
+    'Cut the king off with the rook on a file or rank and shrink that box one line at a time.',
+    'Your king does the pushing. Face the enemy king with one square in between (the opposition) and then give check from the side.',
+    'If you need to pass the turn, make a waiting move with the rook along the same line, far from the enemy king.',
+    'Keep the rook far from the enemy king or defended by yours. Loose and next to the king it gets lost, and it\'s a draw.'] },
+  PW: { name: 'Winning with a pawn', group: 'King and pawn', t: 'P', user: 'w', tips: [
+    'King first, then the pawn. If you push the pawn too soon, the defender usually blocks it.',
+    'Key squares: if your king gets two ranks ahead of the pawn, on its file or a neighboring one, the pawn promotes. From the fifth rank, the squares one rank ahead also work.',
+    'With the kings facing each other and one square in between, the side to move gives way. Use a pawn tempo or a king step to pass the turn.',
+    'A rook pawn (a- or h-file) is a draw if the defending king reaches the corner. Don\'t let it in.'] },
+  PH: { name: 'Stopping the pawn', group: 'King and pawn', t: 'P', user: 'b', tips: [
+    'Get right in front of the pawn. That\'s where your king defends best.',
+    'Take the opposition: when the white king advances, move so you\'re facing it with one square in between.',
+    'If they push you back, go straight back, not sideways. From the last rank you can always take the opposition again.',
+    'Against a rook pawn, run to the corner in front of it. They can\'t get you out of there.'] },
+  LU: { name: 'Lucena', group: 'Rook endgames', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 1000, fail: 150, moves: 14,
+    fens: ['1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1', '2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1'],
+    brief: 'You play White. Your pawn is one step from promoting, but your king is in its way. Promote it.',
+    tips: ['First push the enemy king one more file away with a rook check, so your king has a way out.',
+      'Bring the rook to the fourth rank. That\'s the bridge: later it will block the checks.',
+      'Bring the king out and down toward your rook. When the rook steps in between, the checks end and the pawn promotes.',
+      'Don\'t hurry the king out while the enemy rook can check from afar. Prepare the shelter first.'] },
+  XP: { name: 'Extra pawn', group: 'Rook endgames', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 500, fail: 50, moves: 30,
+    fens: ['6k1/r4pp1/7p/P7/8/7P/5PPK/R7 w - - 0 1', '6k1/5pp1/7p/1P6/8/r6P/5PPK/1R6 w - - 0 1'],
+    brief: 'You play White and have an extra pawn. Win before the defender gets active.',
+    tips: ['Rooks go behind passed pawns: yours pushes the pawn and the enemy\'s is stuck in front.',
+      'Bring the king up. In rook endgames the king fights; leaving it on the first rank turns wins into draws.',
+      'Before pushing the passed pawn, secure the kingside pawns. If you lose one, you give the advantage back.',
+      'If the enemy king runs to stop the passed pawn, the other side of the board is free for your king.'] },
+  PD: { name: 'Philidor', group: 'Rook endgames', kind: 'eng', t: 'E', user: 'b', goalType: 'hold', fail: -250,
+    fens: ['4k3/R7/1r6/3PK3/8/8/8/8 b - - 0 1', '5k2/1R6/r7/4PK2/8/8/8/8 b - - 0 1', '2k5/6R1/3r4/2P1K3/8/8/8/8 b - - 0 1'],
+    brief: 'You play Black and are a pawn down. Hold the draw with the Philidor defense.',
+    tips: ['Keep the rook on your third rank (the sixth from White\'s side). It cuts off the white king.',
+      'Your king stays on the pawn\'s file or next to it, on the last rank.',
+      'As soon as the pawn steps on your third rank, take the rook all the way back and give checks from behind. The king has nowhere left to hide.',
+      'Don\'t give checks too soon while the king can come closer. And staying passive on the last rank loses.'] },
+  SS: { name: 'Active defense', group: 'Rook endgames', kind: 'eng', t: 'E', user: 'b', goalType: 'hold', fail: -250,
+    fens: ['6k1/8/3K4/4P3/8/8/r7/7R b - - 0 1', '7r/8/8/8/1k6/8/3PK3/2R5 w - - 0 1'],
+    brief: 'You play Black, a pawn down in a rook endgame. Keep the rook active and the draw within reach.',
+    tips: ['Your rook needs distance: checks from afar are much harder to escape.',
+      'Take the king to the short side, so the rook has the long side for checks.',
+      'Attack the pawn from behind or from the side. Don\'t put the rook passively in front of the pawn if you have a check.',
+      'If your king is cut off, the first thing is to bring it closer to the pawn.'] },
+  F3: { name: 'Holding 3 against 4', group: 'Rook endgames', kind: 'eng', t: 'E', user: 'b', goalType: 'hold', fail: -250,
+    fens: ['4r1k1/5pp1/7p/8/8/4P1PP/5PK1/3R4 b - - 0 1', '3r2k1/5pp1/6p1/8/5P2/4P1P1/6KP/2R5 b - - 0 1'],
+    brief: 'You play Black, three pawns against four on the same side. It should be a draw. Prove it.',
+    tips: ['Trade pawns whenever you can. Every trade brings you closer to the draw.',
+      'Keep the rook active, behind the white pawns, where it can attack them or give check.',
+      'Don\'t let the white king in. Stop it with checks from afar.',
+      'Avoid pawn moves that open the way for the white king.'] },
+  NB: { name: 'Knight vs bad bishop', group: 'Minor pieces', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 500, fail: 100, moves: 30,
+    fens: ['8/5k2/4b3/1p1p3p/1P1P3P/2K1N1P1/8/8 w - - 0 1'],
+    brief: 'You play White: knight against a bishop shut in by its own pawns. Win it.',
+    tips: ['The bishop is bad because its pawns are on squares of its color. Keep them fixed there.',
+      'Your king advances along the squares of the other color, which the bishop can\'t defend.',
+      'The knight does well against fixed pawns: attack them from squares the bishop can\'t reach.',
+      'Use zugzwang. In the end the defender runs out of good moves.'] },
+  BN: { name: 'Bishop vs knight', group: 'Minor pieces', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 600, fail: 150, moves: 30,
+    fens: ['8/5pk1/6p1/2n5/P7/5PP1/4BK2/8 w - - 0 1'],
+    brief: 'You play White: bishop and outside passed pawn against a knight. Convert it.',
+    tips: ['The knight is bad at stopping a distant passed pawn. Push it to drag the defense away.',
+      'While the black king and knight deal with the passed pawn, your king goes to the other side.',
+      'The bishop covers both sides at once. Use it to guard the passed pawn from afar.',
+      'Don\'t go into a pawn endgame without counting first: it\'s usually won here, but check it.'] },
+  QP: { name: 'Queen vs pawn', group: 'Techniques', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 1e9, fail: 100, moves: 20,
+    fens: ['8/8/8/8/8/8/3pk3/K6Q w - - 0 1', '8/8/8/8/1K6/8/3pk3/7Q w - - 0 1'],
+    brief: 'You play White: queen against a pawn one step from promoting. Stop it and win.',
+    tips: ['Give checks and pin until the king has to step in front of its pawn.',
+      'Every time the king blocks the pawn you gain a tempo: use it to bring your king one step closer.',
+      'Repeat the cycle: checks, king in front of the pawn, king step. Then win the pawn.',
+      'Against a rook or bishop pawn there are stalemate tricks. Against a central or knight pawn, this method always wins.'] },
+  BR: { name: 'Breakthrough', group: 'Techniques', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 1e9, fail: 100, moves: 12,
+    fens: ['7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1'],
+    brief: 'Three pawns against three and both kings far away. Find the breakthrough and promote.',
+    tips: ['With the pawns facing each other on the fifth rank, a sacrifice can create a passed pawn.',
+      'Start with the middle one: pushing it opens a file for one of the others.',
+      'Count the moves: the breakthrough only works if the enemy king can\'t stop the new passed pawn.',
+      'With each recapture, one of your pawns becomes unstoppable. Calculate both captures.'] },
+  OP: { name: 'Outside passed pawn', group: 'Techniques', kind: 'eng', t: 'E', user: 'w', goalType: 'win', goal: 1e9, fail: 300, moves: 30,
+    fens: ['8/4k3/6p1/5p1p/P4P1P/6P1/4K3/8 w - - 0 1'],
+    brief: 'A king and pawn endgame with an outside passed pawn. Turn it into a full point.',
+    tips: ['The outside passed pawn is a decoy: push it so the enemy king has to go after it.',
+      'While their king is busy, yours goes to the other side and captures the pawns.',
+      'Leave your kingside pawns where they can\'t be attacked first. No pawn move without a reason.',
+      'Push the passed pawn only as far as needed. Save pawn tempi for zugzwang.'] },
+  OC: { name: 'Opposite-colored bishops', group: 'Techniques', kind: 'eng', t: 'E', user: 'b', goalType: 'hold', fail: -250,
+    fens: ['8/5k2/8/3b4/5PP1/2B1K3/8/8 b - - 0 1'],
+    brief: 'You play Black and are two pawns down, but the bishops are of opposite colors. Build a fortress.',
+    tips: ['Put the king in front of the pawns, on squares of the color your bishop doesn\'t control.',
+      'Your bishop guards the other color. Together they make a wall the pawns can\'t cross.',
+      'Give up a pawn if you need to: what matters is that the white ones stay blocked.',
+      'Don\'t trade bishops. Without them it\'s a lost pawn endgame.'] },
+  TR: { name: 'Simplifying', group: 'Your games', kind: 'eng', t: 'E', user: 'w', fens: [],
+    tips: ['Positions from your games, a few moves before the end, with a clear advantage that was not converted.',
+      'Rule for the side that\'s winning: trade pieces, not pawns. With every piece trade your advantage weighs more.',
+      'Before each move look at what the opponent threatens. Many of these mistakes were counterattacks you didn\'t see.',
+      'If a trade leads to a won endgame, make it. There is no need for a more spectacular win.'] },
+  YG: { name: 'From my games', group: 'Your games', kind: 'eng', t: 'E', user: 'w', fens: [],
+    tips: ['These are real positions from your Lichess games in which your move lost almost all the advantage.',
+      'Before moving, ask yourself where your king does most, what you should trade and where the second weakness is.',
+      'Play more slowly when ahead. Most of your endgame blunders came with enough time left.',
+      'The link below the comment opens the original game.'] }
+};
+const GROUPS = ['Your games', 'Techniques', 'Rook endgames', 'Minor pieces', 'King and pawn', 'Basic mates'];
+const LEVELS = ['Beginner', 'Hard', 'Expert'];
+const SLACK = [4, 2, 0]; // extra moves allowed over the perfect line
+let st = { drill: 'YG', lvl: 2, dtm: true, coords: true };
+let G = null; // current game
+let sel = null, hint = null, ready = { Q: false, R: false, P: false, E: false }, cpuTimer = 0, pendingPromo = null;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('eg-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('eg-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+let log = store.get('log', []);
+st = Object.assign(st, store.get('set', {}));
+if (!store.get('v2', false)) { st.lvl = 2; store.set('v2', true); }
+if (!store.get('v3', false)) { st.known = Object.assign({ Q: true, R: true }, st.known || {}); if (st.drill === 'Q' || st.drill === 'R') st.drill = 'YG'; store.set('v3', true); }
+
+// ---------- pieces ----------
+const PATH = {
+  K: '<path d="M21 3.5h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/><path d="M12.5 36c-1-4-4-7-4-12 0-5 6-8 14-8s14 3 14 8c0 5-3 8-4 12z"/><path d="M11 36h23v5H11z"/>',
+  Q: '<path d="M12 35l-4-20 7.5 10 3-14 4 13 4-13 3 14 7.5-10-4 20z"/><circle cx="8" cy="13.5" r="2.6"/><circle cx="15.5" cy="9.5" r="2.6"/><circle cx="22.5" cy="8" r="2.6"/><circle cx="29.5" cy="9.5" r="2.6"/><circle cx="37" cy="13.5" r="2.6"/><path d="M11 35h23v6H11z"/>',
+  R: '<path d="M11 8h5v3.5h3.5V8h6v3.5H29V8h5v7l-3.5 3v14l3 3.5H11.5l3-3.5V18L11 15z"/><path d="M9.5 36h26v5h-26z"/>',
+  N: '<path d="M12 36c0-7 3-11 8-14-3 0-6 1-8 3l-3-3c1-6 5-11 9-14l1-4 3 3c7 1 13 7 13 18v11z"/><circle cx="17" cy="13.5" r="1.4" fill="currentColor"/><path d="M10.5 35h25v6h-25z"/>',
+  B: '<circle cx="22.5" cy="6.5" r="2.8"/><path d="M22.5 9.5c-5 4-8 9-8 13.5 0 4 3.5 6 8 6s8-2 8-6c0-4.5-3-9.5-8-13.5z"/><path d="M20.5 15.5l4 4" fill="none"/><path d="M15.5 29h14v3.5h-14z"/><path d="M10 40c4-1.5 8-4 12.5-7.5C27 36 31 38.5 35 40v1H10z"/>',
+  P: '<circle cx="22.5" cy="13" r="6"/><path d="M17 20h11l-1.5 2.5c3 2.5 5.5 6.5 6 12.5h-20c.5-6 3-10 6-12.5z"/><path d="M10.5 35h24v6h-24z"/>'
+};
+const pieceSvg = (t,c) => '<i aria-hidden="true" class="piece burnett '+c+t.toLowerCase()+'"></i>';
+
+// ---------- engine glue ----------
+const T = EG.T;
+function value(g) { // plies to mate for White, -1 draw
+  if (g.p < 0) return -1;
+  const tb = T[g.t]; const i = ix(g.wk, g.bk, g.p);
+  return g.stm === 'w' ? tb.W[i] : tb.B[i];
+}
+function moves(g) { // list of {from,to,next,promo,cap}
+  if (g.p < 0) return [];
+  if (g.stm === 'w') return EG.whiteMoves(g.t, g.wk, g.bk, g.p).map(m => ({
+    from: m.from, to: m.to, promo: m.promo, piece: m.piece,
+    next: { t: m.nt, wk: m.piece === 'K' ? m.to : g.wk, bk: g.bk, p: m.piece === 'K' ? g.p : m.to, stm: 'b' }
+  }));
+  return EG.blackMoves(g.t, g.wk, g.bk, g.p).map(m => ({
+    from: g.bk, to: m.to, cap: m.cap, piece: 'K',
+    next: { t: g.t, wk: g.wk, bk: m.to, p: m.cap ? -1 : g.p, stm: 'w' }
+  }));
+}
+const inCheck = g => g.p >= 0 && g.stm === 'b' && EG.attacked(g.t, g.wk, g.p, g.bk);
+function san(g, m) {
+  const n = m.next; let s = (m.piece === 'P' ? '' : m.piece) + (m.cap ? 'x' : '') + nm(m.to) + (m.promo ? '=' + m.promo : '');
+  if (n.stm === 'b' && inCheck(n)) s += moves(n).length ? '+' : '#';
+  return s;
+}
+const pos = g => ({ t: g.t, wk: g.wk, bk: g.bk, p: g.p, stm: g.stm });
+
+// ---------- position picking ----------
+function pick(drill, lvl) {
+  const t = DRILLS[drill].t, tb = T[t];
+  for (let n = 0; n < 400000; n++) {
+    const i = Math.floor(Math.random() * 262144);
+    const g = { t, wk: i >> 12, bk: (i >> 6) & 63, p: i & 63, stm: DRILLS[drill].user };
+    const v = value(g);
+    if (v === -2) continue;
+    if (drill === 'Q') { const r = [[11, 15], [15, 19], [19, 19]][lvl]; if (v >= r[0] && v <= r[1]) return g; }
+    else if (drill === 'R') { const r = [[17, 23], [23, 29], [29, 31]][lvl]; if (v >= r[0] && v <= r[1]) return g; }
+    else if (drill === 'PW') {
+      const rank = g.p >> 3; if (v < 0 || rank < 1 || rank > 4) continue;
+      const ms = moves(g); const win = new Set(ms.filter(m => value(m.next) >= 0).map(m => m.from * 64 + m.to)).size;
+      const all = new Set(ms.map(m => m.from * 64 + m.to)).size;
+      if (win === all) continue;
+      if ((lvl === 2 && win === 1 && v >= 33) || (lvl === 1 && win === 1) || (lvl === 0 && win <= 2)) return g;
+    } else if (drill === 'PH') {
+      const rank = g.p >> 3; if (v !== -1 || rank < (lvl === 2 ? 3 : 1) || rank > 5) continue;
+      const ms = moves(g); if (!ms.length || ms.some(m => m.cap)) continue;
+      const hold = ms.filter(m => value(m.next) === -1).length;
+      if (hold === ms.length) continue;
+      if ((lvl >= 1 && hold === 1) || (lvl === 0 && hold <= 2)) return g;
+    }
+  }
+  return null;
+}
+
+// ---------- game flow ----------
+function newGame(startPos) {
+  clearTimeout(cpuTimer); if (typeof EGH !== 'undefined' && EGH) EGH.exit();
+  if (G && !G.logged && G.hist.some(h => h.grade !== 'cpu')) { if (!G.over) G.over = { ok: false }; record(); } sel = null; hint = null; pendingPromo = null; $('promo').hidden = true;
+  const d = DRILLS[st.drill];
+  if (d.kind === 'eng') return newEng(startPos);
+  if (!ready[d.t]) { G = null; render(); return; }
+  const s = startPos || pick(st.drill, st.lvl);
+  if (!s) { $('fb').textContent = 'There are no positions at this level. Select another.'; return; }
+  G = { drill: st.drill, lvl: st.lvl, user: d.user, start: pos(s), ...pos(s), v0: value(s), hist: [], fifty: 0, over: null, hints: 0, takebacks: 0, logged: false, last: null, fb: '' };
+  G.fb = d.user === 'w' ? `You play White. Give mate in ${Math.ceil(G.v0 / 2) + SLACK[G.lvl]} moves or fewer.` : 'You play Black and it\'s your move. Hold the draw: sometimes there\'s only one move.';
+  render();
+}
+function doMove(m, who) {
+  if (who === 'user') window.ChessJourney?.moved();
+  if (G.kind === 'eng') { if (who === 'user') engUser(m); return; }
+  const before = pos(G);
+  const v = value(G), c = value(m.next);
+  let grade = 'cpu', note = '';
+  if (who === 'user') {
+    if (G.user === 'w') {
+      if (c < 0) { grade = 'bad'; note = 'The win was lost. The position is a draw.'; }
+      else if (v >= 0 && c === v - 1) { grade = 'best'; note = 'The best move.'; }
+      else { grade = 'fine'; const lost = Math.round((c + 1 - v) / 2); note = `You're still winning, but ${lost} move${lost === 1 ? '' : 's'} slower than the best.`; }
+    } else {
+      const holds = moves(G).filter(x => value(x.next) === -1).length;
+      if (c >= 0) { grade = 'bad'; note = `This loses. White mates in ${Math.ceil(c / 2)}.`; }
+      else if (holds === 1) { grade = 'best'; note = 'Correct: it was the only move.'; }
+      else { grade = 'best'; note = 'Correct. The position is still a draw.'; }
+    }
+  }
+  const s = san(G, m);
+  if (m.piece === 'P' || m.cap) G.fifty = 0; else if (G.stm === 'w') G.fifty++;
+  G.hist.push({ before, san: s, grade, side: G.stm, fifty: G.fifty });
+  Object.assign(G, m.next); G.last = { from: m.from, to: m.to }; hint = null; sel = null;
+  if (who === 'user') G.fb = note;
+  checkEnd(grade === 'bad');
+  render();
+  if (!G.over && G.stm !== G.user) cpuTimer = setTimeout(cpuMove, 420);
+}
+function cpuMove() {
+  if (!G || G.over || G.stm === G.user) return;
+  const ms = moves(G); if (!ms.length) return;
+  let pickM;
+  if (G.stm === 'b') { // defend: draw if possible, else resist longest
+    const dr = ms.filter(m => m.cap || value(m.next) === -1);
+    if (dr.length) pickM = rnd(dr.filter(m => m.cap).length ? dr.filter(m => m.cap) : dr);
+    else { const mx = Math.max(...ms.map(m => value(m.next))); pickM = rnd(ms.filter(m => value(m.next) === mx)); }
+  } else { // attack: win fastest, else set the hardest problem
+    const w = ms.filter(m => value(m.next) >= 0);
+    if (w.length) { const mn = Math.min(...w.map(m => value(m.next))); pickM = rnd(w.filter(m => value(m.next) === mn)); }
+    else {
+      const sc = ms.map(m => { const r = moves(m.next); return r.filter(x => x.cap || value(x.next) === -1).length + (r.length ? 0 : 99); });
+      const mn = Math.min(...sc); pickM = rnd(ms.filter((m, k) => sc[k] === mn && !m.promo || sc[k] === mn && m.promo === 'Q'));
+      if (!pickM) pickM = rnd(ms);
+    }
+  }
+  doMove(pickM, 'cpu');
+}
+function checkEnd(blunder) {
+  const ms = moves(G);
+  const userWhite = G.user === 'w';
+  let end = null;
+  if (G.p < 0) end = userWhite ? { ok: false, msg: 'They captured your piece. Draw.' } : { ok: true, msg: 'Pawn captured. Draw.' };
+  else if (!ms.length) {
+    if (G.stm === 'b' && inCheck(G)) {
+      if (userWhite) { const n = G.hist.filter(h => h.side === 'w').length; end = n <= budget() ? { ok: true, msg: 'Checkmate within the limit.' } : { ok: false, msg: `Checkmate, but in ${n} moves. The limit was ${budget()}.` }; }
+      else end = { ok: false, msg: 'Checkmated.' };
+    }
+    else end = { ok: !userWhite, msg: userWhite ? 'Stalemate: it\'s a draw.' : 'Stalemate. Draw secured.' };
+  } else if (G.fifty >= 50) end = { ok: !userWhite, msg: 'Fifty moves without a pawn move. Draw.' };
+  else if (!userWhite && G.hist.filter(h => h.side === 'b').length >= 25 && value(G) === -1) end = { ok: true, msg: 'You held for twenty-five moves. Draw.' };
+  else if (blunder) end = { ok: false, msg: userWhite ? 'The win was lost.' : 'The draw was lost.', soft: true };
+  if (end) { G.over = end; if (!end.soft) record(); }
+}
+function budget() { return G && G.v0 >= 0 ? Math.ceil(G.v0 / 2) + SLACK[G.lvl] : 0; }
+function record() {
+  if (G.logged || !G.over) return; G.logged = true;
+  const um = G.hist.filter(h => h.grade !== 'cpu');
+  const best = um.filter(h => h.grade === 'best' || h.grade === 'good').length;
+  log.push({ d: G.drill, l: G.lvl, ok: G.over.ok, n: um.length, opt: G.v0 >= 0 ? Math.ceil(G.v0 / 2) : null, acc: um.length ? Math.round(100 * best / um.length) : 0, h: G.hints, tb: G.takebacks, at: Date.now() });
+  if (log.length > 500) log = log.slice(-500);
+  store.set('log', log);
+  if (G.kind === 'eng') markPos(G.over.ok, !G.hints && !G.takebacks); else saveProg();
+  usageRecord();
+}
+function undo() {
+  if (!G || !G.hist.length) return;
+  if (G.kind === 'eng') return undoEng();
+  clearTimeout(cpuTimer);
+  let h;
+  do { h = G.hist.pop(); } while (G.hist.length && h.side !== G.user);
+  Object.assign(G, h.before); G.fifty = G.hist.length ? G.hist[G.hist.length - 1].fifty : 0;
+  G.over = null; G.takebacks++; G.last = null; sel = null; hint = null;
+  G.fb = 'Move taken back. Try again.';
+  render();
+  if (G.stm !== G.user) cpuTimer = setTimeout(cpuMove, 420);
+}
+function showHint() {
+  if (!G || G.over || G.stm !== G.user) return;
+  if (G.kind === 'eng') return hintEng();
+  const ms = moves(G), v = value(G);
+  const good = G.user === 'w' ? ms.filter(m => value(m.next) === v - 1) : ms.filter(m => value(m.next) === -1);
+  const m = rnd(good.length ? good : ms);
+  hint = { from: m.from, to: m.to }; G.hints++; G.fb = `Try ${san(G, m)}.`; render();
+}
+
+// ---------- board ----------
+function userTargets(from) { return G.kind === 'eng' ? engTargets(from) : moves(G).filter(m => m.from === from); }
+function pieceOn(s) {
+  if (!G) return null;
+  if (G.kind === 'eng') return engPiece(s);
+  if (s === G.wk) return ['K', 'w']; if (s === G.bk) return ['K', 'b']; if (s === G.p) return [G.t, 'w'];
+  return null;
+}
+function clickSq(s) {
+  if (!G || G.over || G.busy || G.stm !== G.user || pendingPromo) return;
+  if (sel !== null) {
+    const ms = userTargets(sel).filter(m => m.to === s);
+    if (ms.length) {
+      if (ms.length > 1 && ms[0].promo) { pendingPromo = ms; $('promo').hidden = false; $('pQ').focus(); return; }
+      doMove(ms[0], 'user'); return;
+    }
+  }
+  const pc = pieceOn(s);
+  sel = pc && pc[1] === G.user && userTargets(s).length ? (sel === s ? null : s) : null;
+  render();
+}
+function promote(t) {
+  if (!pendingPromo) return; const m = pendingPromo.find(x => x.promo === t);
+  pendingPromo = null; $('promo').hidden = true; doMove(m, 'user');
+}
+let egView = null; // {c, last}: an earlier position shown by the history buttons
+const sqIdx = n => (+n[1] - 1) * 8 + 'abcdefgh'.indexOf(n[0]);
+function drawBoard() {
+  if (!egView || !G) return drawBoard0();
+  const C0 = C, k0 = G.kind, l0 = G.last, s0 = sel, h0 = hint;
+  C = egView.c; G.kind = 'eng'; G.last = egView.last ? { from: sqIdx(egView.last.from), to: sqIdx(egView.last.to) } : null; sel = null; hint = null;
+  try { drawBoard0(); } finally { C = C0; G.kind = k0; G.last = l0; sel = s0; hint = h0; }
+}
+function drawBoard0() {
+  const flip = (G ? G.user : DRILLS[st.drill].user) === 'b';
+  const tg = sel !== null && G ? userTargets(sel) : [];
+  let h = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const s = flip ? r * 8 + (7 - c) : (7 - r) * 8 + c;
+    const light = ((s & 7) + (s >> 3)) % 2 === 1;
+    const pc = pieceOn(s);
+    const cls = ['sq', light ? 'l' : '', G && G.last && (G.last.from === s || G.last.to === s) ? 'last' : '', sel === s ? 'sel' : '', hint && (hint.from === s || hint.to === s) ? 'hint' : ''].join(' ');
+    const t = tg.find(m => m.to === s);
+    const lab = nm(s) + (pc ? ' ' + { K: 'king', Q: 'queen', R: 'rook', B: 'bishop', N: 'knight', P: 'pawn' }[pc[0]] + (pc[1] === 'w' ? ', White' : ', Black') : '');
+    h += `<button class="${cls}" data-s="${s}" aria-label="${lab}">${pc ? pieceSvg(pc[0], pc[1]) : ''}${t ? `<i class="tg${pc ? ' cap' : ''}"></i>` : ''}${st.coords && c === 0 ? `<span class="c r">${(s >> 3) + 1}</span>` : ''}${st.coords && r === 7 ? `<span class="c f">${FILES[s & 7]}</span>` : ''}</button>`;
+  }
+  CB.patch($('board'), h);
+}
+
+// ---------- panel ----------
+// sounds: follow the game state, so every path (solver drills, engine drills, takebacks) is covered
+let sndG = null, sndN = 0, sndOver = null, sndBad = null;
+function sndSync() {
+  if (!window.ChessSound || !G || !G.hist) return;
+  if (G !== sndG) { sndG = G; sndN = G.hist.length; sndOver = G.over; sndBad = null; return; }
+  if (G.hist.length > sndN) ChessSound.move(G.hist[G.hist.length - 1].san);
+  sndN = G.hist.length;
+  const lastH = G.hist[G.hist.length - 1];
+  if (G.over && G.over !== sndOver) { const o = G.over; setTimeout(() => o.soft ? ChessSound.play('wrong') : ChessSound.end(o.ok ? 'win' : 'loss'), 220); }
+  else if (lastH && lastH.grade === 'bad' && lastH !== sndBad && !G.over) { sndBad = lastH; ChessSound.play('wrong'); }
+  if (lastH && lastH.grade === 'bad') sndBad = lastH;
+  sndOver = G.over;
+}
+function render() {
+  sndSync();
+  const btn = ([k, d]) => `<button data-d="${k}" aria-pressed="${st.drill === k}">${d.name}${isKnown(k) && autoKnown(k) && !(st.known || {})[k] ? ' \u2713' : ''}</button>`;
+  const open = Object.entries(DRILLS).filter(([k]) => !isKnown(k)), done = Object.entries(DRILLS).filter(([k]) => isKnown(k));
+  const pick=$('endChoice')
+  if(!pick.options.length)for(const group of GROUPS){
+   const section=document.createElement('optgroup');section.label=group
+   for(const [k,d] of Object.entries(DRILLS))if(d.group===group)section.append(new Option(d.name,k))
+   if(section.children.length)pick.append(section)
+  }
+  pick.value=st.drill
+  pick.onchange=()=>$('drills').querySelector('[data-d="'+pick.value+'"]').click()
+  const wasOpen = $('drills').querySelector('details')?.open || isKnown(st.drill);
+  $('drills').innerHTML = GROUPS.map(g => { const b = open.filter(([, d]) => d.group === g); return b.length ? `<div class="grp"><span>${g}</span><div class="seg">${b.map(btn).join('')}</div></div>` : ''; }).join('')
+    + (done.length ? `<details class="grp known"${wasOpen ? ' open' : ''}><summary>Known drills (${done.length})</summary><div class="seg">${done.map(btn).join('')}</div></details>` : '');
+  $('known').textContent = isKnown(st.drill) ? 'Practice again' : 'Mark as learned';
+  $('lvls').innerHTML = LEVELS.map((l, k) => `<button data-l="${k}" aria-pressed="${st.lvl === k}">${l}</button>`).join('');
+  const d = DRILLS[st.drill];
+  $('tiph').textContent = 'Technique · ' + d.name.toLowerCase();
+  $('tips').innerHTML = d.tips.map(t => `<li>${t}</li>`).join('');
+  $('dtm').checked = st.dtm; $('coords').checked = st.coords; $('clock').checked = !!st.clock;
+  drawBoard();
+  const S = $('status');
+  if (G && G.kind === 'eng') renderEng(S);
+  else if (!G) {
+    S.className = 'status'; $('stxt').textContent = 'Preparing the endgame tablebases…';
+    $('big').textContent = '…'; $('sub').textContent = ''; $('fb').textContent = ''; $('moves').innerHTML = '';
+  } else {
+    const v = value(G);
+    if (G.over) { S.className = 'status ' + (G.over.ok ? 'win' : 'lose'); $('stxt').textContent = G.over.msg + (G.over.soft ? ' Undo to try again.' : ''); }
+    else { S.className = 'status ' + G.stm; $('stxt').textContent = G.stm === G.user ? 'Your turn' : 'Thinking…'; }
+    let big, sub;
+    if (G.user === 'w') {
+      const used = G.hist.filter(h => h.side === 'w').length, left = budget() - used;
+      if (G.over && G.stm === 'b' && inCheck(G)) { big = `Mate in ${used}`; sub = `The minimum was ${Math.ceil(G.v0 / 2)} and the limit was ${budget()}.`; }
+      else if (v >= 0) { big = st.dtm ? `Mate in ${Math.ceil(v / 2)}` : 'Winning'; sub = left >= Math.ceil(v / 2) ? `${left} moves available` : `You need ${Math.ceil(v / 2)}, ${Math.max(left, 0)} left`; }
+      else { big = 'Draw'; sub = 'Win lost'; }
+    } else {
+      const holds = G.stm === 'b' && !G.over ? moves(G).filter(m => value(m.next) === -1).length : 0;
+      if (v === -1) { big = 'Holding'; sub = holds ? `${holds} of ${moves(G).length} moves keep the draw` : 'A draw for now'; }
+      else { big = st.dtm ? `Lost, mate in ${Math.ceil(v / 2)}` : 'Lost'; sub = 'White can force the win'; }
+    }
+    $('big').textContent = big; $('sub').textContent = sub;
+    $('fb').textContent = G.fb;
+    const lu = [...G.hist].reverse().find(h => h.grade !== 'cpu');
+    $('fb').className = 'fb' + (lu ? ' g-' + lu.grade : '');
+    const lab = { best: 'best', fine: 'slow', bad: 'blunder', cpu: '' };
+    $('moves').innerHTML = G.hist.map((h, k) => `<li class="g-${h.grade}">${h.side === 'w' ? Math.floor(k / 2) + 1 + '.' : ''} ${h.san}${h.grade !== 'cpu' ? `<i>${lab[h.grade]}</i>` : ''}</li>`).join('');
+    $('moves').scrollTop = 1e6;
+  }
+  $('hint').disabled = !G || !!G.over || !!G.busy || G.stm !== G.user;
+  $('undo').disabled = !G || !!G.busy || !G.hist.some(h => h.side === G.user);
+  $('retry').disabled = !G;
+  $('new').disabled = !ready[d.t];
+  $('new').textContent = st.queue && st.qi < st.queue.length ? `Next in the set (${st.qi + 1} of ${st.queue.length})` : 'Another position';
+  $('set').disabled = !engReady;
+  $('setinfo').textContent = st.queue ? (st.qi < st.queue.length ? `Today's set: position ${st.qi} of ${st.queue.length}.` : 'Last position in today\'s set.') : MINE.YG.length ? 'Five endgames due, two from your games.' : 'Five endgames due.';
+  stats();
+}
+function renderEng(S) {
+  const d = G.cfg || DRILLS[G.drill];
+  const gl = $('glink'); if (G.link && /^https:\/\/lichess\.org\//.test(G.link)) { gl.href = G.link; gl.hidden = false; } else gl.hidden = true;
+  if (G.key) { const p = pstat(G.key), n = new Set(p.w).size; $('mast').textContent = n >= 3 ? 'Mastered on three different days without mistakes.' : `Mastery: ${n} of 3 different days without mistakes${p.w.includes(today()) ? ' (today done)' : ''}.`; } else $('mast').textContent = '';
+  if (engFail) { S.className = 'status lose'; $('stxt').textContent = 'Couldn\'t start the engine, so these exercises aren\'t available.'; }
+  else if (!G.fen) { S.className = 'status'; $('stxt').textContent = 'Loading the engine…'; }
+  else if (G.over) { S.className = 'status ' + (G.over.ok ? 'win' : 'lose'); $('stxt').textContent = G.over.msg + (G.over.soft ? ' Undo to try again.' : ''); }
+  else { S.className = 'status ' + G.stm; $('stxt').textContent = G.busy ? (G.stm === G.user ? 'Analyzing…' : 'Thinking…') : G.stm === G.user ? 'Your turn' : 'Thinking…'; }
+  const u = G.user === 'w' ? 1 : -1, n = G.hist.filter(h => h.side === G.user).length;
+  if (G.ev === null) { $('big').textContent = '…'; $('sub').textContent = ''; }
+  else {
+    const e = u * G.ev;
+    const word = e >= 300 ? 'Winning' : e >= 100 ? 'Advantage' : e > -100 ? 'Even' : e > -300 ? 'Disadvantage' : 'Losing';
+    $('big').textContent = st.dtm && (Math.abs(e) < 2000 || Math.abs(e) >= 9000) ? `${word} ${fmt(e)}` : word;
+    $('sub').textContent = d.goalType === 'win' ? `Win in ${G.lim} moves · ${Math.max(0, G.lim - n)} left` : `Hold for ${G.lim} moves · ${Math.max(0, G.lim - n)} left`;
+  }
+  $('fb').textContent = G.fb || '';
+  const lu = [...G.hist].reverse().find(h => h.grade !== 'cpu');
+  $('fb').className = 'fb' + (lu ? ' g-' + lu.grade : '');
+  const lab = { best: 'best', good: 'good', fine: 'inaccuracy', bad: 'mistake', wait: '…', cpu: '' };
+  const first = G.start.split(' ')[1];
+  $('moves').innerHTML = G.hist.map((h, k) => { const ply = k + (first === 'b' ? 1 : 0); return `<li class="g-${h.grade}">${h.side === 'w' ? Math.floor(ply / 2) + 1 + '.' : (k === 0 ? '1\u2026' : '')} ${h.san}${h.grade !== 'cpu' ? `<i>${lab[h.grade]}</i>` : ''}</li>`; }).join('');
+  $('moves').scrollTop = 1e6;
+}
+function stats() {
+  $('stats').innerHTML = Object.entries(DRILLS).map(([k, d]) => {
+    const a = log.filter(x => x.d === k); const ok = a.filter(x => x.ok).length;
+    const acc = a.length ? Math.round(a.reduce((s, x) => s + x.acc, 0) / a.length) : 0;
+    let pct = a.length ? Math.round(100 * ok / a.length) : 0, extra = '';
+    if (d.kind === 'eng') { const keys = (mineList(k) ? mineList(k).map(p => p.f) : d.fens).map(f => posKey(k, f)); const m = keys.filter(mastered).length; pct = Math.round(100 * m / keys.length); extra = `${m} of ${keys.length} mastered` + (a.length ? ', ' : ''); }
+    return `<div class="row"><div class="nm">${d.name}<span>${extra}${a.length ? `${ok} of ${a.length} solved, ${acc}% good moves` : (extra ? '' : 'not tried')}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+  const l = log[log.length - 1];
+  $('last').textContent = l ? `Last attempt: ${DRILLS[l.d].name}, ${LEVELS[l.l].toLowerCase()}, ${l.ok ? 'solved' : 'unsolved'}${l.d !== 'PH' && l.ok && l.opt ? ` in ${l.n} moves (minimum ${l.opt})` : ''}${l.h ? `, ${l.h} hint${l.h > 1 ? 's' : ''}` : ''}.` : '';
+}
+const saveSet = () => store.set('set', st);
+
+// ---------- events ----------
+var EGH = CB.history($('board'), {
+  line: async () => {
+    if (!G || G.kind !== 'eng' || !G.link) return null;
+    const L = await CB.gameLine(G.link, G.start); if (!L) return null;
+    L.sans = L.sans.concat(G.hist.map(h => h.san)); return L;
+  },
+  show: (fen, last) => { egView = fen ? { c: new Chess(fen), last } : null; drawBoard(); }
+});
+CB.input($('board'), {
+  blocked: () => !G || G.over || pendingPromo ? null : G.busy || G.stm !== G.user ? (G.stm === G.user ? 'Checking your move…' : 'The engine is thinking.') : null,
+  canDrag: s => { if (!G || G.over || G.busy || G.stm !== G.user || pendingPromo) return false; const pc = pieceOn(+s); return !!(pc && pc[1] === G.user); },
+  isSel: s => sel === +s,
+  tap: s => clickSq(+s)
+});
+$('known').addEventListener('click', () => { st.known = st.known || {}; st.known[st.drill] = !isKnown(st.drill); saveSet(); render(); });
+$('drills').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; st.drill = b.dataset.d; st.queue = null; saveSet(); newGame(); });
+$('lvls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.lvl = +b.dataset.l; saveSet(); newGame(); });
+$('new').addEventListener('click', () => {
+  if (st.queue && st.qi < st.queue.length) { const q = st.queue[st.qi++]; st.drill = q.drill; saveSet(); newGame(q.f); }
+  else { st.queue = null; newGame(); }
+});
+$('set').addEventListener('click', () => { if (!engReady) return; st.queue = buildSet(); st.qi = 1; st.drill = st.queue[0].drill; saveSet(); newGame(st.queue[0].f); });
+$('retry').addEventListener('click', () => G && newGame(G.start));
+$('undo').addEventListener('click', undo);
+$('hint').addEventListener('click', showHint);
+$('pQ').addEventListener('click', () => promote('Q'));
+$('pR').addEventListener('click', () => promote('R'));
+$('dtm').addEventListener('change', e => { st.dtm = e.target.checked; saveSet(); render(); });
+$('coords').addEventListener('change', e => { st.coords = e.target.checked; saveSet(); render(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { sel = null; render(); } });
+addEventListener('blunderApi:export', e => e.detail.setRows('#stats', log.map(x => ({ Drill: DRILLS[x.d].name, Level: LEVELS[x.l], Solved: x.ok ? 'yes' : 'no', Moves: x.n, 'Best moves %': x.acc, Hints: x.h, Date: new Date(x.at).toLocaleString() }))));
+
+// ---------- known drills ----------
+function autoKnown(k) {
+  const d = DRILLS[k];
+  if (d.kind === 'eng') { const keys = (mineList(k) ? mineList(k).map(p => p.f) : d.fens).map(f => posKey(k, f)); return keys.length > 0 && keys.every(mastered); }
+  const a = log.filter(x => x.d === k && x.l === 2).slice(-5); return a.length === 5 && a.every(x => x.ok && !x.h && !x.tb);
+}
+function isKnown(k) { const m = (st.known || {})[k]; return m === true || (m !== false && autoKnown(k)); }
+// ---------- optional clock: 5 minutes per drill, plus 5 seconds per move ----------
+let clockPrev = Date.now(), clockMoves = 0;
+setInterval(() => {
+  const now = Date.now(), dt = now - clockPrev; clockPrev = now;
+  const el = $('clk');
+  if (!st.clock || !G || G.over || (G.kind === 'eng' && !G.fen)) { el.hidden = true; return; }
+  if (G.clock === undefined) { G.clock = 300000; clockMoves = 0; }
+  const um = G.hist.filter(h => h.side === G.user).length;
+  if (um > clockMoves) { G.clock += 5000 * (um - clockMoves); } clockMoves = um;
+  if (G.stm === G.user && !G.busy) G.clock -= dt;
+  if (G.clock <= 0) { G.clock = 0; clearTimeout(cpuTimer); G.over = { ok: false, msg: 'Time\'s up.' }; G.busy = false; record(); render(); }
+  const s = Math.ceil(G.clock / 1000); el.hidden = false;
+  el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.className = 'clk' + (s <= 30 ? ' low' : '');
+  if (s <= 30 && s > 0 && !G.lowSnd && G.stm === G.user) { G.lowSnd = true; window.ChessSound && ChessSound.play('lowtime'); } else if (s > 40) G.lowSnd = false;
+}, 250);
+$('clock').addEventListener('change', e => { st.clock = e.target.checked; saveSet(); if (G) { G.clock = undefined; } render(); });
+/*cj-restyled*/
+// ---------- engine drills (Stockfish 10 in a worker, chess.js for rules) ----------
+const sqi = a => FILES.indexOf(a[0]) + 8 * (+a[1] - 1);
+const mirror = fen => { const [b, ...r] = fen.split(' '); return [b.split('/').map(x => [...x].reverse().join('')).join('/'), ...r].join(' '); };
+const wp = cp => 1 / (1 + Math.exp(-cp / 250));
+const fmt = cp => Math.abs(cp) >= 9000 ? (cp > 0 ? 'mate for you' : 'mate against you') : (cp > 0 ? '+' : '') + (cp / 100).toFixed(1);
+const MINE = { YG: [], TR: [] }; // finales de tus partidas, de mios.json: en el sitio va vacío; en tu cuenta puede estar tu archivo
+const mineList = k => MINE[k] || null;
+let C = null, engReady = false, engFail = false, gid = 0;
+const SF = {
+  w: null, q: [], cur: null,
+  init() {
+    try { this.w = new Worker('/shared/sf.js'); } catch (e) { engFail = true; return; }
+    this.w.onmessage = e => this.on(String(e.data));
+    this.w.onerror = () => { engFail = true; render(); };
+    ['uci', 'setoption name Hash value 32', 'isready'].forEach(c => this.w.postMessage(c));
+  },
+  on(l) {
+    if (l === 'readyok' && !engReady) { engReady = true; ready.E = true; if (DRILLS[st.drill].kind === 'eng' && (!G || G.kind !== 'eng' || !G.fen)) newGame(); else if (G && G.kind === 'eng' && G.resume) resumeEng(); else render(); return; }
+    const c = this.cur; if (!c) return;
+    if (l.startsWith('info') && l.includes(' score ') && l.includes(' pv ')) c.last = l;
+    if (l.startsWith('bestmove')) {
+      this.cur = null;
+      const m = c.last.match(/score (cp|mate) (-?\d+)/), s = c.fen.split(' ')[1] === 'w' ? 1 : -1;
+      let v = 0; if (m) v = m[1] === 'cp' ? +m[2] : (+m[2] > 0 ? 1 : -1) * (10000 - Math.abs(+m[2]) * 10);
+      const pv = c.last ? c.last.split(' pv ')[1].trim().split(' ') : [];
+      c.res({ ev: s * v, best: l.split(' ')[1], pv });
+      this.next();
+    }
+  },
+  search(fen, ms) { return new Promise(res => { this.q.push({ fen, ms, res, last: '' }); if (!this.cur) this.next(); }); },
+  next() { const j = this.q.shift(); if (!j) return; this.cur = j; this.w.postMessage('position fen ' + j.fen); this.w.postMessage('go movetime ' + j.ms); }
+};
+const ucimv = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+function uciSan(fen, u) { const c = new Chess(fen); const m = c.move(ucimv(u)); return m ? m.san : u; }
+function onlyKing(col) { return C.board().flat().filter(p => p && p.color === col).length === 1; }
+function engEnd() { // chess-rule endings
+  const u = G.user, them = u === 'w' ? 'b' : 'w';
+  if (!C.game_over()) {
+    if (G.cfg.goalType === 'win' && onlyKing(them) && !onlyKing(u)) return { ok: true, msg: 'The opponent has only the king left. Win.' };
+    return null;
+  }
+  if (C.in_checkmate()) return C.turn() === u ? { ok: false, msg: 'Checkmated.' } : { ok: G.cfg.goalType === 'win', msg: 'Checkmate!' };
+  const why = C.in_stalemate() ? 'Stalemate' : C.insufficient_material() ? 'Not enough material to win' : C.in_threefold_repetition() ? 'Threefold repetition' : 'Fifty-move rule';
+  return G.cfg.goalType === 'hold' ? { ok: true, msg: `${why}. Draw secured.` } : { ok: false, msg: `${why}. Draw.` };
+}
+function newEng(fen) {
+  const d = DRILLS[st.drill];
+  if (!engReady) { G = { kind: 'eng', drill: st.drill, user: d.user, hist: [], fen: null }; render(); return; }
+  let f = fen;
+  if (!f) { const prev = G && G.start; f = pickFen(st.drill, prev); }
+  C = new Chess(f);
+  const cfg = cfgFor(st.drill, f);
+  const lim = cfg.goalType === 'win' ? Math.round(cfg.moves * [1.5, 1.2, 1][st.lvl]) : [12, 16, 20][st.lvl];
+  G = { kind: 'eng', id: ++gid, drill: st.drill, lvl: st.lvl, user: cfg.user, cfg, key: posKey(st.drill, f), start: f, fen: f, stm: C.turn(), lim, hist: [], ev: null, ev0: null, bestUser: null, busy: true, over: null, hints: 0, takebacks: 0, logged: false, last: null, fb: cfg.brief, link: cfg.link || null };
+  render();
+  engAfter(G.id);
+}
+async function engAfter(id) { // analyse current position; if engine to move, play
+  G.busy = true; render();
+  const r = await SF.search(G.fen, G.stm === G.user ? 1200 : 900);
+  if (!G || G.id !== id) return;
+  G.ev = r.ev; if (G.ev0 === null) G.ev0 = r.ev;
+  if (G.cfg.rel) { // calibrate goals for positions from your games on this engine's own eval
+    const e = (G.user === 'w' ? 1 : -1) * G.ev0;
+    if (G.cfg.goalType === 'win') { G.cfg.goal = e >= 1000 ? 1e9 : Math.max(500, e + 400); G.cfg.fail = Math.max(50, Math.round(e * 0.35)); if (e >= 1000) G.lim = Math.round(35 * [1.5, 1.2, 1][G.lvl]); }
+    else G.cfg.fail = Math.min(-200, e - 200);
+    G.cfg.rel = false;
+  }
+  if (G.stm === G.user) { G.bestUser = r.best; G.busy = false; render(); return; }
+  G.bestUser = r.pv[1] || null;
+  setTimeout(() => { if (G && G.id === id) cpuEng(r.best); }, 250);
+}
+function resumeEng() { C = new Chess(G.fen); G.resume = false; G.id = ++gid; if (!G.over) engAfter(G.id); else render(); }
+function cpuEng(u) {
+  const before = G.fen, m = C.move(ucimv(u));
+  if (!m) { G.busy = false; render(); return; }
+  G.hist.push({ fen: before, san: m.san, grade: 'cpu', side: G.stm, ev: G.ev, best: null });
+  G.fen = C.fen(); G.stm = C.turn(); G.last = { from: sqi(m.from), to: sqi(m.to) }; G.busy = false;
+  const e = engEnd(); if (e) { G.over = e; record(); }
+  render();
+}
+async function engUser(m) {
+  const d = G.cfg, id = G.id, before = G.fen, bestB = G.bestUser;
+  let evB = G.ev;
+  const mv = C.move({ from: nm(m.from), to: nm(m.to), promotion: m.promo ? m.promo.toLowerCase() : undefined });
+  if (!mv) return;
+  const h = { fen: before, san: mv.san, grade: 'wait', side: G.stm, ev: evB, best: bestB };
+  G.hist.push(h); G.fen = C.fen(); G.stm = C.turn(); G.last = { from: m.from, to: m.to }; sel = null; hint = null;
+  G.fb = 'Checking your move…';
+  const e = engEnd();
+  if (e) { h.grade = e.ok ? 'best' : 'bad'; G.fb = ''; G.over = e; record(); render(); return; }
+  G.busy = true; render();
+  const r = await SF.search(G.fen, 900);
+  if (!G || G.id !== id) return;
+  const u = G.user === 'w' ? 1 : -1, ua = u * r.ev;
+  let drop = wp(u * evB) - wp(ua);
+  // Stockfish 10 puntúa mejor al que mueve. Antes de marcar un error se mide también la posición después de la mejor jugada.
+  if (drop >= 0.07 && bestB && Math.abs(evB) < 9000 && Math.abs(ua) < 9000) {
+    const alt = new Chess(before);
+    if (alt.move({ from: bestB.slice(0, 2), to: bestB.slice(2, 4), promotion: bestB[4] }) && !alt.game_over()) {
+      const b = await SF.search(alt.fen(), 900); if (!G || G.id !== id) return;
+      if (Math.abs(b.ev) < 9000) { evB = b.ev; drop = Math.max(0, wp(u * evB) - wp(ua)); }
+    }
+  }
+  const bestSan = bestB ? uciSan(before, bestB) : null;
+  const isBest = bestB && bestB.slice(0, 4) === mv.from + mv.to;
+  if (isBest || drop < 0.025) { h.grade = 'best'; G.fb = isBest ? 'The best move.' : 'Excellent, as good as the engine\'s.'; }
+  else if (drop < 0.07) { h.grade = 'good'; G.fb = `Correct. ${bestSan ? bestSan + ' was barely better.' : ''}`; }
+  else if (drop < 0.15) { h.grade = 'fine'; G.fb = `Inaccuracy: from ${fmt(u * evB)} to ${fmt(ua)}.${bestSan ? ' Better was ' + bestSan + '.' : ''}`; }
+  else { h.grade = 'bad'; G.fb = `Mistake: from ${fmt(u * evB)} to ${fmt(ua)}.${bestSan ? ' The best was ' + bestSan + '.' : ''}`; }
+  h.drop = drop; h.e0 = u * evB; h.e1 = ua; h.bestSan = bestSan;
+  if (G.cfg.played && G.hist.filter(x => x.side === G.user).length === 1) G.fb += mv.san === G.cfg.played ? ' It\'s the move you made in the game.' : ` In the game you played ${G.cfg.played}.`;
+  G.ev = r.ev; G.bestUser = r.pv[1] || null;
+  const n = G.hist.filter(x => x.side === G.user).length;
+  const promoted = mv.promotion && d.goalType === 'win';
+  let end = null;
+  if (d.goalType === 'win') {
+    if (ua >= d.goal || promoted && ua >= 300) end = { ok: true, msg: promoted ? 'Pawn promoted. Win.' : `Decisive advantage (${fmt(ua)}). Win.` };
+    else if (ua <= d.fail) end = { ok: false, soft: true, msg: 'The win was lost.' };
+    else if (n >= G.lim) end = { ok: false, msg: `The ${G.lim} moves ran out without converting.` };
+  } else {
+    if (ua <= d.fail) end = { ok: false, soft: true, msg: 'The draw was lost.' };
+    else if (n >= G.lim) end = { ok: true, msg: `You held for ${G.lim} moves. Draw.` };
+  }
+  if (end) { G.over = end; G.busy = false; postMortem(); if (!end.soft) record(); render(); return; }
+  G.busy = false;
+  setTimeout(() => { if (G && G.id === id) cpuEng(r.best); }, 250);
+  render();
+}
+function postMortem() {
+  const ms = G.hist.filter(x => x.side === G.user && x.drop !== undefined);
+  if (!ms.length) return;
+  const w = ms.reduce((a, b) => b.drop > a.drop ? b : a);
+  if (w.drop < 0.07) { if (G.over.ok) G.fb = 'Clean technique, no mistakes on the way.'; return; }
+  const k = G.hist.indexOf(w), ply = k + (G.start.split(' ')[1] === 'b' ? 1 : 0);
+  G.fb = `Your biggest mistake was ${Math.floor(ply / 2) + 1}${w.side === 'w' ? '.' : '\u2026'} ${w.san} (from ${fmt(w.e0)} to ${fmt(w.e1)}).${w.bestSan ? ' Better was ' + w.bestSan + '.' : ''}`;
+}
+function undoEng() {
+  if (!G.hist.some(x => x.side === G.user) || G.busy) return;
+  let h; do { h = G.hist.pop(); } while (G.hist.length && h.side !== G.user);
+  C = new Chess(h.fen); G.fen = h.fen; G.stm = C.turn(); G.ev = h.ev; G.bestUser = h.best;
+  G.over = null; G.takebacks++; G.last = null; sel = null; hint = null; G.id = ++gid; G.fb = 'Move taken back. Try again.';
+  if (!G.bestUser) engAfter(G.id); else render();
+}
+async function hintEng() {
+  if (G.busy || G.over || G.stm !== G.user) return;
+  let b = G.bestUser;
+  if (!b) { G.busy = true; render(); const r = await SF.search(G.fen, 1500); G.busy = false; b = r.best; }
+  hint = { from: sqi(b.slice(0, 2)), to: sqi(b.slice(2, 4)) }; G.hints++; G.fb = `Try ${uciSan(G.fen, b)}.`; render();
+}
+function posKey(drill, f) {
+  if (mineList(drill)) return drill + ':' + f;
+  const d = DRILLS[drill]; const i = d.fens.findIndex(x => x === f || mirror(x) === f);
+  return drill + ':' + (i < 0 ? f : d.fens[i]);
+}
+function pickFen(drill, prev) {
+  if (mineList(drill)) {
+    const order = mineList(drill).map(p => p.f).sort((a, b) => due(posKey(drill, a)) - due(posKey(drill, b)) || Math.random() - .5);
+    return order.find(f => f !== prev) || order[0];
+  }
+  const all = DRILLS[drill].fens.flatMap(x => [x, mirror(x)]);
+  return rnd(all.filter(x => x !== prev)) || all[0];
+}
+function cfgFor(drill, f) {
+  const d = DRILLS[drill];
+  if (!mineList(drill)) return { goalType: d.goalType, goal: d.goal, fail: d.fail, moves: d.moves, brief: d.brief, user: d.user };
+  const L = mineList(drill), p = L.find(x => x.f === f) || L[0], win = p.e0 >= 150, user = p.f.split(' ')[1];
+  return { user, goalType: win ? 'win' : 'hold', moves: 25,
+    goal: Math.min(Math.max(500, p.e0 + 300), 2500), fail: win ? Math.max(50, Math.round(p.e0 * 0.35)) : Math.min(-200, p.e0 - 200),
+    played: p.p, link: p.u, rel: true,
+    brief: `${p.s === 'rapid' ? 'Rapid' : p.s === 'classical' ? 'Classical' : p.s[0].toUpperCase() + p.s.slice(1)} · ${p.d.split('-').reverse().map(Number).join('/')} · ${user === 'w' ? 'White' : 'Black'}. You played ${p.p} (${fmt(p.e0)} → ${fmt(p.e1)}). ${win ? 'Look for how to win.' : 'Look for how to hold.'}` };
+}
+// ---------- mastery ----------
+const today = () => journeyDay.key();
+let P = store.get('prog', { pos: {}, log: [] }); let dbDoc = null, dbTimer = 0;
+function pstat(k) { return P.pos[k] || { w: [], f: 0, t: 0 }; }
+const mastered = k => new Set(pstat(k).w).size >= 3;
+function due(k) { // lower = sooner
+  const p = pstat(k); if (mastered(k)) return 1e13 + p.t;
+  if (p.w.includes(today())) return 1e12 + p.t;
+  if (!p.t) return 1e11 + Math.random() * 1e6;
+  return (p.f > 0 && p.lastFail ? 0 : 1e10) + p.t;
+}
+function markPos(ok, clean) {
+  if (!G || G.kind !== 'eng' || !G.key) return;
+  const p = Object.assign({ w: [], f: 0, t: 0 }, P.pos[G.key]);
+  p.t = Date.now(); p.lastFail = !ok;
+  if (ok && clean && !p.w.includes(today())) p.w = [...p.w, today()].slice(-10);
+  if (!ok) p.f++;
+  P.pos[G.key] = p; saveProg();
+}
+function saveProg() {
+  store.set('prog', P);
+  if (!dbDoc) return;
+  clearTimeout(dbTimer);
+  dbTimer = setTimeout(() => { dbDoc.set({ pos: P.pos, log: log.slice(-300), updated: Date.now() }).catch(() => {}); }, 800);
+}
+async function initDb() {
+  try {
+    const db = await window.blunderApi?.use?.('db'); if (!db) return;
+    const ref = db.doc('progress/endgames'); const snap = await ref.get();
+    if (snap.exists) {
+      const d = snap.data();
+      for (const [k, v] of Object.entries(d.pos || {})) { const m = pstat(k); P.pos[k] = { w: [...new Set([...m.w, ...(v.w || [])])].sort().slice(-10), f: Math.max(m.f, v.f || 0), t: Math.max(m.t, v.t || 0), lastFail: (v.t || 0) > m.t ? v.lastFail : m.lastFail }; }
+      const seen = new Set(log.map(x => x.at)); for (const x of d.log || []) if (!seen.has(x.at)) log.push(x);
+      log.sort((a, b) => a.at - b.at); store.set('log', log); store.set('prog', P);
+    } else if (snap.metadata && snap.metadata.fromCache) return;
+    dbDoc = ref; saveProg(); render();
+    usageDb = db; saveUsage();
+  } catch (e) {}
+}
+// ---------- usage log (shared convention: usage/<YYYY-MM-DD>, one entry per visit) ----------
+let usageDb = null, uTimer = 0, lastInput = Date.now();
+const U = { start: Date.now(), end: Date.now(), secs: 0, mode: '', items: 0, correct: 0, hints: 0, takebacks: 0, drills: {} };
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { lastInput = Date.now(); }, true);
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastInput < 120000) { U.secs += 15; U.end = Date.now(); } }, 15000);
+function usageRecord() {
+  const um = G.hist.filter(h => h.grade !== 'cpu');
+  const d = U.drills[G.drill] || (U.drills[G.drill] = { n: 0, ok: 0, moves: 0, good: 0 });
+  d.n++; if (G.over.ok) d.ok++; d.moves += um.length; d.good += um.filter(h => h.grade === 'best' || h.grade === 'good').length;
+  U.items++; if (G.over.ok) U.correct++; U.hints += G.hints || 0; U.takebacks += G.takebacks || 0;
+  U.mode = Object.keys(U.drills).join(','); U.end = Date.now(); if (st.queue) U.dailySet = true;
+  saveUsage();
+}
+function saveUsage() {
+  if (!usageDb || !U.items) return;
+  clearTimeout(uTimer);
+  uTimer = setTimeout(async () => {
+    try {
+      const day = today(), ref = usageDb.doc('usage/' + day), snap = await ref.get();
+      if (!snap.exists && snap.metadata && snap.metadata.fromCache) return;
+      const old = snap.exists ? snap.data() : null;
+      const sessions = (old && old.sessions ? old.sessions.filter(x => x.start !== U.start) : []).concat([{ ...U, drills: { ...U.drills } }]);
+      await ref.set({ date: day, tool: 'endgame-trainer', sessions, last: Date.now() });
+    } catch (e) {}
+  }, 1500);
+}
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { U.end = Date.now(); saveUsage(); } });
+// daily set of five
+function buildSet() {
+  const cands = [];
+  for (const [k, d] of Object.entries(DRILLS)) {
+    if (d.kind !== 'eng' || isKnown(k)) continue;
+    const list = mineList(k) ? mineList(k).map(p => p.f) : d.fens;
+    for (const f of list) cands.push({ drill: k, f, key: posKey(k, f) });
+  }
+  cands.sort((a, b) => due(a.key) - due(b.key));
+  const mine = [...cands.filter(c => c.drill === 'YG').slice(0, 1), ...cands.filter(c => c.drill === 'TR').slice(0, 1)], rest = cands.filter(c => !mineList(c.drill));
+  const pick = [...mine]; for (const c of rest) { if (pick.length >= 5) break; if (!pick.some(x => x.drill === c.drill)) pick.push(c); }
+  for (const c of rest) { if (pick.length >= 5) break; if (!pick.includes(c)) pick.push(c); }
+  return pick.map(c => ({ drill: c.drill, f: mineList(c.drill) || Math.random() < .5 ? c.f : mirror(c.f) }));
+}
+function engTargets(from) {
+  return C.moves({ square: nm(from), verbose: true }).filter(m => !m.promotion || 'qr'.includes(m.promotion)).map(m => ({ from, to: sqi(m.to), promo: m.promotion ? m.promotion.toUpperCase() : undefined }));
+}
+function engPiece(s) { const p = C && C.get(nm(s)); return p ? [p.type.toUpperCase(), p.color] : null; }
+// ---------- boot ----------
+async function boot(saved) {
+  if (saved && saved.st) st = Object.assign(st, saved.st);
+  try { Object.assign(MINE, await fetch('mios.json').then(r => r.json())); } catch (e) { console.warn('Couldn\'t read your endgames', e); }
+  // Sin finales propios todavía, esos dos ejercicios no se muestran.
+  for (const k in MINE) if (!MINE[k].length) delete DRILLS[k];
+  if (!DRILLS[st.drill]) st.drill = Object.keys(DRILLS)[0];
+  SF.init(); initDb();
+  if (saved && saved.G && saved.G.kind === 'eng' && saved.G.fen) { G = saved.G; G.resume = true; G.busy = true; C = new Chess(G.fen); saved = null; }
+  render();
+  const total = 21 + 33 + 57; let done = 0;
+  const label = { Q: 'queen', R: 'rook', P: 'king and pawn' };
+  const tick = (t, n) => { done++; $('lbar').style.width = Math.min(100, Math.round(100 * done / total)) + '%'; $('ltxt').textContent = `Calculating ${label[t]} endgames`; return new Promise(r => setTimeout(r, 0)); };
+  for (const t of ['Q', 'R', 'P']) {
+    $('ltxt').textContent = `Calculating ${label[t]} endgames`;
+    await new Promise(r => setTimeout(r, 0));
+    await EG.solve(t, tick);
+    ready[t] = true;
+    const need = DRILLS[st.drill].t;
+    if (t === need) {
+      if (saved && saved.G && T[saved.G.t] && ready[saved.G.t]) { G = saved.G; saved = null; render(); if (!G.over && G.stm !== G.user) cpuTimer = setTimeout(cpuMove, 420); }
+      else newGame();
+    } else render();
+  }
+  $('load').hidden = true;
+  if (!G) newGame();
+}
+window.blunderApi?.hot?.snapshot?.(() => ({ st, G }));
+window.blunderApi?.hot?.ready ? window.blunderApi.hot.ready(boot) : boot(window.blunderApi?.hot?.data ?? {});
+}
+</script></body></html>

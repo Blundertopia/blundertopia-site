@@ -1,0 +1,60 @@
+#retryDialog::backdrop{background:#07100ad9}
+#retryDialog h2{margin:0}
+#retryDialog .retryBoard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;margin:12px 0}
+#retryDialog .retryBoard button{position:relative;padding:0;min-height:0;border:0;background:var(--dk);border-radius:0!important;opacity:1}
+#retryDialog .retryBoard .light{background:var(--lt)}
+#retryDialog .retryBoard .mark{background:#eac574}
+#retryDialog .retryBoard .legal:after{content:"";position:absolute;inset:33%;background:#183a31a8;border-radius:100%}
+#retryDialog .retryBoard button:focus-visible{z-index:1;outline-offset:-3px}
+#retryDialog .retryPromotion{display:flex;gap:6px}
+#retryDialog p{min-height:2.8em;margin:8px 0}
+
+#retryDialog{width:min(94vw,980px,calc(86vh + 320px));background:linear-gradient(125deg,#19241f,#121a17);color:var(--ink);border:1px solid #405048;padding:clamp(16px,2vw,32px);box-shadow:0 25px 80px #0008}
+.retryLayout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(24px,3vw,48px);align-items:center}
+#retryDialog .retryBoard{margin:0;border-radius:4px;overflow:hidden}
+#retryDialog .retryBoard button:before,#retryDialog .retryBoard button[data-file]:after{position:absolute;font:bold 11px DM,sans-serif;color:#223b30;z-index:2;pointer-events:none}
+#retryDialog .retryBoard button:before{content:attr(data-rank);top:2px;left:3px}
+#retryDialog .retryBoard button[data-file]:not(.legal):after{content:attr(data-file);bottom:1px;right:3px}
+#retryDialog .retryBoard button:not(.light,.mark):before,#retryDialog .retryBoard button[data-file]:not(.light,.mark):after{color:#fcf9ec}
+#retryDialog .retryBoard button:not(:disabled):hover{box-shadow:inset 0 0 0 3px #ffdb87}
+#retryDialog .retryBoard button.legal:after{border:2px solid #fbf6e0a6}
+#retryDialog h2,#v-log .practiceCard h3,#recurrence h2{font:400 32px/1.15 News,Georgia,serif;letter-spacing:-.03em}
+.retryTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.retryTop form{margin:0}
+.retryTop small,.practiceLabel{color:#e6be72;font:600 13px DM,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+#retryDialog .retryProgress{width:100%;display:block;height:4px;margin:14px 0 20px;accent-color:#e6be72}
+#retryDialog [role=status]{font-size:19px;font-weight:600;min-height:0}
+#retryDialog [data-state=good]{color:#a7e8bf}
+#retryDialog [data-state=review]{color:#f2c680}
+#retryDialog .retryNote,#retryDialog .retryLesson{color:#c0ccc5;font-size:15px;line-height:1.5;min-height:0}
+#retryDialog .retryLesson:not(:empty){border-left:2px solid #e6be72;padding-left:12px;margin-top:14px;overflow-wrap:anywhere}
+#retryDialog .retryOptions button{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px solid #46544c;min-height:40px;background:transparent;padding:8px 10px}
+#retryDialog .retryOptions button[aria-pressed=true]{background:#eec98319;color:#ffd78d}
+#retryDialog .retryOptions button:hover{background:#ffffff10}
+#retryDialog .retryAction{width:100%;margin-top:16px;min-height:46px}
+#retryDialog .retryAction:disabled{opacity:.5}
+#v-log .practiceCard{border:1px solid #45574d;padding:22px 26px;background:linear-gradient(110deg,#21342b,#19251f)}
+#v-log .practiceCard h3{margin:6px 0}
+#v-log .practiceCard p{max-width:74ch;line-height:1.55;margin:8px 0 0}
+#v-log #practiceDue[hidden]{display:none}
+#recurrence .trendRow{display:grid;grid-template-columns:minmax(170px,1.6fr) 1fr 1fr 1fr;align-items:center;gap:18px;border-top:1px solid var(--ln);padding:10px 0;font-variant-numeric:tabular-nums}
+#recurrence .trendRow i{display:block;height:5px;margin-top:5px;background:linear-gradient(90deg,var(--tone,#91a89a) var(--rate),#ffffff12 var(--rate))}
+#recurrence .trendRow b{font-weight:500}
+#recurrence .trendRow button{justify-self:end;background:transparent;color:#edc783;border:none}
+#recurrence .trendRow button:hover{text-decoration:underline}
+#recurrence .trendRow:first-of-type{color:var(--mute);font-size:14px}
+@media(max-width:760px){.retryLayout{grid-template-columns:1fr}#recurrence .trendRow{grid-template-columns:1fr 1fr}#retryDialog{width:min(96vw,490px)}}
+
+#practiceRules{margin-top:10px;font-size:14px;color:var(--mute)}
+#practiceRules summary{cursor:pointer;color:#e6be72}
+#retryDialog .retryProgress{appearance:none;background:#39413a;border:0}
+.retryProgress::-webkit-progress-bar{background:#39413a}
+.retryProgress::-webkit-progress-value{background:#e6be72}
+#retryDialog .retryLine:not(:empty){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.retryLine small{color:#bbc9bf;width:100%}
+#retryDialog .retryLine button{font-size:15px;min-height:32px;padding:4px 12px;font-variant-numeric:tabular-nums;background:#263831}
+#retryDialog .retryLine button:is(:hover,[aria-pressed=true]){color:#ffdc96;background:#454738}
+#v-trends #tHead .headline{font:400 clamp(26px,2.25vw,34px)/1.18 News,Georgia,serif;max-width:34ch;letter-spacing:-.02em}
+#v-trends #tKpi>div{background:#19271f;border-top:1px solid #435147;border-radius:0;padding:14px}
+#v-trends #tKpi b{font:400 30px News,Georgia,serif}
+#v-trends .bars .bar{height:6px;border-radius:0}

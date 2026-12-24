@@ -1,0 +1,173 @@
+/* Celular (hasta 760 px de ancho): una sola columna, el tablero de borde a borde y las secciones abajo (la barra está en v2.js). */
+@media (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; height: auto; min-height: 100%; padding-bottom: calc(var(--barra, 0px) + env(safe-area-inset-bottom)); }
+  button, a { touch-action: manipulation; }
+
+  /* secciones/estilo.css */
+  .pag { padding: 18px 16px 32px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 23px; }
+  .dos, .dos.ap, .g12, .ini { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .g12 > section, .c4, .c5, .c6, .c7, .c8, .c12 { grid-column: 1 / -1; }
+  .tabw, .tabw.chico, #scene > #boardSlot, #lesson figure { --t: min(100vw, calc(100svh - 190px)); width: var(--t); margin-inline: calc((100% - var(--t)) / 2); }
+  .tabw .bajo { padding-inline: 16px; }
+  #scene { --t: 100%; width: 100%; }
+  #scene figure { width: 100%; }
+  #lesson figure { order: -1; }
+  .sub { gap: 22px; overflow-x: auto; margin: 12px -16px 20px; padding-inline: 16px; scrollbar-width: none; }
+  .sub a { white-space: nowrap; flex: none; min-height: 44px; }
+  .filt { gap: 10px; }
+  .filt select { flex: 1 1 40%; }
+  .filt input[type='search'] { flex: 1 1 100%; }
+  input, select, textarea { font-size: 16px !important; }
+  .seg button { min-height: 44px; padding-inline: 11px; }
+  .ib { min-width: 48px; height: 48px; }
+  .bt { min-height: 50px; }
+  .b2 { min-height: 46px; }
+  .hints .bt, .hints .b2, .ini .bt { flex: 1; }
+  .hints .b2 { text-align: center; }
+  .herr { column-gap: 16px; }
+  .herr a, .herr button { min-height: 50px; white-space: normal; }
+  .maia { width: 104px; }
+  .maiag { width: 96px; }
+  .marcas { grid-template-columns: minmax(0, 1fr); }
+  .dum { grid-template-columns: minmax(0, 1fr) 62px 62px; gap: 4px 10px; padding-block: 8px; }
+  .dum .eje { grid-column: 1 / -1; grid-row: 2; }
+  .dum .q { display: none; }
+  .bar { grid-template-columns: 96px minmax(0, 1fr) 52px 52px 44px !important; gap: 8px; font-size: 15px; }
+  .aplista { max-height: none; }
+  table { font-size: 15px; }
+  th, td { padding-inline: 5px; }
+  .g12 > section:has(> table), #usage { overflow-x: auto; }
+
+  /* Jugar: cada modo con su explicación debajo. Entrenar: igual. */
+  .lst .r:has(> .gl) { grid-template-columns: 22px minmax(0, 1fr) !important; gap: 2px 14px; padding-block: 10px; }
+  .lst .r:has(> .gl) > .mut { grid-column: 2; font-size: 15px; }
+
+  .pag a.bt[href^='/tools/'], .pag .ini a.bt { flex: 1 1 100%; }
+
+  /* Una partida: rival y precisión arriba, apertura y ritmo abajo. */
+  .lst .r[href*='partida=']:has(> :nth-child(6)) { grid-template-columns: 9px minmax(0, 1fr) auto !important; gap: 0 12px; min-height: 62px; padding-block: 8px; }
+  .lst .r[href*='partida=']:has(> :nth-child(6)) > .res { grid-row: 1 / 3; height: 38px; }
+  .lst .r[href*='partida=']:has(> :nth-child(6)) > :is(:nth-child(4), :nth-child(5), :nth-child(6)) { display: none; }
+  .lst .r[href*='partida=']:has(> :nth-child(6)) > :nth-child(3) { grid-area: 2 / 2; font-size: 14px; color: var(--mut); }
+  .lst .r[href*='partida=']:has(> :nth-child(6)) > :nth-child(7) { grid-area: 1 / 3; }
+  .lst .r[href*='partida=']:has(> :nth-child(6)) > :nth-child(8) { grid-area: 2 / 3; }
+
+  /* Tipos de error: el nombre en su línea y la barra debajo. */
+  .lst .causa { grid-template-columns: minmax(0, 1fr) 40px 62px; gap: 4px 10px; padding-block: 10px; }
+  .causa > :first-child { grid-column: 1 / -1; }
+  .dum:not(:has(.eje)) > :first-child:empty, .dum:not(:has(.eje)) > :nth-child(2) { display: none; }
+  .dos.ap .lst .r { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .dos.ap table { font-size: 14px; }
+  /* En Safari las letras son un poco más anchas y la tabla no entraba. */
+  .dos.ap > #ap { min-width: 0; overflow-x: auto; }
+  .dos.ap :is(th, td) { padding-inline: 3px; }
+  .dos.ap table:not(:has(tbody tr)) { display: none; }
+  .dos.ap .lst .r > :nth-child(3) { display: none; }
+  .bajo span { font-size: 14px; }
+  .bajo .ib { min-width: 42px; padding: 0 4px; }
+  .lst .r[href*='partida=']:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr) auto !important; gap: 2px 10px; padding-block: 12px; }
+  .lst .r[href*='partida=']:has(> :nth-child(3):last-child) > :nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+}
+
+/* Herramientas: tablero de borde a borde. */
+@media (max-width: 760px) {
+  body[data-studio] .bwrap:not(dialog *) { width: 100vw !important; max-width: none !important; margin-inline: calc(50% - 50vw) !important; padding: 0 !important; border-radius: 0 !important; }
+  body[data-studio] .bwrap :is(#board, .board) { border-radius: 0 !important; }
+  body[data-studio] .bwrap .arrows { inset: 0 !important; left: 0 !important; width: 100% !important; }
+  body[data-studio] :is(button:not(.sq, .square), select) { min-height: 44px; }
+
+  /* Análisis: el tablero, las flechas de las jugadas abajo, al alcance del pulgar, y el resto en una columna. */
+  body[data-studio='review'] #v-flow .wrap { display: flex !important; flex-direction: column; align-items: stretch !important; padding: 0 !important; gap: 16px !important; }
+  body[data-studio='review'] #v-flow .wrap > * { width: 100%; flex: none; }
+  body[data-studio='review'] #v-flow .play { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body[data-studio='review'] #v-flow .under { height: 0; }
+  body[data-studio='review'].inflow > header, body[data-studio='review'] #flip { display: none; }
+  body[data-studio='review'] .status { flex-direction: row !important; align-items: center !important; justify-content: space-between; min-height: 34px; margin: 0 0 8px; }
+  body[data-studio='review'] .bwrap { padding-left: 8px !important; }
+  body[data-studio='review'] .bwrap .arrows { left: 8px !important; width: calc(100% - 8px) !important; }
+  body[data-studio='review'] .evbar { left: 0 !important; top: 0 !important; bottom: 0 !important; width: 8px !important; border-radius: 0 !important; }
+  body[data-studio='review'].inflow .nav8 { position: fixed; z-index: 80; inset: auto 0 0; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); margin: 0; display: flex; gap: 0; background: #1d221d; border-top: 1px solid #39413a; }
+  body[data-studio='review'].inflow .nav8 button { flex: 1; height: 60px; font-size: 22px; border: 0; }
+  body[data-studio='review'].inflow { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  body[data-studio='review'] .under { padding: 0 !important; }
+  body[data-studio='review'] #cmps { grid-template-columns: minmax(0, 1fr) !important; }
+  body[data-studio='review'] .dosc { grid-template-columns: minmax(0, 1fr) !important; display: grid; }
+
+  /* Partida contra Maia: el reloj del rival arriba del tablero y el tuyo abajo. */
+  main:not(#lesson):has(> figure > #board) { width: 100% !important; padding: 0 0 24px !important; margin: 0 !important; display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  main:not(#lesson) > figure:has(> #board) { order: 2; width: 100vw !important; max-width: none !important; margin: 0 !important; }
+  main > figure > #board { border-radius: 0 !important; }
+  main:not(#lesson) > figure:has(> #board) > :is(.files, .ranks) { display: none; }
+  main > figure > .eval { left: 0 !important; right: 0 !important; top: auto !important; bottom: -6px !important; width: 100% !important; height: 6px !important; display: none; }
+  main > #setup { order: 3; padding: 16px 16px 0; }
+  main > #play:not([hidden]), #play > .clocks { display: contents; }
+  #play > * { order: 5; margin-inline: 16px !important; }
+  #play .clocks > .row { width: 100%; min-height: 58px; padding: 6px 16px; margin: 0; border: 0; background: none; }
+  #play .clocks > #rival { order: 1; }
+  #play .clocks > #mine { order: 3; }
+  #play .clocks > .row > div { font-size: 17px; gap: 8px; }
+  #play .clocks .captures { max-width: none; flex-wrap: nowrap; }
+  #play .clocks > .row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between; flex-wrap: nowrap; }
+  #play .clocks .clock { font-size: 34px; }
+  body[data-studio='review'] .status { flex-wrap: nowrap !important; padding: 0 16px 0 12px !important; }
+  body[data-studio='review'] .status .dot { flex: none; }
+  body[data-studio='review'] .status .ev { margin-left: auto !important; width: auto !important; }
+  body[data-studio='review'] #v-flow { padding: 8px 0 24px !important; }
+  body[data-studio='review'] #v-flow .right { padding-inline: 16px !important; }
+  body[data-studio='review'] .gh .top .lk { display: none; }
+}
+
+/* Jugar en el celular. */
+@media (max-width: 760px) {
+  .jcel { display: grid; gap: 16px; padding-top: 14px; }
+  .jcel section { margin-top: 10px; }
+  .jcel h2 { margin-bottom: 10px; }
+  .jtit { display: flex; align-items: center; justify-content: space-between; }
+  .jtit img { width: 76px; margin: -8px 0 -10px; }
+  .jniv { display: flex; align-items: center; gap: 10px; min-height: 50px; border-block: 1px solid var(--ln); }
+  .jniv span { color: var(--mut); }
+  .jniv b { font-weight: 600; }
+  .jniv i { margin-left: auto; font-style: normal; font-weight: 500; color: var(--ac); }
+  .jcel > .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .jcel > .seg button { padding: 0; text-align: center; white-space: nowrap; font-size: 15px; }
+  .jbot, #reloj { display: grid; gap: 10px; }
+  .doble { flex-direction: column; min-height: 60px !important; font-size: 18px; justify-content: center; }
+  .b2.doble { color: var(--ink); }
+  .doble small { font-size: 14px; font-weight: 450; }
+  .b2.doble { font-size: 16px; min-height: 54px !important; }
+  .b2.doble small { color: var(--mut); }
+  .jcel .lst .r > b { font: 500 20px News, serif; }
+  .jcel .lst .r[href*='partida='] > * { font-family: DM, system-ui; }
+  dialog#dnivel { width: 100%; max-width: 100%; margin: auto 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--ln); background: var(--pan); color: var(--ink); }
+  #dnivel::backdrop { background: #000a; }
+  #dnivel .op { display: flex; align-items: center; gap: 14px; min-height: 66px; border-top: 1px solid var(--ln); }
+  #dnivel h2 + .op { margin-top: 14px; }
+  #dnivel .op small { display: block; color: var(--mut); font-size: 14px; }
+  #dnivel input[type='radio'] { width: 20px; height: 20px; accent-color: var(--ac); }
+  #dnivel input[type='number'] { margin-left: auto; width: 92px; min-height: 46px; padding: 0 10px; background: var(--bg); color: inherit; border: 1px solid var(--ln); }
+  #dnivel .bt { width: 100%; margin-top: 12px; }
+
+  /* La partida: mientras carga Maia solo se ve el tablero y el aviso. Las acciones quedan abajo. */
+  main > #setup > :not(#avance-maia) { display: none !important; }
+  #avance-maia { margin: 0; text-align: center; color: #aaaa9e; font-size: 17px; }
+  body:has(> main > #play) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  #play > .row:last-child { position: fixed; z-index: 80; inset: auto 0 0; margin: 0 !important; padding: 0 0 env(safe-area-inset-bottom); height: calc(60px + env(safe-area-inset-bottom)); display: flex; gap: 0; background: #1d221d; border-top: 1px solid #39413a; }
+  #play > .row:last-child button { flex: 1 1 0; height: 60px; margin: 0; padding: 0; justify-content: center; text-align: center; font-size: 15px; color: #e6dfd0; }
+  #play > .row:last-child .paso { flex: 0 0 64px; font-size: 26px; }
+  #play > .row:last-child #rematch { color: #e6be72; }
+  #play > .moves { display: flex; gap: 10px; height: 46px; max-height: none; overflow: auto hidden; scrollbar-width: none; }
+  #play > .feedback { min-height: 44px; padding-block: 0; }
+  #play .move { flex: none; display: flex; align-items: center; background: none; }
+  #play.ended > .feedback #status { font: 500 26px News, serif; }
+  /* Al terminar: revancha y análisis a mano; para volver está la flecha de arriba. */
+  #play.ended > .row:last-child { padding-right: 42%; }
+  #play.ended #end { display: none; }
+  #play > #toReview:not([hidden]) { position: fixed; z-index: 81; right: 0; bottom: env(safe-area-inset-bottom); width: 42%; height: 60px; min-height: 0; margin: 0 !important; padding: 0 12px; display: grid; place-items: center; text-align: center; font-size: 15px; line-height: 1.2; border-radius: 0; }
+  #play > #toReview span { display: none; }
+}
+@media (min-width: 761px) {
+  .paso { display: none !important; }
+}

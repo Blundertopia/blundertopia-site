@@ -1,0 +1,33 @@
+// Cómo se publica en Cloudflare: `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blundertopia",
+  "main": "dev/sitio/trabajador.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "blundertopia.com", "custom_domain": true },
+    { "pattern": "www.blundertopia.com", "custom_domain": true }
+  ],
+  // Una sola dirección: blundertopia.com. La provisoria (workers.dev) queda apagada.
+  "workers_dev": false,
+  // Las ramas sí tienen dirección, para mirarlas antes de publicar: ver "previews".
+  "preview_urls": true,
+  // Cuentas (opcionales): un objeto con su base por persona. Entrar con Google se activa al cargar en Cloudflare
+  // los secretos GOOGLE_ID y GOOGLE_SECRETO; nunca van en este repositorio.
+  "durable_objects": { "bindings": [{ "name": "CUENTAS", "class_name": "Cuenta" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cuenta"] }],
+  // Pedidos a /account/ por minuto desde una misma conexión.
+  "ratelimits": [{ "name": "FRENO", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
+  // Vista previa: cada rama que se sube tiene su propia dirección, con cuentas y límites aparte de los de verdad.
+  "previews": {
+    "durable_objects": { "bindings": [{ "name": "CUENTAS", "class_name": "Cuenta" }] },
+    "ratelimits": [{ "name": "FRENO", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }]
+  },
+  "build": { "command": "node dev/sitio/armar.cjs" },
+  "assets": {
+    "directory": "sitio",
+    "binding": "ASSETS",
+    // Lo que cambia con el idioma en la misma dirección.
+    "run_worker_first": ["/", "/account/*", "/puzzle/*", "!/puzzle/*.js", "!/puzzle/*.css", "/partida/*", "!/partida/*.js", "!/partida/*.css", "/*/", "/*/index.html", "/index.html", "/sound.js", "/local/aperturas.json", "/secciones/libro.json.gz"]
+  }
+}

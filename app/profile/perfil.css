@@ -1,0 +1,413 @@
+/* Perfil. Lo común viene de secciones/estilo.css. */
+[hidden] {
+  display: none !important;
+}
+.perf {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 56px;
+  max-width: 1400px;
+  padding-top: 48px;
+}
+.perf h2 {
+  margin-bottom: 14px;
+}
+.perf .entre {
+  align-items: baseline;
+  justify-content: space-between;
+}
+/* el nombre y el total */
+.cab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px 60px;
+  align-items: end;
+}
+.cab h1 {
+  font-size: clamp(56px, 7.4vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.cab h1.usuario {
+  max-width: 7.5em;
+  overflow-wrap: anywhere;
+}
+#resumen {
+  display: grid;
+  gap: 12px;
+}
+.total {
+  display: flex;
+  height: 34px;
+  gap: 2px;
+}
+#resumen ul {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#resumen .n {
+  font-size: 30px;
+}
+.sinpartidas .cab {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sinpartidas #resumen p {
+  font-size: 18px;
+  max-width: 34em;
+}
+.sinpartidas :is(#ratings, #porMes, #momentos) {
+  display: none;
+}
+/* ratings */
+.ritmo {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 70px 78px;
+  gap: 20px;
+  align-items: center;
+  min-height: 78px;
+  border-top: 1px solid var(--ln);
+  color: inherit;
+  text-decoration: none;
+}
+.ritmo:hover {
+  background: var(--pan);
+}
+.ritmo b,
+.ritmo .mut {
+  display: block;
+}
+.ritmo b {
+  font-weight: 600;
+}
+.ritmo svg {
+  display: block;
+  width: 100%;
+  height: 50px;
+  overflow: visible;
+}
+.ritmo .n {
+  font-size: 32px;
+  text-align: right;
+}
+.ritmo small {
+  font-size: 14px;
+}
+.pocas {
+  border-top: 1px solid var(--ln);
+  padding-top: 14px;
+}
+/* cuentas */
+.ctas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ctas li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--ln);
+}
+.ctas a {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctas a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ctas .mut {
+  grid-column: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ctas li > :is(button, .lk) {
+  grid-area: 1/2/3/3;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ac);
+  font: inherit;
+}
+.admin {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  background: var(--pan);
+  padding: 14px 20px 8px;
+  margin-top: 12px;
+}
+.admin .lk {
+  min-height: 44px;
+}
+.op {
+  width: 100%;
+  border-top: 1px solid var(--ln);
+  padding: 12px 0;
+}
+.op b,
+.op .mut {
+  display: block;
+}
+.op:hover b {
+  color: var(--ac);
+}
+.op:disabled {
+  opacity: 0.5;
+}
+/* meses */
+.tira {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  height: 150px;
+  border-bottom: 1px solid var(--ln);
+}
+.tira span {
+  display: flex;
+  align-items: flex-end;
+  padding-right: min(2px, 12%);
+}
+.tira i {
+  flex: 1;
+  background: var(--tpo);
+}
+.tira span:hover i {
+  filter: brightness(1.25);
+}
+.ejes {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  font-size: 14px;
+  padding-top: 6px;
+}
+/* momentos */
+.tres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 56px;
+}
+.tres a {
+  border-top: 1px solid var(--ln);
+  padding: 14px 0 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.tres a:hover h3 {
+  color: var(--ac);
+}
+.tres .n {
+  display: block;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ac);
+  margin-bottom: 8px;
+}
+.tres .n small {
+  font-size: 34px;
+}
+.tres h3 {
+  margin-bottom: 6px;
+}
+/* cuenta y lo plegado */
+#cuenta {
+  border-top: 1px solid var(--ln);
+  padding-top: 28px;
+}
+#cuenta > * + * {
+  margin-top: 12px;
+}
+#cuenta .entrar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: none;
+}
+.legal {
+  margin-left: auto;
+}
+.legal a {
+  color: var(--mut);
+  margin-left: 16px;
+}
+.lk.mal {
+  color: var(--mal);
+}
+.plegados > .mut {
+  margin-bottom: 18px;
+}
+.plegados details {
+  border-top: 1px solid var(--ln);
+  padding-bottom: 4px;
+}
+.plegados summary {
+  min-height: 52px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.plegados details > * + * {
+  margin-bottom: 16px;
+}
+.archivo {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.archivo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+.archivo:focus-within {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+.perf code {
+  background: var(--pan);
+  padding: 1px 5px;
+}
+.perf pre {
+  background: var(--pan);
+  padding: 12px;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.perf section[data-pc] {
+  border-top: 1px solid var(--ln);
+  padding-top: 28px;
+}
+.perf section[data-pc] > * + * {
+  margin-top: 10px;
+}
+.perf section[data-pc] a {
+  color: var(--ac);
+}
+.qr {
+  background: #fff;
+  padding: 8px;
+  width: 200px;
+  height: 200px;
+}
+@media (max-width: 1080px) {
+  .perf {
+    gap: 44px 32px;
+  }
+  .perf > :is(.c7, .c5) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .perf {
+    gap: 40px 0;
+    padding-top: 24px;
+  }
+  .perf > section {
+    grid-column: 1 / -1;
+  }
+  .cab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .cab h1 {
+    font-size: 56px;
+  }
+  #resumen .n {
+    font-size: 24px;
+  }
+  .ritmo {
+    grid-template-columns: 122px minmax(0, 1fr) 64px;
+    gap: 14px;
+  }
+  .ritmo .n {
+    font-size: 27px;
+  }
+  .ritmo > :last-child {
+    display: none;
+  }
+  .tira {
+    height: 120px;
+  }
+  .ejes {
+    font-size: 13px;
+  }
+  .tres {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .legal {
+    margin-left: 0;
+  }
+  .legal a:first-child {
+    margin-left: 0;
+  }
+}
+
+/* Cada parte aparece cuando sus datos están listos. */
+@media (prefers-reduced-motion: no-preference) {
+  .perf > section {
+    animation: aparece 0.32s ease-out;
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+/* el tablero de toda la app */
+#tablero {
+  scroll-margin-top: 24px;
+}
+.tabl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tabl button {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px 0 10px;
+  border: 1px solid var(--ln);
+  color: var(--mut);
+}
+.tabl button:hover {
+  background: var(--pan);
+  color: var(--ink);
+}
+.tabl button[aria-pressed='true'] {
+  border-color: var(--ac);
+  color: var(--ink);
+}
+.tabl i {
+  width: 24px;
+  height: 24px;
+}
+.tabl b {
+  margin-left: 12px;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .tabl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

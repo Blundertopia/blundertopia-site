@@ -1,0 +1,81 @@
+# Prueba cada rama antes de que pueda llegar a main. GitHub no deja publicar un commit sin «ready-to-deploy».
+# En main no se repiten: a main solo llega un commit ya probado. Lo que se publicó lo revisa en-vivo.yml.
+name: Pruebas
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rapidas:
+    name: Rápidas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- rapido
+  sitio:
+    needs: rapidas
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Safari necesita más de 160 paquetes de Ubuntu: se usa la imagen de Playwright, que ya los trae. Los otros dos corren en la máquina de GitHub.
+    # La versión tiene que ser la misma que la de PLAYWRIGHT.
+    container: ${{ matrix.navegador == 'webkit' && 'mcr.microsoft.com/playwright:v1.63.0-noble' || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chromium, firefox, webkit]
+        parte: [paginas-nuevo-es, paginas-nuevo-en, paginas-conpartidas-es, paginas-conpartidas-en, herramientas]
+        include:
+          - { navegador: chromium, parte: cuentas }
+    env:
+      NAVEGADOR: ${{ matrix.navegador }}
+      FOTOS: capturas
+      WRANGLER_SEND_METRICS: false
+      PLAYWRIGHT: 1.63.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        timeout-minutes: 3
+      - run: npm install --no-save playwright@$PLAYWRIGHT
+        timeout-minutes: 3
+      # Solo el navegador de este trabajo. Si la descarga se traba, se corta y se prueba de nuevo.
+      - name: Bajar ${{ matrix.navegador }}
+        if: matrix.navegador != 'webkit'
+        run: for i in 1 2 3; do timeout 90 npx playwright install ${{ matrix.navegador }} && exit 0; done; exit 1
+      # Cada parte en su máquina, a la vez. Las páginas se reparten por idioma y por quién entra.
+      - run: |
+          case "$PARTE" in
+            paginas-*) i=${PARTE#paginas-}; SOLO=$i-compu,$i-celular npm test -- paginas ;;
+            *) npm test -- "$PARTE" ;;
+          esac
+        env:
+          PARTE: ${{ matrix.parte }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-${{ matrix.navegador }}-${{ matrix.parte }}
+          path: capturas
+          retention-days: 7
+  # La única marca que exige main. Corre siempre: si se salteara, GitHub la contaría como aprobada.
+  listo:
+    name: ready-to-deploy
+    needs: [rapidas, sitio]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.rapidas.result }}" = success && test "${{ needs.sitio.result }}" = success

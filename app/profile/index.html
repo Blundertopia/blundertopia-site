@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfil · Blundertopia</title>
+<link rel="icon" href="/local/icon.png">
+<link rel="stylesheet" href="/local/type.css?v=c265d82e4f">
+<link rel="stylesheet" href="/local/tokens.css?v=bdd64abfc4">
+<link rel="stylesheet" href="/secciones/estilo.css?v=03b4161ff2">
+<link rel="stylesheet" href="/local/movil.css?v=65f43c5d8a">
+<link rel="stylesheet" href="perfil.css?v=29b2bc8fcc">
+<script src="/local/shim.js?v=ccd2b59aa5" data-ns="datos" data-tool="datos"></script>
+</head>
+<body>
+<script src="/local/viaje.js?v=a84b84821a"></script>
+<script src="/local/directory.js?v=71a5a26437"></script>
+<script src="/local/v2.js?v=d9af67224a"></script>
+<main class="pag perf">
+<section class="c12 cab"><h1 id="nombre">Tu perfil</h1><div id="resumen"><p class="mut" id="espera" role="status">Cargando partidas…</p></div></section>
+<section class="c7" id="ratings" hidden></section>
+<section class="c5" id="misCuentas" hidden>
+ <h2>Cuentas conectadas</h2>
+ <div id="cuentas"></div>
+</section>
+<section class="c12" id="porMes" hidden></section>
+<section class="c12" id="momentos" hidden></section>
+<section class="c12" id="cuenta" hidden></section>
+<section class="c12" id="tablero">
+ <h2>Tablero</h2>
+ <div class="tabl" role="group" aria-label="Tablero"></div>
+</section>
+<section class="c12 plegados">
+ <p class="mut" id="where"></p>
+ <p class="mut" id="avisoWeb" hidden>Las partidas y el progreso se guardan solo en este navegador. Se pierden si se borran sus datos. Se recomienda exportarlos periódicamente.</p>
+ <details id="copia"><summary>Copia de tus datos</summary>
+  <p>La exportación descarga todo el progreso en un archivo, para conservarlo o pasarlo a otra computadora.</p>
+  <div class="fila"><button class="b2" id="exp">Exportar todo</button><label class="b2 archivo">Importar archivo…<input type="file" id="imp" accept=".json,application/json"></label><span class="mut" id="impst" role="status"></span></div>
+ </details>
+ <details id="copies" hidden><summary>Copias automáticas</summary>
+  <p>Cada día de uso se guarda una copia del progreso en <code>data/copias</code>. Quedan las últimas 14.</p>
+  <div id="copyList"></div><p class="mut" id="copyMsg" role="status"></p>
+ </details>
+ <details><summary>Uso de cada herramienta</summary>
+  <p class="mut">Se guarda solo en tu dispositivo.</p>
+  <div id="usage">Cargando…</div>
+ </details>
+</section>
+<section class="c12" id="phone" data-pc>
+  <h2>Abrir en el celular</h2>
+  <div id="lanbox"></div>
+  <p><b>Con Tailscale (recomendado, funciona también fuera de casa):</b> instalá Tailscale en la computadora y en el celular con la misma cuenta, y en la computadora ejecutá <code>tailscale serve --bg <span id="tsport">38641</span></code> en PowerShell. Te muestra una dirección <code>https://…ts.net</code> que solo abren tus dispositivos. Guardala como favorito en el celular.</p>
+  <p class="mut">El progreso se guarda en la computadora y es el mismo en ambos dispositivos. La computadora debe estar encendida, con Blundertopia abierto.</p>
+</section>
+
+<section class="c12" data-pc>
+  <h2>Archivo completo de partidas</h2>
+  <p>Las partidas nuevas se importan automáticamente en <a href="/tools/review/">Analizar partidas</a>. Este botón descarga el historial completo de Lichess (<span id="acc1"></span> y <span id="acc2"></span>) y Chess.com (<span id="acc3"></span>) en PGN a <code>data/games</code>. Tarda uno o dos minutos.</p>
+  <div class="fila"><button id="upd" class="b2">Descargar historial</button><span class="mut" id="arch"></span></div>
+  <pre id="updlog" hidden></pre>
+</section>
+
+<section class="c12" data-pc>
+  <h2>Apagar</h2>
+  <p class="mut">Cierra la aplicación en esta computadora. Para volver a iniciarla, abrí <code>Blundertopia.exe</code>.</p>
+  <div class="fila"><button class="b2" id="quit">Apagar Blundertopia</button></div>
+</section>
+</main>
+<script src="/shared/chess.js?v=25316928fc"></script>
+<script src="/local/dia.js?v=22490bbb8c"></script>
+<script src="/local/accuracy.js?v=5b8e817d75"></script>
+<script src="/local/explain.js?v=34e4c09439"></script>
+<script src="/local/epocas.js?v=42dfb55528"></script>
+<script src="/local/aperturas.js?v=da5ccbe8a3"></script>
+<script src="/local/medidas.js?v=f992d1b3dc"></script>
+<script src="/secciones/formato.js?v=6f7104b4d0"></script>
+<script src="/local/history.js?v=d5f0041e71"></script>
+<script src="/local/errores.js?v=185ad1b945"></script>
+<script src="/local/hoy.js?v=edb49674a9"></script>
+<script src="/local/nivel.js?v=bf46981a26"></script>
+<script src="/local/themes.js?v=9614d630d5"></script>
+<script src="/local/sync.js?v=772a1db1dc"></script>
+<script src="/local/cuentas.js?v=47f5456458"></script>
+<script src="/local/openings-es.js?v=f673e7738c"></script>
+<script src="/secciones/datos.js?v=382cfabdde"></script>
+<script src="/secciones/medir.js?v=9fc02c2ece"></script>
+<script src="/secciones/base.js?v=ab3fcb9875"></script>
+<script src="/secciones/logros.js?v=7db05f975f"></script>
+<script src="perfil.js?v=ae75514d7d"></script>
+<script src="copias.js?v=327392b2f6"></script>
+<script defer src="/local/cuenta.js?v=b47a3bbae9"></script>
+<script defer src="/local/ink.js?v=a32ca9f3f0"></script>
+<script defer src="/local/guia.js?v=9cb3e510db"></script>
+</body>
+</html>

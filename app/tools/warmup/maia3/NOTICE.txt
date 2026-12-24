@@ -1,0 +1,6 @@
+Maia-3 (CSSLab, University of Toronto): https://github.com/CSSLab/maia3 , AGPL-3.0.
+Paper: Monroe, Eilender, Chalmers, Tang, Anderson, "Chessformer: A Unified Architecture for Chess Modeling", ICLR 2026, https://arxiv.org/abs/2605.19091
+onnxruntime-web 1.31.1 (Microsoft), MIT License: https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+
+maia3_5m.onnx: fp32 ONNX export of Maia3-5M with 8-board history, from the npm package maia3-js 0.2.0 (Cem Unuvar, MIT code; weights by CSSLab, AGPL-3.0). Used by maia.js. The strength calibration in maia.js comes from https://github.com/BastiQ/chessoracle-maia (AGPL-3.0).
+maia3_23m.onnx is optional and not included: Maia3-23M, same author (huggingface.co/cemoss17/maia3-onnx). If it is in this folder, maia.js uses it instead of the 5M model.

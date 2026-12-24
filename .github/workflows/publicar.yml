@@ -1,0 +1,25 @@
+# El botón para publicar: Actions > Publicar > Run workflow, eligiendo la rama.
+# Pasa la rama a main tal cual se probó. GitHub la rechaza si no está «ready-to-deploy» o si le falta lo último de main.
+# Después Cloudflare publica main solo.
+name: Publicar
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    name: Pasar a main
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push origin HEAD:refs/heads/main
+      # Lo que sube este botón no dispara otros flujos: la revisión en vivo se pide aparte.
+      - run: gh workflow run en-vivo.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

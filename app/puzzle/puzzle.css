@@ -1,0 +1,19 @@
+/* Un puzzle compartido (puzzle.js). Lo común viene de secciones/estilo.css. */
+#puzzle [hidden] { display: none; }
+#puzzle > section { max-width: 560px; padding-top: 6px; }
+#consigna { margin-top: 8px; }
+#estado { margin-top: 26px; min-height: 1.1em; }
+#estado[data-tono='bien'] { color: var(--bien); }
+#estado[data-tono='mal'] { color: var(--mal); }
+#detalle, #regla { margin-top: 8px; }
+#acciones { margin-top: 20px; }
+#final { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--ln); }
+#final .fila { margin-top: 16px; }
+#final a.bt { text-decoration: none; }
+#final a.lk { display: inline-flex; align-items: center; }
+@media (max-width: 760px) {
+  #puzzle { padding-top: 0; gap: 18px; }
+  #estado { margin-top: 16px; }
+  #estado:empty { display: none; }
+  #final .bt { flex: 1 1 100%; }
+}

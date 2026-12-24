@@ -1,0 +1,3 @@
+Stockfish 19 (red chica, un hilo) compilado a WebAssembly por Nathan Rugg.
+Paquete npm stockfish@19.0.2 · https://github.com/nmrugg/stockfish.js
+Licencia GPL v3: ver ../stockfish-license.txt

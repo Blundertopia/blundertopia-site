@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blundertopia</title>
+<link rel="icon" href="/local/icon.png">
+<link rel="stylesheet" href="/local/type.css?v=c265d82e4f">
+<link rel="stylesheet" href="/local/tokens.css?v=bdd64abfc4">
+<link rel="stylesheet" href="/local/pieces.css?v=43fd2c94b1">
+<link rel="stylesheet" href="/secciones/estilo.css?v=03b4161ff2">
+<link rel="stylesheet" href="/inicio/inicio.css?v=8459c0c8f3">
+<link rel="stylesheet" href="/portada/portada.css?v=32c6e080d5">
+<link rel="stylesheet" href="/local/movil.css?v=65f43c5d8a">
+<script src="/local/shim.js?v=ccd2b59aa5" data-ns="coachv2" data-tool="coachv2"></script>
+</head>
+<body>
+<script src="/local/viaje.js?v=a84b84821a"></script>
+<main id="portada" hidden></main>
+<script src="/shared/chess.js?v=25316928fc"></script>
+<script src="/local/ejemplo.js?v=391d38b54a"></script>
+<script src="/portada/famosos.js?v=5162634986"></script>
+<script src="/portada/portada.js?v=1ddc4f5074"></script>
+<script src="/local/directory.js?v=71a5a26437"></script>
+<script src="/local/v2.js?v=d9af67224a"></script>
+<main class="pag dos" id="home" hidden>
+<section id="scene">
+ <div id="boardSlot"><figure><div class="board" id="board" role="group" aria-label="Tablero"></div><div class="files"></div><div class="ranks"></div></figure></div>
+ <div class="sceneInfo"><h2 id="sceneTurn" role="status"></h2><p class="mut"><span id="sceneTitle"></span> · <span id="sceneOrigin"></span></p></div>
+ <div id="analysisStrip" hidden>
+  <div class="verdict"><h2 id="mistakeGrade" role="status"></h2><span id="swing"></span></div>
+  <div id="replyText" aria-live="polite"></div>
+  <div id="compare" hidden></div>
+  <div class="fila lineControls">
+   <button class="b2" id="tryAgain" title="Reintentar (tecla ←)" aria-keyshortcuts="ArrowLeft">Reintentar ←</button>
+   <div id="variation" hidden><button class="b2" id="prevPly" aria-label="Retroceder en la variante">←</button><button class="b2" id="nextPly"></button></div>
+   <button class="lk" id="explore" hidden title="Mové piezas de los dos colores desde esta posición; Stockfish evalúa cada jugada">Explorar desde acá</button>
+  </div>
+ </div>
+ <div class="fila hints"><button class="bt" id="again" hidden>Siguiente posición</button><button class="b2" id="clue">Pista</button><button class="b2" id="solution">Ver respuesta</button><button class="lk" id="other">Otra</button><button class="lk" id="compartir" hidden>Compartir</button></div>
+ <details id="como"><summary>Cómo se evalúa</summary><p class="mut ch">Stockfish, desde tu lado: +1 es un peón de ventaja y M, mate. La gravedad sale de cuánto caen tus chances de ganar. <span id="searchDepth"></span></p></details>
+</section>
+<div class="ini" id="panel"></div>
+</main>
+<main class="pag dos" id="lesson" hidden>
+<section>
+ <p class="mut num" id="counter"></p>
+ <h1 id="topic"></h1>
+ <p class="mut" id="origin"></p>
+ <h2 id="status" role="status"></h2>
+ <p id="detail"></p>
+ <label class="mut ch" id="porque">Motivo del error<select id="reason" hidden><option value="">Sin anotar</option><option>Una amenaza</option><option>Una pieza suelta</option><option>Una respuesta rival</option><option>Me apuré</option></select></label>
+ <div class="fila"><button class="bt" hidden id="next">Siguiente</button><button class="b2" id="hint">Pista</button><button class="b2" id="show">Ver respuesta</button><button class="lk" id="back">Salir</button></div>
+</section>
+</main>
+<p class="aviso" id="storageWarning" role="alert" hidden>No se pudo guardar. Recargá la página e intentá nuevamente.</p>
+<script src="/local/dia.js?v=22490bbb8c"></script>
+<script src="/local/accuracy.js?v=5b8e817d75"></script>
+<script src="/local/explain.js?v=34e4c09439"></script>
+<script src="/local/tutor.js?v=db4ecc0707"></script>
+<script src="/local/epocas.js?v=42dfb55528"></script>
+<script src="/local/aperturas.js?v=da5ccbe8a3"></script>
+<script src="/local/medidas.js?v=f992d1b3dc"></script>
+<script src="/secciones/formato.js?v=6f7104b4d0"></script>
+<script src="/local/history.js?v=d5f0041e71"></script>
+<script src="/local/puzzle-review.js?v=90aadc6b12"></script>
+<script src="/local/errores.js?v=185ad1b945"></script>
+<script src="/local/hoy.js?v=edb49674a9"></script>
+<script src="/local/nivel.js?v=bf46981a26"></script>
+<script src="/local/themes.js?v=9614d630d5"></script>
+<script src="/local/sync.js?v=772a1db1dc"></script>
+<script src="/local/cuentas.js?v=47f5456458"></script>
+<script src="/local/openings-es.js?v=f673e7738c"></script>
+<script src="/sound.js?v=8a898752bf" data-tool="inicio"></script>
+<script src="/board.js?v=6d31ff9d00"></script>
+<script src="/local/wood.js?v=7f60b6ac29"></script>
+<script src="/secciones/datos.js?v=382cfabdde"></script>
+<script src="/secciones/medir.js?v=9fc02c2ece"></script>
+<script src="/secciones/base.js?v=ab3fcb9875"></script>
+<script src="/secciones/estadisticas.js?v=9afb521618"></script>
+<script src="/secciones/diario.js?v=60e1741ed2"></script>
+<script src="/secciones/jugar.js?v=2d5e751083"></script>
+<script src="/local/enlace.js?v=dff0fc7ede"></script>
+<script src="/local/compartir.js?v=4a8ad2cc80"></script>
+<script src="/inicio/panel.js?v=7e8d1f2a31"></script>
+<script src="/inicio/inicio.js?v=3d07284710"></script>
+<script defer src="/local/ink.js?v=a32ca9f3f0"></script>
+<script defer src="/local/guia.js?v=9cb3e510db"></script>
+</body>
+</html>

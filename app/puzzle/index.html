@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle · Blundertopia</title>
+<link rel="icon" href="/local/icon.png">
+<link rel="stylesheet" href="/local/type.css?v=c265d82e4f">
+<link rel="stylesheet" href="/local/tokens.css?v=bdd64abfc4">
+<link rel="stylesheet" href="/local/pieces.css?v=43fd2c94b1">
+<link rel="stylesheet" href="/secciones/estilo.css?v=03b4161ff2">
+<link rel="stylesheet" href="/puzzle/puzzle.css?v=865999b962">
+<link rel="stylesheet" href="/local/movil.css?v=65f43c5d8a">
+<script src="/local/shim.js?v=ccd2b59aa5" data-ns="puzzle" data-tool="puzzle"></script>
+</head>
+<body>
+<script src="/local/directory.js?v=71a5a26437"></script>
+<script src="/local/v2.js?v=d9af67224a"></script>
+<main class="pag dos" id="puzzle">
+<div class="tabw"><div id="tablero"></div></div>
+<section>
+ <h1 id="turno"></h1>
+ <p class="mut" id="consigna"></p>
+ <h2 id="estado" role="status"></h2>
+ <p id="detalle"></p>
+ <p class="mut" id="regla"></p>
+ <div class="fila" id="acciones"><button class="bt" id="reintentar" hidden>Reintentar</button><button class="b2" id="pista">Pista</button><button class="b2" id="solucion">Ver solución</button></div>
+ <div id="final" hidden>
+  <p id="invita">Este puzzle salió de una partida real. Conectá tu cuenta de Lichess o Chess.com y cada día vas a tener puzzles personalizados según tus errores.</p>
+  <div class="fila"><a class="bt" id="conectar" href="/connect/">Conectar cuenta</a><a class="bt" id="entrenar" href="/" hidden>Entrenar con mis partidas</a><button class="b2" id="compartir">Compartir</button><a class="lk" href="/tools/puzzles/">Más puzzles</a></div>
+ </div>
+</section>
+</main>
+<script src="/shared/chess.js?v=25316928fc"></script>
+<script src="/local/dia.js?v=22490bbb8c"></script>
+<script src="/local/explain.js?v=34e4c09439"></script>
+<script src="/sound.js?v=8a898752bf" data-tool="puzzle"></script>
+<script src="/secciones/tablero.js?v=316982e0a6"></script>
+<script src="/local/enlace.js?v=dff0fc7ede"></script>
+<script src="/local/compartir.js?v=4a8ad2cc80"></script>
+<script src="/puzzle/puzzle.js?v=2a3677dd9d"></script>
+</body>
+</html>

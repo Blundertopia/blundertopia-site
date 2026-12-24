@@ -1,0 +1,30 @@
+/* Las guías que se encuentran desde un buscador (guias.js). Lo común viene de secciones/estilo.css. */
+#guia > .dos > section { max-width: 600px; padding-top: 6px; }
+#guia .tabw { --t: min(calc(100vh - 168px), 42vw, 600px); }
+.intro { margin-top: 16px; font-size: 18px; }
+#ejercicio { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--ln); }
+#estado { margin-top: 18px; min-height: 1.1em; }
+#estado[data-tono='bien'] { color: var(--bien); }
+#estado[data-tono='mal'] { color: var(--mal); }
+#detalle { margin-top: 8px; min-height: 1.45em; }
+#ejercicio .fila { margin-top: 16px; }
+#guia article { margin-top: 56px; max-width: 1080px; }
+#guia article > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--ln); }
+#guia article :is(p, li) { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+#guia article p + p, #guia article .fila { margin-top: 14px; }
+#guia :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+#guia ol { counter-reset: n; }
+#guia ol li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; }
+#guia ol li::before { content: counter(n); font: 500 22px/1.2 News, Georgia, serif; color: var(--ac); }
+#guia li + li { margin-top: 12px; }
+#guia ul a { color: var(--ac); text-decoration: none; }
+#guia ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#guia a.b2 { color: inherit; }
+@media (max-width: 760px) {
+  #guia { padding-top: 0; }
+  #guia .dos { gap: 18px; }
+  #guia .tabw { --t: min(100vw, calc(100svh - 190px)); }
+  #guia article { margin-top: 32px; }
+  #guia article > section { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  #guia ul a { display: inline-block; padding: 8px 0; }
+}

@@ -1,0 +1,13 @@
+@media(min-width:900px){
+ body[data-studio=defend] .play .boardrow{max-width:min(680px,max(340px,calc(100svh - 265px)))}
+ body[data-studio=defend] .play .boardrow .bwrap{min-width:0}
+ body[data-studio=endgames] .play .bwrap,body[data-studio=endgames] .play .status{max-width:min(640px,max(320px,calc(100svh - 288px)))}
+ body[data-studio=vision] .stage{grid-template-columns:minmax(0,min(600px,max(320px,calc(100svh - 300px)))) minmax(0,1fr);gap:4vw}
+ body[data-studio=blunder] .play,body[data-studio=openings] .play{grid-template-columns:minmax(0,min(600px,max(350px,calc(100svh - 220px)))) minmax(0,1fr);gap:4vw}
+ body[data-studio=blunder] .play #bwrap,body[data-studio=openings] .play #bwrap{max-width:100%}
+ body[data-studio=openings] #progBox .hab,body[data-studio=blunder] #progBox .brow{border-top:1px solid var(--cj-line);padding:10px 0}
+ body[data-studio] #progBox .card{border:1px solid var(--cj-line);background:#192620;padding:22px}
+ body[data-studio] .bwrap .sq{cursor:pointer}
+ body[data-studio] .status{font-size:16px}
+ body[data-studio=tilt-guard] .panel{border-top:1px solid #46574d;padding-top:18px}
+}

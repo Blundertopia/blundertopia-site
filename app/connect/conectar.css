@@ -1,0 +1,198 @@
+/* Conectar tu cuenta. Lo común viene de secciones/estilo.css. */
+[hidden] {
+  display: none !important;
+}
+.conecta {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px 80px;
+  align-content: start;
+  max-width: 1400px;
+  padding-top: 56px;
+  outline: 0;
+}
+.conecta h1 {
+  font-size: clamp(40px, 5.4vw, 68px);
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+.conecta > div:first-child p {
+  margin-top: 18px;
+  font-size: 18px;
+  color: var(--mut);
+  max-width: 30em;
+}
+.sitio {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: center;
+  width: 100%;
+  padding: 30px 0;
+  border-top: 1px solid var(--ln);
+  transition:
+    padding 0.25s,
+    background 0.25s;
+}
+.sitio .n {
+  font-size: 38px;
+}
+.sitio .mut {
+  grid-column: 2;
+}
+.sitio .marca {
+  grid-area: 1/1/3/2;
+  width: 44px;
+  height: 44px;
+}
+.sitio.ya .marca {
+  color: var(--ac);
+}
+.de {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.de .marca {
+  width: 22px;
+  height: 22px;
+  color: var(--ink);
+}
+.sitio svg:not(.marca) {
+  grid-area: 1/3/3/4;
+  color: var(--ac);
+  transition: transform 0.25s;
+}
+button.sitio:is(:hover, :focus-visible) {
+  background: var(--pan);
+  padding-inline: 22px;
+}
+button.sitio:hover svg:not(.marca) {
+  transform: translateX(6px);
+}
+.sitio.ya .n {
+  color: var(--ac);
+}
+.conecta .pie {
+  border-top: 1px solid var(--ln);
+  padding-top: 14px;
+}
+.conecta .lk {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.tramo {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  border-top: 1px solid var(--ln);
+  padding-top: 28px;
+}
+.campo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  border-bottom: 2px solid var(--ac);
+}
+.campo:focus-within {
+  background: var(--pan);
+}
+.campo input {
+  flex: 1;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  font: 400 34px/1.2 News, serif;
+}
+.campo button {
+  min-width: 48px;
+  justify-content: center;
+}
+.quien {
+  display: grid;
+  gap: 6px;
+}
+.quien .n {
+  font-size: clamp(36px, 4.6vw, 56px);
+  overflow-wrap: anywhere;
+}
+.nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 44px;
+}
+.nums .n {
+  display: block;
+  font-size: 32px;
+}
+.conecta .cifra {
+  display: block;
+  font-size: clamp(72px, 10vw, 132px);
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 72px));
+  gap: 6px;
+  align-items: end;
+}
+.columnas > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--sep);
+}
+.columnas i {
+  height: var(--alto);
+  background: var(--gan);
+}
+.columnas i.loss {
+  background: var(--per);
+}
+.columnas i.draw {
+  background: var(--pert);
+}
+.columnas span {
+  font-size: 13px;
+  color: var(--mut);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .conecta > div {
+    animation: aparece 0.3s ease-out;
+  }
+  .columnas i {
+    animation: cae 0.35s backwards cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cae {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+@media (max-width: 760px) {
+  .conecta {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 32px;
+  }
+  .sitio .n {
+    font-size: 32px;
+  }
+  .conecta .campo input {
+    font-size: 28px !important;
+  }
+  .columnas {
+    gap: 4px;
+  }
+  .columnas span {
+    font-size: 11px;
+  }
+}

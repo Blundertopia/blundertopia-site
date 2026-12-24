@@ -1,0 +1,27 @@
+@media(min-width:881px){
+ body[data-studio=puzzles] .stage{grid-template-columns:minmax(0,min(620px,calc(100svh - 190px),52%)) minmax(0,1fr);gap:clamp(30px,4vw,62px)}
+ .stage>div:first-child{position:sticky;top:82px}
+ header.hero{padding:14px 0 4px}
+ header.hero .sub{max-width:none;font-size:15px}
+ main{padding-top:12px}
+}
+body[data-studio=puzzles] .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 0 8px;border-top:1px solid var(--cj-line)}
+.kpi b{font-size:32px}
+.ratingInfo{font-size:14px;color:var(--cj-mute)}
+.ratingInfo summary{cursor:pointer}
+.ratingInfo p{margin:6px 0}
+.themesTitle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.themesTitle h3{font:400 28px News,Georgia,serif;margin:0}
+.themesTitle #themeOrder{width:auto;font-size:14px;min-height:36px}
+#themeHint{margin:8px 0 16px}
+#themeList{gap:0;margin:4px 0}
+#themeList li,.themeColumns{display:grid;grid-template-columns:minmax(0,1fr) 19% 27%;align-items:center;gap:8px}
+.themeColumns{color:var(--cj-mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.themeColumns span:not(:first-child){text-align:right}
+#themeList li{padding:10px 0;font-variant-numeric:tabular-nums}
+#themeList a{text-decoration:none}
+#themeList a:is(:hover,[aria-current]){color:var(--cj-acc);text-decoration:underline}
+#themeList i{display:block;background:linear-gradient(to right,#89ccad var(--rate),#ffffff14 var(--rate));height:4px}
+body[data-studio=puzzles] #allThemes{border:0;color:var(--cj-acc);padding:0 6px;cursor:pointer}
+#bwrap .promo button.promotionPiece{position:relative;pointer-events:auto;inset:auto;background-size:90%;cursor:pointer}
+#reviewDue[hidden],#allThemes[hidden]{display:none}
