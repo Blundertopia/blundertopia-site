@@ -51,14 +51,14 @@ function juntar(html) {
   return serie(html, '<link rel="stylesheet" href="([^"?]+)\\?v=[^"]*">', 'css', d => `<link rel="stylesheet" href="${d}">`);
 }
 
-// v1.N, con N = cuántos commits hay hasta este: sube solo con cada publicación. Si el historial vino recortado, se completa.
+// v1.1.N, con N = cuántos commits hay hasta este: sube solo con cada publicación. Si el historial vino recortado, se completa.
 // A la cuenta se le suman los 101 commits del repositorio anterior, para que el número siga subiendo.
 // Si no se puede contar, no se muestra ninguna: mejor eso que un número equivocado.
 const VERSION = (() => {
   const git = (...a) => require('node:child_process').execFileSync('git', ['-c', 'safe.directory=*', ...a], { cwd: raiz, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   try {
     if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', 'origin', git('rev-parse', 'HEAD'));
-    return 'v1.' + (101 + +git('rev-list', '--count', 'HEAD'));
+    return 'v1.1.' + (101 + +git('rev-list', '--count', 'HEAD'));
   } catch {
     console.log('Sin número de versión: no se pudo leer el historial');
     return '';

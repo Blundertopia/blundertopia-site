@@ -584,7 +584,7 @@ const FLUJOS = {
         await irse();
         await p.goto(S + u);
         await hasta(p, () => pie.isVisible(), 'no está el pie en ' + u);
-        assert.match(await version.innerText(), /^v1\.\d+$/, 'versión en ' + u);
+        assert.match(await version.innerText(), /^v1\.1\.\d+$/, 'versión en ' + u);
         assert.deepEqual([await cafecito.count(), await p.locator('#pie a[href*="sponsors"]').count()], [n, 1], `donaciones desde ${pais} en ${u}`);
       }
     }
