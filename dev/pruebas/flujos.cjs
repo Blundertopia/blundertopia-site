@@ -508,7 +508,14 @@ const FLUJOS = {
       await p.goto('about:blank');
       await p.goto(S + u);
       const nota = p.locator('dialog #nota'), linea = p.locator('#linea'), v = p.viewportSize();
-      await linea.waitFor({ state: 'visible', timeout: 15000 }).catch(() => { throw Error('la línea de la guía no aparece en ' + u); });
+      // Corregir jugadas sin posiciones no tiene tablero ni modos que explicar: ahí no hay línea.
+      const vacio = p.locator('body.vacio');
+      await linea.or(vacio).first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => { throw Error('la línea de la guía no aparece en ' + u); });
+      if (await vacio.count()) {
+        assert.equal(await linea.isVisible(), false, 'hay línea de guía sin nada que explicar en ' + u);
+        await p.revisar('la página ' + u);
+        continue;
+      }
       assert.equal(await nota.isVisible(), false, 'la guía se abre sola en ' + u);
       const l = await linea.boundingBox();
       assert.ok(l.x >= 0 && l.x + l.width <= v.width + 1 && l.y + l.height <= v.height + 1 && l.height < 130, 'la línea de la guía no entra en ' + u);

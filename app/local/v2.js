@@ -18,7 +18,7 @@ window.journeyMenu = true;
     partidas: ['Partidas', 'M8 6h12M8 12h12M8 18h12M4 6h.2M4 12h.2M4 18h.2'],
     aperturas: ['Aperturas', 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6Zm0 0v14M5 9h4m-4 4h3'],
     entrenar: ['Entrenar', 'M4 4h7v4a2 2 0 1 0 4 0V4h5v7h-4a2 2 0 1 0 0 4h4v5h-7v-4a2 2 0 1 0-4 0v4H4Z'],
-    estadisticas: ['Stats', 'M4 20h16M6 16v-5M11 16V6M16 16V9M20 16v-3'],
+    estadisticas: ['Datos', 'M4 20h16M6 16v-5M11 16V6M16 16V9M20 16v-3'],
     perfil: ['Perfil', 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21c0-9 16-9 16 0'],
   };
   const DE = { warmup: 'jugar', clean20: 'jugar', defend: 'jugar', 'tilt-guard': 'jugar', review: 'partidas', openings: 'aperturas', blunder: 'entrenar', vision: 'entrenar', puzzles: 'entrenar', endgames: 'entrenar' };
@@ -53,8 +53,13 @@ window.journeyMenu = true;
  #entra{order:1;display:flex;align-items:center;gap:8px;min-height:36px;margin:0 6px;padding:0 12px;border:1px solid #39413a;color:#e6dfd0;font-size:14px;font-weight:500;white-space:nowrap}
  #entra:hover{background:#29302a}
  #entra:not([hidden])~a[data-k=perfil]{display:none}
- @media(max-width:1440px){:host(:not([data-en=portada])) #entra span{display:none}:host(:not([data-en=portada])) #entra{padding:0 9px}}
- @media(max-width:560px){#entra span{display:none}#entra{padding:0 9px}}
+ /* Dentro del sitio es un enlace de texto, como Reportar. El botón de Google queda en la portada y en Perfil. */
+ #entra .ap,#entra .cel{display:none}
+ :host(:not([data-en=portada])) #entra{border:0;margin:0;min-height:42px;font-size:16px;color:#aaaa9e}
+ :host(:not([data-en=portada])) #entra:hover{background:none;color:#e6dfd0}
+ :host(:not([data-en=portada])) #entra :is(svg,.por){display:none}
+ :host(:not([data-en=portada])) #entra .ap{display:inline}
+ @media(max-width:560px){:host([data-en=portada]) #entra .por{display:none}:host([data-en=portada]) #entra{padding:0 9px}}
  .lengua p{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid #4a544b;margin:0}
  .lengua i{position:absolute;inset:0 50% 0 0;background:#e6be72;transition:transform .28s cubic-bezier(.22,.8,.24,1)}
  .lengua p.en i{transform:translateX(100%)}
@@ -112,7 +117,10 @@ window.journeyMenu = true;
   nav>a.marca{font-size:23px;gap:8px;margin:0;white-space:nowrap}
   .marca svg{width:27px;height:27px}
   #reporta,#raya{display:none}
-  #entra{min-height:40px;margin:0 0 0 auto}
+  #entra,:host(:not([data-en=portada])) #entra{min-height:44px;margin:0 0 0 auto}
+  :host(:not([data-en=portada])) #entra{padding:0 8px;font-size:15px}
+  :host(:not([data-en=portada])) #entra .ap{display:none}
+  :host(:not([data-en=portada])) #entra .cel{display:inline}
   :host([data-en=herramienta]) #entra{margin-left:0}
   #guia{order:1;width:44px;height:44px}
   :host([data-en=herramienta]) #guia{margin-left:auto}
@@ -133,7 +141,7 @@ window.journeyMenu = true;
   :host([data-en=herramienta]) #volver{display:flex;align-items:center;gap:6px;margin:0 auto 0 -8px;padding:0 10px 0 0;min-height:44px;border:0;color:#e6dfd0}
  }
  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .16s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}
- </style><nav aria-label="Secciones"><a id="volver" href="/">${icon('M15 5l-7 7 7 7')}<span></span></a><a class="marca" href="/">${icon('M8.2 16c0-2.8 4.4-3.2 4.8-6l-4.4 2.4-3.2-2 5.2-5.6.4-2.4 2.4 2.4c4.4.4 6 5.2 4.8 11.2ZM10.8 7.6h.1M6.6 18.8h10.8M4.6 21.6h14.8')}<span>${window.journeySitio.nombre.replace(/ (\S+)$/, ' <em>$1</em>')}</span></a><a id="entra" href="/profile/" hidden><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6Z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6l8-6.2Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48Z"/></svg><span>Iniciar sesión con Google</span></a>${NAV.map(([k, n, u]) => `<a data-k="${k}" href="${u}" aria-label="${n}">${icon(CEL[k][1])}<span>${n}</span><small>${CEL[k][0]}</small></a>`).join('')}<i id="raya"></i><button class="otra" data-idioma="${OTRO[0]}" lang="${OTRO[0]}">${OTRO[1]}</button><button id="reporta" title="Informar un problema o sugerir un cambio">Reportar</button><button id="guia" aria-label="Guía de esta página" title="Guía de esta página">?</button><button id="abre" aria-expanded="false" aria-label="Ajustes">${icon('M4 7h9m5 0h2M4 17h2m5 0h9M18 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z')}<span>Ajustes</span></button><div id="aj" hidden></div></nav>
+ </style><nav aria-label="Secciones"><a id="volver" href="/">${icon('M15 5l-7 7 7 7')}<span></span></a><a class="marca" href="/">${icon('M8.2 16c0-2.8 4.4-3.2 4.8-6l-4.4 2.4-3.2-2 5.2-5.6.4-2.4 2.4 2.4c4.4.4 6 5.2 4.8 11.2ZM10.8 7.6h.1M6.6 18.8h10.8M4.6 21.6h14.8')}<span>${window.journeySitio.nombre.replace(/ (\S+)$/, ' <em>$1</em>')}</span></a><a id="entra" href="/profile/" hidden><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6Z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6l8-6.2Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48Z"/></svg><span class="por">Iniciar sesión con Google</span><span class="ap">Iniciar sesión</span><span class="cel">Ingresar</span></a>${NAV.map(([k, n, u]) => `<a data-k="${k}" href="${u}" aria-label="${n}">${icon(CEL[k][1])}<span>${n}</span><small>${CEL[k][0]}</small></a>`).join('')}<i id="raya"></i><button class="otra" data-idioma="${OTRO[0]}" lang="${OTRO[0]}">${OTRO[1]}</button><button id="reporta" title="Informar un problema o sugerir un cambio">Reportar</button><button id="guia" aria-label="Guía de esta página" title="Guía de esta página">?</button><button id="abre" aria-expanded="false" aria-label="Ajustes">${icon('M4 7h9m5 0h2M4 17h2m5 0h9M18 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z')}<span>Ajustes</span></button><div id="aj" hidden></div></nav>
  <dialog aria-label="Todas las herramientas">${window.journeyTools.map(([g, L]) => `<h3>${g}</h3>` + L.map(([n, u, h, d]) => `<a href="${u}">${icon(d)}${n}<span>${h}</span></a>`).join('')).join('')}</dialog><dialog id="rep" aria-label="Reportar"></dialog>`;
   const $ = s => root.querySelector(s),
     panel = $('#aj'),

@@ -55,6 +55,14 @@ main.wrap{padding-block:20px 40px}
 .side{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
 .kicker{font-size:14px;color:var(--mute);margin:0}
+/* Sin posiciones no hay tablero ni modos: un mensaje y por dónde empezar, como en Partidas. */
+body.vacio .play{grid-template-columns:minmax(0,560px)}
+body.vacio .play>div:first-child,body.vacio #modes,body.vacio .side>.row,body.vacio .side>.card:has(#filt){display:none}
+body.vacio .side>.card{background:none;border:0;padding:8px 0}
+body.vacio #kick{font:480 26px/1.16 News,Georgia,serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 8px}
+body.vacio .side #title{font:400 16px/1.5 DM,system-ui;letter-spacing:0;color:var(--mute);margin:0 0 20px}
+.vbot{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.vbot .btn{display:inline-flex;align-items:center;text-decoration:none}
 h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:2px 0 6px}
 h3{font-size:19px;margin:0 0 8px}
 .msg{font-size:18px;font-weight:700;min-height:1.6em}
@@ -140,7 +148,7 @@ input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:v
 .cb-hover{box-shadow:inset 0 0 0 3px #6eb4a4cc!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
 </style>
-<link rel="stylesheet" href="/local/v2.css?v=b11b5b1628"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=0708f8902a"></script><script defer src="/local/v2.js?v=e700309859"></script><link rel="stylesheet" href="/local/desktop.css?v=0a48c56ae1">
+<link rel="stylesheet" href="/local/v2.css?v=b11b5b1628"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=72e264cdce"></script><script defer src="/local/v2.js?v=72e7575600"></script><link rel="stylesheet" href="/local/desktop.css?v=0a48c56ae1">
 </head>
 <body data-studio="blunder">
 <header><div class="wrap"><h1 id="h1">Fix your moves</h1><span class="goal" id="goal"></span>
@@ -488,7 +496,7 @@ function playLine(){
  $("bLine").textContent=lineIdx>=lineMoves.length?"Back to the start":`Move ${lineIdx+1} of ${lineMoves.length} ▶`;
 }
 // Sin partidas analizadas no hay nada que corregir: se explica de dónde salen las posiciones y qué se puede practicar mientras tanto.
-function sinErrores(){$("kick").textContent="No positions yet";$("title").textContent="They come from your analyzed games";setMsg("");$("ctx").innerHTML=(window.ChessJourney?.web?'<a class="lk" href="/connect/">Connect account</a> · ':'')+'<a class="lk" href="/secciones/#jugar">Play Maia</a> · <a class="lk" href="/secciones/#partidas">Analyze a game</a> · <a class="lk" href="/tools/puzzles/">Tactics puzzles</a>';for(const x of ["bHint","bShow","bSkip","bNext","filt"])$(x).hidden=true}
+function sinErrores(){document.body.classList.add("vacio");$("kick").textContent="No positions yet";$("title").textContent="They come from your analyzed games";setMsg("");$("ctx").innerHTML='<span class="vbot"><a class="btn pri" href="/secciones/#jugar">Play Maia</a>'+(window.ChessJourney?.web?'<a class="btn" href="/connect/">Connect account</a>':'')+'</span><a class="lk" href="/secciones/#partidas">Analyze a game</a> · <a class="lk" href="/tools/puzzles/">Tactics puzzles</a>';for(const x of ["bHint","bShow","bSkip","bNext","filt"])$(x).hidden=true}
 function empty(){cur=null;$("bShare").hidden=true;game=new Chess();lastMv=null;arrowsList=[];draw();$("kick").textContent="No positions for these filters";$("title").textContent="Widen the filters";setMsg("");$("facts").innerHTML="";$("ctx").textContent="";$("reveal").hidden=true;$("safeBtns").hidden=true;if(!P.length)sinErrores()}
 function next(){
  if(sess){if(sess.i<sess.items.length-1&&done){sess.i++;const it=sess.items[sess.i];startPos(byId[it.id],it.m)}else if(!done)return;else sessionFor[mode]();return}

@@ -1,5 +1,5 @@
 // La guía de cada página: qué podés hacer ahí, en dos o tres pasos. Se abre con el “?” de la barra (v2.js).
-// La primera vez aparece solo una línea, abajo, que no tapa la página y se va con el primer toque.
+// La primera vez aparece solo una línea, debajo de la barra y dentro de la página (no flota ni tapa nada); se va con el primer toque.
 // Cada paso: [qué señala, texto]. Los pasos cuyo elemento no está a la vista se saltean.
 window.journeyGuia = (() => {
   const PASOS = {
@@ -132,13 +132,14 @@ window.journeyGuia = (() => {
  #sigue{color:#e6be72;font-weight:600}
  #sigue:hover{text-decoration:underline;text-underline-offset:4px}
  :focus-visible{outline:2px solid #e6be72;outline-offset:2px}
- #linea{position:fixed;z-index:95;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;width:max-content;max-width:min(680px,calc(100vw - 32px));background:#29302a;padding:4px 6px 4px 18px;box-shadow:0 10px 30px #0008;color:#e6dfd0;font:16px/1.4 DM,system-ui}
+ :host{display:contents}
+ #linea{display:flex;align-items:center;gap:18px;width:100%;background:#1d221d;border-bottom:1px solid #39413a;padding:0 16px 0 28px;color:#e6dfd0;font:16px/1.4 DM,system-ui}
  #linea[hidden]{display:none}
- #linea p{margin:8px 0}
+ #linea p{margin:8px auto 8px 0}
  #linea button{flex:none}
  #toda{color:#e6be72;font-weight:600}
  #quita{width:44px}
- @media(max-width:760px){#linea{left:0;right:0;bottom:var(--abajo);transform:none;width:auto;max-width:none;gap:12px;padding-left:16px;font-size:15px}}
+ @media(max-width:760px){#linea{gap:12px;padding:0 4px 0 16px;font-size:15px}}
  @media(prefers-reduced-motion:no-preference){
   #linea{animation:ve .25s ease-out}
   dialog[open]{animation:ve .2s ease-out}@keyframes ve{from{opacity:0}}
@@ -146,7 +147,9 @@ window.journeyGuia = (() => {
   .anda p{animation:ve .32s ease-out}
  }
  </style><dialog aria-label="Guide to this page"><div id="luz"></div><div id="nota" tabindex="-1"><p aria-live="polite"></p><div><small></small><button id="deja">Close</button><button id="sigue"></button></div></div></dialog><div id="linea" role="status" hidden><p></p><button id="toda">View guide</button><button id="quita" aria-label="Close">✕</button></div>`;
-  document.body.append(host);
+  // La línea va en la página, justo debajo de la barra; la guía completa se abre encima de todo.
+  const barra = document.getElementById('v2navigation');
+  barra ? barra.after(host) : document.body.prepend(host);
   const $ = s => root.querySelector(s),
     dialog = $('dialog'),
     linea = $('#linea');
@@ -215,10 +218,13 @@ window.journeyGuia = (() => {
   addEventListener('click', e => !e.composedPath().includes($('#toda')) && (linea.hidden = true), true);
   function asomar(k) {
     anotar(k);
+    const s = PASOS[k][0][0];
     $('#linea p').textContent = PASOS[k][0][1];
-    // En el celular las secciones tienen el menú abajo; las herramientas, no.
-    linea.style.setProperty('--abajo', location.pathname.startsWith('/tools/') ? '0px' : 'calc(60px + env(safe-area-inset-bottom))');
     linea.hidden = false;
+    // Si lo que explica deja de estar a la vista (empezó la partida, cambió la pantalla), se va sola.
+    const t = setInterval(() => {
+      if (linea.hidden || !busca(s)) (linea.hidden = true), clearInterval(t);
+    }, 500);
   }
   dialog.onclick = e => e.target === dialog && dialog.close();
   // Las teclas de la guía no mueven el tablero ni abren otras cosas.
@@ -239,7 +245,7 @@ window.journeyGuia = (() => {
       const k = clave();
       if (++n > 25 || (k && (CALLADAS.test(k) || vistas().includes(k))) || vistas().includes('ninguna')) return clearInterval(reloj);
       // En una partida corre el reloj: ahí no aparece.
-      if (n < 3 || !k || !busca(PASOS[k][0][0]) || document.hidden || document.querySelector('#carga') || document.querySelector('dialog[open]') || busca('body[data-studio] #play')) return;
+      if (n < 3 || !k || !busca(PASOS[k][0][0]) || document.hidden || document.querySelector('#carga') || document.querySelector('dialog[open]') || busca('body[data-studio] #play') || /[?&]nueva=1/.test(location.search)) return;
       clearInterval(reloj);
       asomar(k);
     }, 400);
