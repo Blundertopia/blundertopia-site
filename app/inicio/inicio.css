@@ -272,3 +272,12 @@ figure {
   padding: 12px 18px;
   font-weight: 600;
 }
+/* En computadora los nombres de las prácticas entran en un renglón: las columnas se ajustan a su texto. */
+@media (min-width: 761px) {
+  .ini .herr {
+    grid-template-columns: auto auto;
+  }
+  .ini .herr a:not(.hoy) {
+    white-space: nowrap;
+  }
+}

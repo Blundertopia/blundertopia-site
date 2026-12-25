@@ -22,13 +22,17 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:4px 0 2px;font-stretch
 .sub{color:#aaaa9e;margin:0;max-width:62ch}
 .kpis{display:flex;gap:18px;flex-wrap:wrap}
 .kpi b{display:block;font-size:26px;font-stretch:112%;line-height:1.1}.kpi span{font-size:13px;color:#aaaa9e}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 14px;padding-bottom:4px;scrollbar-width:thin}
-.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #303b44;background:transparent;color:var(--cream);cursor:pointer}
-.tabs button.on{background:var(--cj-acc-soft);color:var(--cj-ink);border-color:var(--cj-acc);box-shadow:inset 0 0 0 1px var(--cj-acc);font-weight:600}
-.tabs button.circ{border-color:var(--acc)}.tabs button.circ.on{background:var(--acc);color:var(--cj-acc-ink);border-color:var(--acc)}
+/* Pestañas subrayadas, como en el resto del sitio: el relleno dorado queda para el botón principal. */
+.tabs{display:flex;gap:2px;overflow-x:auto;margin:16px 0 18px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:none;min-height:44px;padding:0 13px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;background:transparent;color:#aaaa9e;font-weight:500;cursor:pointer}
+.tabs button:hover{color:var(--cream)}
+.tabs button.on{color:var(--cream);border-bottom-color:var(--acc);font-weight:600}
 .stage{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;align-items:start}
 /* Angosto: la consigna va arriba del tablero y el resto, abajo. */
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);gap:0}.panel{display:contents}#dTitle,#ask{order:-1}#ctl{margin-top:14px}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);gap:0}.panel{display:contents}#ask{order:-1}#ctl{margin-top:14px}
+ /* El nombre del ejercicio ya está en el selector; los botones para empezar van arriba del tablero y los números, debajo. */
+ #dTitle{display:none}#work:has(#goB){order:-1;margin:0 0 14px}
+ .hero .wrap{display:flex;flex-direction:column}.hero .top{display:contents}.hero .kpis{order:5;margin-top:18px}}
 .bwrap{position:relative;width:100%;max-width:560px;aspect-ratio:1;border-radius:6px;box-shadow:0 10px 30px #0008;overflow:hidden;user-select:none;touch-action:manipulation}
 .board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
 .sq{position:relative;background:var(--sqL);cursor:pointer}.sq.d{background:var(--sqD)}
@@ -86,9 +90,9 @@ svg.arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-i
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
 .bar .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--acc);border-radius:7px}
 .bar small{color:var(--mute);font-size:13px;text-align:right}
-.steps{display:grid;gap:10px;counter-reset:s;margin:0;padding:0;list-style:none}
-.steps li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 52px;position:relative}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--wood);color:var(--cream);display:grid;place-items:center;font-weight:700}
+.steps{display:grid;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--line);padding:12px 0 12px 34px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:2px;top:12px;color:#aaaa9e;font-weight:600;font-variant-numeric:tabular-nums}
 .steps b{display:block}
 .hist{display:flex;gap:4px;align-items:end;height:70px;margin-top:10px}
 .hist i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:3px;opacity:.85}
@@ -144,7 +148,7 @@ input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:v
 .cb-hover{box-shadow:inset 0 0 0 3px #6eb4a4cc!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
 </style>
-<link rel="stylesheet" href="/local/v2.css?v=b11b5b1628"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=72e264cdce"></script><script defer src="/local/v2.js?v=72e7575600"></script><link rel="stylesheet" href="/local/desktop.css?v=0a48c56ae1">
+<link rel="stylesheet" href="/local/v2.css?v=f4a39e4934"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=72e264cdce"></script><script defer src="/local/v2.js?v=72e7575600"></script><link rel="stylesheet" href="/local/desktop.css?v=0a48c56ae1">
 </head>
 <body data-studio="vision">
 <section class="hero"><div class="wrap">

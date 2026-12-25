@@ -24,10 +24,10 @@
   align-items: end;
 }
 .cab h1 {
-  font-size: clamp(56px, 7.4vw, 112px);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-weight: 500;
 }
 .cab h1.usuario {
   max-width: 7.5em;
@@ -327,7 +327,7 @@
     gap: 20px;
   }
   .cab h1 {
-    font-size: 56px;
+    font-size: 32px;
   }
   #resumen .n {
     font-size: 24px;

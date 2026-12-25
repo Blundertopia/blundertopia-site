@@ -76,7 +76,7 @@ const inicioPanel = (() => {
       .map(g => filaP(g, 1))
       .join('')}</div>`;
     const abierto = $('#ideas')?.open;
-    $('#porDia').innerHTML = `<div class="fila cab"><h2>Tus jugadas por día</h2><a class="lk" href="/secciones/#est-actividad">Ver todo</a></div>${semana()}${c ? `<p><b>${c.h}</b> ${c.p}</p>` : ''}
+    $('#porDia').innerHTML = `<div class="fila cab"><h2>Tus jugadas por día</h2><a class="lk" href="/secciones/#est-actividad">Ver todo</a></div>${semana()}${!G.length && !n ? '<p class="mut">Se completa con las jugadas de tus partidas y ejercicios.</p>' : ''}${c ? `<p><b>${c.h}</b> ${c.p}</p>` : ''}
  <details id="ideas"><summary>Sugerencias para hoy</summary><div class="lst"></div></details>`;
     const d = $('#ideas');
     d.ontoggle = () => d.open && ideas(d.lastElementChild);

@@ -248,6 +248,7 @@
 }
 #portada .pguias {
   grid-template-columns: 1fr 1fr;
+  align-items: start;
 }
 #portada .pguias > div { display: grid; justify-items: start; gap: 6px; }
 #portada .pguias .lk { display: inline-flex; align-items: center; }
