@@ -201,8 +201,8 @@ input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:v
 <details class="small"><summary>How it's marked</summary><p class="small" id="foot">Positions from Lichess and Chess.com checked with Stockfish 16, and from local Maia and PGN analyses. In the archive, moves within about 0.4 pawns of the best, or that keep a winning advantage, are accepted. In your local analyses, the alternatives saved by the engine are used. Games analyzed on Lichess are checked in full. In the rest, the first 20 moves are covered. <a href="/creditos/">All credits</a>.</p></details>
 </main>
 <script src="/shared/chess.js?v=25316928fc"></script>
-<script src="/sound.js?v=81580a76b1" data-tool="blunder-replay"></script>
-<script src="/board.js?v=53954f14a2"></script>
+<script src="/sound.js?v=d7cf525dcf" data-tool="blunder-replay"></script>
+<script src="/board.js?v=265ccc132c"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -314,6 +314,7 @@ var HIST=CB.history(board,{
  line:async()=>{if(!cur)return null;const L=await CB.gameLine(cur.url,cur.fen);if(!L)return null;
   const h=game.history(),t=new Chess(cur.fen);for(const m of h)t.move(m);if(h.length&&t.fen()===game.fen())L.sans=L.sans.concat(h);return L},
  show:(fen,last)=>{histView=fen?{c:new Chess(fen),last}:null;draw()},
+ yo:()=>cur&&cur.fen.split(" ")[1],
  keys:k=>!(done&&k==="fwd"&&!HIST.viewing()),
  after:$("bwrap")
 });
@@ -364,7 +365,7 @@ function startPos(p,m){
  }
  renderSess();showButtons();
  const go=()=>{game=new Chess(p.fen);lastMv=uciMove(p.lm);busy=false;if(step==="safe")arrowsList=[[safeCand.uci.slice(0,2),safeCand.uci.slice(2,4),"#6496ca"]];draw();startClock()};
- if(p.pf&&p.lm){game=new Chess(p.pf);lastMv=null;busy=true;draw();setTimeout(()=>{go();try{window.ChessSound&&ChessSound.move(new Chess(p.pf).move(uciMove(p.lm)))}catch(e){}},550)}else go();
+ if(p.pf&&p.lm){game=new Chess(p.pf);lastMv=null;busy=true;draw();setTimeout(()=>{go();try{window.ChessSound&&ChessSound.move(new Chess(p.pf).move(uciMove(p.lm)),false)}catch(e){}},550)}else go();
 }
 function startClock(){clearInterval(tmr);const s=+store.settings.clk;const t=$("timer");
  if(!s||step==="threat"){t.hidden=true;return}t.hidden=false;tEnd=now()+s*1000;t.style.width="100%";
@@ -383,10 +384,10 @@ function commit(from,to,promo){
  sel=null;if(!m){draw();return}
  window.ChessJourney?.moved();
  const g=cur.good.find(x=>x[0]===u||(x[0].length===5&&!promo&&x[0].slice(0,4)===u));
- if(g){game=t;lastMv={from,to};goodSq=to;wrongSq=null;draw();if(window.ChessSound){ChessSound.move(m);setTimeout(()=>ChessSound.play("correct"),140)}
+ if(g){game=t;lastMv={from,to};goodSq=to;wrongSq=null;draw();if(window.ChessSound){ChessSound.move(m,true);setTimeout(()=>ChessSound.play("correct"),140)}
   const best=g===cur.good[0]||cur.good[0][2]-g[2]<=15;
   setMsg(best?`${g[1]}: correct.`:`${g[1]} is also correct.`,"ok");finish(tries===0&&!usedHint,"ok",g);return}
- tries++;const g0=game;game=t;lastMv={from,to};wrongSq=to;draw();shake();if(window.ChessSound){ChessSound.move(m);setTimeout(()=>ChessSound.play("wrong"),130)}
+ tries++;const g0=game;game=t;lastMv={from,to};wrongSq=to;draw();shake();if(window.ChessSound){ChessSound.move(m,true);setTimeout(()=>ChessSound.play("wrong"),130)}
  const undoWrong=()=>{pendingUndo=null;if(game===t){game=g0;lastMv=null}};pendingUndo=()=>{undoWrong();wrongSq=null;draw()};
  if(u.slice(0,4)===cur.plu.slice(0,4))setMsg(`${m.san} is the move from the game. Try another.`,"bad");
  else setMsg(`${m.san} isn't the solution.${tries<2?" Try again.":""}`,"bad");
@@ -483,7 +484,7 @@ function playLine(){
  if(!cur)return;if(lineIdx===0){game=new Chess(lineFen);arrowsList=[];goodSq=null}
  if(lineIdx>=lineMoves.length){lineIdx=0;game=new Chess(lineFen);lastMv=null;draw();$("bLine").textContent="Show line ▶";return}
  const m=game.move(lineMoves[lineIdx]);if(!m){lineIdx=lineMoves.length;return}
- lastMv={from:m.from,to:m.to};lineIdx++;draw();window.ChessSound&&ChessSound.move(m);
+ lastMv={from:m.from,to:m.to};lineIdx++;draw();window.ChessSound&&ChessSound.move(m,lineFen.split(" ")[1]);
  $("bLine").textContent=lineIdx>=lineMoves.length?"Back to the start":`Move ${lineIdx+1} of ${lineMoves.length} ▶`;
 }
 // Sin partidas analizadas no hay nada que corregir: se explica de dónde salen las posiciones y qué se puede practicar mientras tanto.

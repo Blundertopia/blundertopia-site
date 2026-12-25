@@ -213,7 +213,7 @@ function apMueve(u) {
     m = jugar(c, u);
   clearTimeout(apT);
   movi();
-  sonar(m);
+  sonar(m, O.lado);
   if (u === Q.esp) return apBien();
   setTimeout(suena, 130, 'wrong');
   Q.mal++;
@@ -253,7 +253,7 @@ function apBien() {
   if (!Q.fin)
     apT = setTimeout(() => {
       if (O.q !== Q || Q.L[Q.i] !== x) return;
-      sonar(new Chess(l.s[Q.k - 1].fen).move(l.s[Q.k].san));
+      sonar(new Chess(l.s[Q.k - 1].fen).move(l.s[Q.k].san), O.lado);
       Q.k++;
       if (Q.k >= l.u.length) cierra();
       if (VISTA === 'openings') apQ();

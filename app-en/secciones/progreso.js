@@ -74,6 +74,7 @@ function calificar(id, e) {
   });
   return s;
 }
-const sonar = m => window.ChessSound?.move(m),
+// lado: 0 si quien practica lleva las blancas, 1 si lleva las negras. El jaque suena distinto si lo da o si lo recibe.
+const sonar = (m, lado) => window.ChessSound?.move(m, 'wb'[lado]),
   suena = k => window.ChessSound?.play(k),
   movi = () => window.ChessJourney?.moved();

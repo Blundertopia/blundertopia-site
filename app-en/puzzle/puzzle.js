@@ -85,7 +85,7 @@ const FIL = 'abcdefgh'; // lo usa secciones/tablero.js
   async function intento(u) {
     const c = tras(u), m = c.history({ verbose: true })[0], este = ++turno;
     window.ChessJourney.moved();
-    window.ChessSound?.move(m);
+    window.ChessSound?.move(m, true);
     T.ver({ fen: c.fen(), gira: yo === 'b', ult: u });
     $('pista').hidden = $('solucion').hidden = true;
     if (P.buenas.some(b => b.slice(0, 4) === u.slice(0, 4)) || c.in_checkmate()) return terminar(u, 'Correct · ' + m.san, 'bien');

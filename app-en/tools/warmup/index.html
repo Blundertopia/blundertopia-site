@@ -21,7 +21,7 @@
 .square:disabled{background-color:transparent}
 </style>
 <link rel="stylesheet" href="/local/movil.css?v=65f43c5d8a">
-<script src="/local/shim.js?v=4f9ab5a6f7" data-ns="warmupv2" data-tool="warmupv2"></script><script src="/local/dia.js?v=22490bbb8c"></script><script defer src="/local/enlace.js?v=dff0fc7ede"></script><script defer src="/local/compartir.js?v=69f9c65c14"></script><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=0708f8902a"></script><script defer src="/local/v2.js?v=e700309859"></script><link rel="stylesheet" href="/local/lobby.css?v=f76f68fbba"><script src="/sound.js?v=81580a76b1" data-tool="warmupv2"></script><script src="/local/ritmo.js?v=e335c8c952"></script><script src="/local/nivel.js?v=bf46981a26"></script><script src="/board.js?v=53954f14a2"></script><script defer src="/local/wood.js?v=7f60b6ac29"></script><link rel="stylesheet" href="/local/match.css?v=88e39a2ec8">
+<script src="/local/shim.js?v=4f9ab5a6f7" data-ns="warmupv2" data-tool="warmupv2"></script><script src="/local/dia.js?v=22490bbb8c"></script><script defer src="/local/enlace.js?v=dff0fc7ede"></script><script defer src="/local/compartir.js?v=69f9c65c14"></script><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=8a557084d4"></script><script defer src="/local/guia.js?v=0708f8902a"></script><script defer src="/local/v2.js?v=e700309859"></script><link rel="stylesheet" href="/local/lobby.css?v=f76f68fbba"><script src="/sound.js?v=d7cf525dcf" data-tool="warmupv2"></script><script src="/local/ritmo.js?v=e335c8c952"></script><script src="/local/nivel.js?v=bf46981a26"></script><script src="/board.js?v=265ccc132c"></script><script defer src="/local/wood.js?v=38a393aaf4"></script><link rel="stylesheet" href="/local/match.css?v=88e39a2ec8">
 <main>
 <figure>
 <div class="board" id="board" aria-label="Board" role="group"></div>
@@ -294,7 +294,7 @@ function commit(m){
  const played=game.move(m);if(!played)return
  view=null
  if(played.color===me)window.ChessJourney?.moved()
- window.moveSound?.(played,dropping);timer[played.color]+=increment
+ window.moveSound?.(played,dropping,me);timer[played.color]+=increment
  spent.push(Math.round(thinking));thinking=0;clocks.push(isFinite(timer[played.color])?Math.round(timer[played.color]*100):null)
  selected='';last=[played.from,played.to];draw();turn();remember()
 }

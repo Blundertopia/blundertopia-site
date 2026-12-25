@@ -25,7 +25,7 @@ const FIL = 'abcdefgh'; // lo usa secciones/tablero.js
   function ver(i, suena) {
     en = Math.max(0, Math.min(J.length, i));
     T.ver({ ...pos[en], gira: P.yo === 'b' });
-    if (suena && en) window.ChessSound?.move(J[en - 1]);
+    if (suena && en) window.ChessSound?.move(J[en - 1], P.yo);
     $('antes').disabled = !en;
     $('despues').disabled = en === J.length;
     botones.forEach((b, k) => (k === en - 1 ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));

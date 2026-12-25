@@ -113,8 +113,8 @@ a{color:var(--cj-acc)}a:hover{color:var(--cj-ink)}
 </style>
 <script src="chess.js?v=25316928fc"></script>
 <script src="lines.js?v=12670c8bc9"></script>
-<script src="/sound.js?v=8a898752bf" data-tool="clean20-sparring"></script>
-<script src="/board.js?v=6d31ff9d00"></script>
+<script src="/sound.js?v=ebf152d29a" data-tool="clean20-sparring"></script>
+<script src="/board.js?v=488bce4145"></script>
 <style id="cj-theme">
 /* Blundertopia design system, style A "Sala de análisis".
    Source of truth: shared/theme.css. shared/restyle.py inlines it into every tool
@@ -457,7 +457,7 @@ function play(u, who) {
   const before = C.fen();
   const mv = C.move(ucimv(u));
   if (!mv) return null;
-  if (window.ChessSound) ChessSound.move(mv);
+  if (window.ChessSound) ChessSound.move(mv, G.user);
   const h = { fen: before, after: C.fen(), san: mv.san, uci: u, side: mv.color, who, grade: who === 'opp' ? 'opp' : 'wait', no: +before.split(' ')[5] };
   G.hist.push(h); G.ply++;
   G.last = { from: mv.from, to: mv.to };
@@ -1098,6 +1098,7 @@ function renderMoments() {
 var HIST = CB.history($('board'), {
   line: () => G && C && !pauseReview.active() && (!G.blind || G.over) ? { start: G.preList.length ? new Chess().fen() : G.fen, sans: G.preList.concat(G.hist.map(h => h.san)) } : null,
   show: (fen, last) => { viewC = fen ? new Chess(fen) : null; viewLast = last; drawBoard(); },
+  yo: () => G && G.user,
   after: $('board').closest('.bwrap')
 });
 function premoveTargets(from) {

@@ -128,6 +128,7 @@ var OTH=CB.history(board,{
  line:()=>mode==="learn"?null:{start:new Chess().fen(),sans:game.history()},
  show:(fen,last)=>{otView=fen?{c:new Chess(fen),last}:null;draw()},
  keys:()=>mode!=="learn",
+ yo:()=>cur&&cur.side,
  after:$("bwrap")
 });
 CB.input(board,{
@@ -193,7 +194,7 @@ function renderMoves(){
 function autoPlay(){
  if(done||mode!=="drill")return;
  if(ply>=cur.mv.length){finish();return}
- if(game.turn()!==cur.side){busy=true;const id=pid;setTimeout(()=>{if(id!==pid)return;const mv=game.move(cur.mv[ply]);window.ChessSound&&ChessSound.move(mv);lastMv=mv;hist.push({san:mv.san,mine:false});ply++;busy=false;renderMoves();draw();
+ if(game.turn()!==cur.side){busy=true;const id=pid;setTimeout(()=>{if(id!==pid)return;const mv=game.move(cur.mv[ply]);window.ChessSound&&ChessSound.move(mv,false);lastMv=mv;hist.push({san:mv.san,mine:false});ply++;busy=false;renderMoves();draw();
   if(ply>=cur.mv.length)finish();else showHabit()},ply===0?250:450)}
  else showHabit();
 }
@@ -206,12 +207,12 @@ function userMove(from,to){
  if(!mv){draw();return}
  window.ChessJourney?.moved();
  if(mv.san===exp){
-  window.ChessSound&&ChessSound.move(mv);lastMv=mv;wrongSq=null;arrowsList=[];hintSq=null;ply++;hist.push({san:mv.san,mine:true,g:plyErr?"err":""});
+  window.ChessSound&&ChessSound.move(mv,true);lastMv=mv;wrongSq=null;arrowsList=[];hintSq=null;ply++;hist.push({san:mv.san,mine:true,g:plyErr?"err":""});
   const n=mode==="drill"?cur.k&&cur.k[ply-1]:noteFor(kB,mv.san);setNote(n||"");
   setMsg(plyErr?"Correcto.":(["Good.","Right.","Correct."][ply%3]),"ok");plyErr=0;$("warn").textContent="";
   renderMoves();draw();if(mode==="drill")autoPlay();else simStep();
  }else{
-  game.undo();if(window.ChessSound){ChessSound.move(mv);setTimeout(()=>ChessSound.play("wrong"),130)}if(!plyErr){errs++;mist.add(ply)}plyErr++;wrongSq=to;
+  game.undo();if(window.ChessSound){ChessSound.move(mv,true);setTimeout(()=>ChessSound.play("wrong"),130)}if(!plyErr){errs++;mist.add(ply)}plyErr++;wrongSq=to;
   $("bwrap").classList.remove("shake");void $("bwrap").offsetWidth;$("bwrap").classList.add("shake");
   if(plyErr>=2){const t=new Chess(game.fen());const c=t.move(exp);arrowsList=[[c.from,c.to,"#6496ca"]];setMsg(`${mv.san} no es correcta. La jugada es ${exp}.`,"bad")}
   else setMsg(`${mv.san} no es la jugada de tu repertorio. Intentá nuevamente.`,"bad");
@@ -240,7 +241,7 @@ function nextLine(){
  renderQueue();
 }
 function step(d){if(mode!=="learn"||!cur)return;
- if(d>0&&ply<cur.mv.length){lastMv=game.move(cur.mv[ply]);window.ChessSound&&ChessSound.move(lastMv);hist.push({san:lastMv.san,mine:(ply%2===0?"w":"b")===cur.side});ply++}
+ if(d>0&&ply<cur.mv.length){lastMv=game.move(cur.mv[ply]);window.ChessSound&&ChessSound.move(lastMv,cur.side);hist.push({san:lastMv.san,mine:(ply%2===0?"w":"b")===cur.side});ply++}
  else if(d<0&&ply>0){game.undo();hist.pop();ply--;const h=game.history({verbose:true});lastMv=h[h.length-1]||null}
  const mine=ply>0&&((ply-1)%2===0?"w":"b")===cur.side;setNote(ply===0?"Posición inicial":(cur.k&&cur.k[ply-1])||(mine?"Tu turno.":"Turno rival."));
  if(d!==0)setMsg(ply>=cur.mv.length?"Fin de la variante. Repetila de memoria.":"");
@@ -258,7 +259,7 @@ function simStep(){
  const f=GD.freq[k]||{};const arr=[...opts].map(m=>[m,(f[m]||0)+1]);const tot=arr.reduce((a,x)=>a+x[1],0);
  let r=Math.random()*tot,pick=arr[0][0];for(const [m,w] of arr){if((r-=w)<=0){pick=m;break}}
  busy=true;const id=pid;
- setTimeout(()=>{if(id!==pid)return;const mv=game.move(pick);window.ChessSound&&ChessSound.move(mv);lastMv=mv;hist.push({san:mv.san,mine:false});busy=false;renderMoves();draw();
+ setTimeout(()=>{if(id!==pid)return;const mv=game.move(pick);window.ChessSound&&ChessSound.move(mv,false);lastMv=mv;hist.push({san:mv.san,mine:false});busy=false;renderMoves();draw();
   const seen=f[pick]?` Tus rivales jugaron ${pick} acá ${f[pick]===1?"una vez":f[pick]+" veces"}.`:"";setNote(seen.trim());simStep()},450);
 }
 function bookEnd(){
@@ -298,7 +299,7 @@ async function playCycle(){
  }else{
   const r=await SF.search(game.fen(),350,+store.settings.opp);if(id!==pid)return;
   const mv=game.move({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]||"q"});
-  if(mv){window.ChessSound&&ChessSound.move(mv);lastMv=mv;hist.push({san:mv.san,mine:false})}
+  if(mv){window.ChessSound&&ChessSound.move(mv,false);lastMv=mv;hist.push({san:mv.san,mine:false})}
   renderMoves();draw();busy=false;playCycle();
  }
 }
@@ -306,7 +307,7 @@ async function playUser(from,to,promo){
  const st=playSt,id=pid;const before=game.fen();
  const mv=game.move({from,to,promotion:promo});if(!mv){draw();return}
  window.ChessJourney?.moved();
- window.ChessSound&&ChessSound.move(mv);lastMv=mv;arrowsList=[];busy=true;const h={san:mv.san,mine:true,g:"wait"};hist.push(h);renderMoves();draw();
+ window.ChessSound&&ChessSound.move(mv,true);lastMv=mv;arrowsList=[];busy=true;const h={san:mv.san,mine:true,g:"wait"};hist.push(h);renderMoves();draw();
  const r=await SF.search(game.fen(),700,20);if(id!==pid)return;
  const after=-r.ev;let loss=(st.ev??after)-after;
  // Stockfish 10 puntúa mejor al que mueve. Antes de marcar un error se mide también la posición después de la mejor jugada.

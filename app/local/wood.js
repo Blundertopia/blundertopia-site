@@ -2,7 +2,7 @@
  let ctx,output
  const buffers=new Map()
  // Volumen, silencio y tipo de sonido se eligen en Ajustes. Este es el de madera; los otros los hace sound.js.
- const sonido=()=>({vol:.8,mute:false,set:'wood',...window.ChessJourney?.ajustes.get('sonido')})
+ const sonido=()=>({vol:.8,mute:false,set:'clasico',...window.ChessJourney?.ajustes.get('sonido')})
  function init(){
   if(sonido().mute||!window.AudioContext)return
   if(!ctx){
@@ -43,7 +43,8 @@
   buffers.set(name,buf)
   return buf
  }
- window.moveSound=(move,dropped=false)=>{
+ // yo: el color de quien juega acá. Un jaque suena distinto si lo damos o si lo recibimos.
+ window.moveSound=(move,dropped=false,yo)=>{
   if(move.from&&!dropped&&document.documentElement.dataset.desliza!=='no'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    requestAnimationFrame(()=>{
     const from=document.querySelector('[data-s="'+move.from+'"]'),to=document.querySelector('[data-s="'+move.to+'"]')
@@ -56,7 +57,7 @@
   }
   const {mute,vol,set}=sonido()
   if(mute||!vol)return
-  if(set!=='wood')return window.ChessSound?.move(move)
+  if(set!=='wood')return window.ChessSound?.move(move,yo)
   try{
    init();if(!ctx)return
    output.gain.value=vol/.8
@@ -87,7 +88,7 @@
    if(san.includes('#')){
     play(cue,.115,1,784)
     play(cue+.115,.11,1,523)
-   }else if(san.includes('+'))play(cue,.105,1,1175)
+   }else if(san.includes('+'))play(cue,.105,1,yo&&move.color&&move.color!==yo ? 784 : 1175)
    })
   }catch{}
  }

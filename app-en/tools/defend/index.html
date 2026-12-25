@@ -130,8 +130,8 @@ a{color:var(--cj-acc)}a:hover{color:var(--cj-ink)}
 .sq.pre::before{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(80,140,255,.42)}
 </style>
 <script src="chess.js?v=25316928fc"></script>
-<script src="/sound.js?v=81580a76b1" data-tool="defend-trainer"></script>
-<script src="/board.js?v=53954f14a2"></script>
+<script src="/sound.js?v=d7cf525dcf" data-tool="defend-trainer"></script>
+<script src="/board.js?v=265ccc132c"></script>
 <style id="cj-theme">
 /* Blundertopia design system, style A "Sala de análisis".
    Source of truth: shared/theme.css. shared/restyle.py inlines it into every tool
@@ -494,7 +494,7 @@ function play(u, who) {
   const before = C.fen();
   const mv = C.move(ucimv(u));
   if (!mv) return null;
-  if (!G.mute) window.ChessSound&&ChessSound.move(mv); G.mute = false;
+  if (!G.mute) window.ChessSound&&ChessSound.move(mv, G.user); G.mute = false;
   const h = { fen: before, after: C.fen(), san: mv.san, uci: u, side: mv.color, who, grade: who === 'opp' ? 'opp' : 'wait', no: +before.split(' ')[5], cap: mv.captured || null };
   G.hist.push(h); G.ply++;
   G.last = { from: mv.from, to: mv.to };
@@ -505,7 +505,7 @@ async function userMove(from, to, promo, queued) {
   if (G && G.analysing && !G.over && !G.pending && !G.qmove && C.turn() === G.user) {
     const test = new Chess(C.fen()); const mv = test.move({ from, to, promotion: promo }); if (!mv) return;
     G.qmove = { from, to, promo, at: now() }; viewC = test; sel = null; arrows = [];
-    window.ChessSound && ChessSound.move(mv); render(); return;
+    window.ChessSound && ChessSound.move(mv, G.user); render(); return;
   }
   if (!G || G.over || G.busy || C.turn() !== G.user || G.pending) return;
   const id = G.id, before = C.fen(), think = ((queued && G.thinkAt ? G.thinkAt : now()) - (G.turnAt || now())) / 1000;
@@ -808,6 +808,7 @@ function renderReview(rec) {
 var HIST = CB.history($('board'), {
   line: () => G && C ? { start: G.p.pre ? new Chess().fen() : G.fen0, sans: (G.p.pre ? G.p.pre.split(' ') : []).concat(G.hist.map(h => h.san)) } : null,
   show: (fen, last) => { histC = fen ? new Chess(fen) : null; histLast = last; drawBoard(); },
+  yo: () => G && G.user,
   after: $('board').closest('.boardrow') || $('board').parentElement
 });
 CB.input($('board'), {

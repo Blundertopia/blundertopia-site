@@ -134,7 +134,7 @@ const exPuede = a => !X1.ok || X1.den || X1.ok.has(a.t);
 function exPaso(a) {
   const x = X1,
     m = jugar(x.c, a.u);
-  sonar(m);
+  sonar(m, x.lado);
   x.s.push(m.san);
   x.u.push(a.u);
   x.i = a.t;

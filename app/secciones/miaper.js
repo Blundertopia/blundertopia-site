@@ -179,7 +179,7 @@ function miPaso(v) {
 }
 function miVa(u) {
   if (O.c[O.k] !== u) O.c = [...O.c.slice(0, O.k), u];
-  sonar(jugar(new Chess(O.fen), u));
+  sonar(jugar(new Chess(O.fen), u), O.lado);
   O.k++;
   O.todas = 0;
   miA();
@@ -344,7 +344,7 @@ function miJuega(u) {
   movi();
   const c = new Chess(senda(Q.us).fens.at(-1)),
     m = jugar(c, u);
-  sonar(m);
+  sonar(m, O.lado);
   if (u === x.u) return miBien(x, Q.err ? 2 : Q.pista ? 1 : 0);
   const j = x.jugadas.find(a => a.u === u),
     i = B?.K.get(x.key),
@@ -404,7 +404,7 @@ function miRival() {
   apT = setTimeout(
     () => {
       if (O.m !== Q) return;
-      sonar(jugar(new Chess(c.fens.at(-1)), a.u));
+      sonar(jugar(new Chess(c.fens.at(-1)), a.u), O.lado);
       Q.us = [...Q.us, a.u];
       if (VISTA === 'aperturas') miQ();
     },
@@ -441,7 +441,7 @@ ACC.midice = () => {
   clearTimeout(apT);
   O.m.fen = null;
   O.m.err = 0;
-  sonar(jugar(new Chess(senda(O.m.us).fens.at(-1)), x.u));
+  sonar(jugar(new Chess(senda(O.m.us).fens.at(-1)), x.u), O.lado);
   O.m.ay++;
   miBien(x, 2);
 };

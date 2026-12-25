@@ -15,11 +15,12 @@
  *                      The message is shown at once over the board, so a click never feels lost.
  *   isSel(square)      true if that square is currently selected. Default: the square has class "sel".
  *
- * CB.history(boardEl, {line, show, keys, after})
+ * CB.history(boardEl, {line, show, keys, after, yo})
  *   Step back through the moves that led to the position: Left / Right arrow keys, Home / End, and on-screen
  *   buttons (for touch). line() returns (or resolves to) {start: fen, sans: [...]}: the moves from `start` up to
  *   the live position, or null. show(fen, last) draws that position (fen null = back to the live position).
  *   While an earlier position is shown the board takes no moves: a tap returns to the live position.
+ *   yo() returns the user's colour ('w' or 'b'), so a check sounds as given or received.
  *   keys(cmd) (optional; cmd is back|fwd|first|live) returns false when the tool wants that key for something else now.
  *   after (optional) is the element the button bar goes after (default: the board's parent).
  *
@@ -297,7 +298,7 @@
       i = Math.max(0, i);
       const prev = H.idx === null ? n : H.idx; H.idx = i;
       o.show(H.fens[i], H.lasts[i]); label();
-      if (window.ChessSound && i !== prev) { try { const san = i > prev ? H.sans[i - 1] : H.sans[prev - 1]; if (san) window.ChessSound.move(san); } catch (_) { } }
+      if (window.ChessSound && i !== prev) { try { const k = i > prev ? i : prev, san = H.sans[k - 1]; if (san) window.ChessSound.move({ san, color: H.fens[k - 1].split(' ')[1] }, o.yo ? o.yo() : undefined); } catch (_) { } }
     }
     // key presses that arrive while the moves are still loading are queued, never dropped
     H.q = [];

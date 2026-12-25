@@ -225,9 +225,9 @@ body.inflow header h1{font-size:clamp(26px,3.4vw,36px)}
 <script src="chess.js?v=25316928fc"></script>
 <script src="/local/explain.js?v=34e4c09439"></script><script src="sugerencia.js?v=7115c09bd3"></script><script src="practice.js?v=47c4057793"></script>
 <link rel="stylesheet" href="practice.css?v=af663b7e1a">
-<script src="/sound.js?v=8a898752bf" data-tool="review-coach"></script>
+<script src="/sound.js?v=ebf152d29a" data-tool="review-coach"></script>
 <script src="/local/aperturas.js?v=da5ccbe8a3"></script><script src="/local/medidas.js?v=f992d1b3dc"></script><script src="/secciones/formato.js?v=6f7104b4d0"></script><script src="archivo.js?v=55ade780db"></script><script src="vista.js?v=cc121b0039"></script>
-<script src="/board.js?v=6d31ff9d00"></script>
+<script src="/board.js?v=488bce4145"></script>
 <script src="/local/motor.js?v=7836913acb"></script>
 <script src="/local/accuracy.js?v=5b8e817d75"></script>
 <style id="cj-theme">
@@ -1005,7 +1005,7 @@ function moveBadge(i) { return { sq: cur.g.u[i].slice(2, 4), cls: cur.st.mv[i]?.
 function bestBadge(i) { const b = cur.g.pos[i].b; return b ? { sq: b.slice(2, 4), cls: 'best' } : null; }
 function showPly(ply, extra = {}) {
   const g = cur.g; const prevPly = cur.ply; cur.ply = ply; lineView = null; $('lineTxt').textContent = '';
-  if (ply === prevPly + 1 && g.s[ply - 1]) window.ChessSound&&ChessSound.move(g.s[ply - 1]);
+  if (ply === prevPly + 1 && g.s[ply - 1]) window.ChessSound&&ChessSound.move(g.s[ply - 1], (ply % 2 ? 'w' : 'b') === g.me);
   B.fen = fenAt(g, ply); B.last = ply > 0 ? [g.u[ply - 1].slice(0, 2), g.u[ply - 1].slice(2, 4)] : null;
   B.arrows = extra.arrows || []; B.live = !!extra.live || canExplore(); B.sel = null; B.onMove = extra.onMove || explore; B.hints = [];
   const ev = g.pos[ply]?.e; const s = g.me === 'w' ? 1 : -1;
@@ -1110,7 +1110,7 @@ function stepLine(d) {
   const k0 = L.k;
   if (d === -1 && L.k === 0) { const p = L.startPly; endLine(); cur.ply = p; browse(-1); return; }
   if (d === 'first') L.k = 0; else if (d === 'last') L.k = L.fens.length - 1; else L.k = Math.max(0, Math.min(L.fens.length - 1, L.k + d));
-  if ((d === 0 || L.k === k0 + 1) && L.k > 0) window.ChessSound&&ChessSound.move(L.san[L.k - 1]);
+  if ((d === 0 || L.k === k0 + 1) && L.k > 0) window.ChessSound&&ChessSound.move(L.san[L.k - 1], L.fens[L.k - 1].split(' ')[1] === cur.g.me);
   B.fen = L.fens[L.k]; B.last = L.last[L.k]; B.arrows = []; B.sel = null; B.live = canExplore(); B.onMove = explore; drawBoard(); evalBar(null);
   $('stxt').textContent = L.label; $('evtxt').textContent = ''; $('lineTxt').textContent = '';
   renderMotor();
@@ -1383,7 +1383,7 @@ async function tryMove(u) {
   // Se puede probar todas las veces que haga falta: después de un intento fallido vuelve la posición.
   const back = () => setTimeout(() => { if (here() && cur.tries.at(-1) === t) { cur.hold = false; render(); } }, 1200);
   const t = { san, ok: false, wait: true, note: '' }; cur.tries = [...(cur.tries || []), t]; cur.hold = true;
-  const c = new Chess(fen); const tm = c.move(ucimv(u)); window.ChessSound&&ChessSound.move(tm);
+  const c = new Chess(fen); const tm = c.move(ucimv(u)); window.ChessSound&&ChessSound.move(tm, true);
   if (u === g.u[i]) { t.wait = false; t.note = 'Es la que jugaste.'; window.ChessSound&&ChessSound.play('wrong'); render(); show(); snap(); back(); return; }
   render(); show();
   const known = (p.m || []).find(x => x.u === u);

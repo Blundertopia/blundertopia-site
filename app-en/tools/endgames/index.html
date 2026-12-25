@@ -81,8 +81,8 @@ button:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style>
 <script src="chess.js?v=25316928fc"></script>
-<script src="/sound.js?v=81580a76b1" data-tool="endgame-trainer"></script>
-<script src="/board.js?v=53954f14a2"></script>
+<script src="/sound.js?v=d7cf525dcf" data-tool="endgame-trainer"></script>
+<script src="/board.js?v=265ccc132c"></script>
 <style id="cj-theme">
 /* Blundertopia design system, style A "Sala de análisis".
    Source of truth: shared/theme.css. shared/restyle.py inlines it into every tool
@@ -642,7 +642,7 @@ let sndG = null, sndN = 0, sndOver = null, sndBad = null;
 function sndSync() {
   if (!window.ChessSound || !G || !G.hist) return;
   if (G !== sndG) { sndG = G; sndN = G.hist.length; sndOver = G.over; sndBad = null; return; }
-  if (G.hist.length > sndN) ChessSound.move(G.hist[G.hist.length - 1].san);
+  if (G.hist.length > sndN) ChessSound.move(G.hist[G.hist.length - 1].san, G.hist[G.hist.length - 1].side === G.user);
   sndN = G.hist.length;
   const lastH = G.hist[G.hist.length - 1];
   if (G.over && G.over !== sndOver) { const o = G.over; setTimeout(() => o.soft ? ChessSound.play('wrong') : ChessSound.end(o.ok ? 'win' : 'loss'), 220); }
@@ -748,6 +748,7 @@ const saveSet = () => store.set('set', st);
 
 // ---------- events ----------
 var EGH = CB.history($('board'), {
+  yo: () => G && G.user,
   line: async () => {
     if (!G || G.kind !== 'eng' || !G.link) return null;
     const L = await CB.gameLine(G.link, G.start); if (!L) return null;
