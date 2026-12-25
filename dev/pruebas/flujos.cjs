@@ -539,6 +539,8 @@ const FLUJOS = {
   // Ajustes, idioma, exportar e importar en otro navegador.
   async ajustes(p, r) {
     await p.goto(S + '/profile/');
+    // El perfil crece mientras carga las partidas: un clic dado en ese momento cae en otro lado. Se espera a que quede quieto.
+    await hasta(p, async () => { const a = await p.evaluate(() => document.body.scrollHeight); await p.waitForTimeout(300); return a === (await p.evaluate(() => document.body.scrollHeight)); }, 'el perfil no termina de cargar');
     await p.locator('[data-tabl=nogal]').click();
     await hasta(p, () => p.evaluate(() => document.documentElement.dataset.tabl === 'nogal'), 'no cambia el tablero');
     await p.locator('#abre').click();
