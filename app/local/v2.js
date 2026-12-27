@@ -39,7 +39,8 @@ window.journeyMenu = true;
  nav>a[aria-current]{color:#e6dfd0}
  #raya{position:absolute;left:0;bottom:-1px;width:100px;height:2px;background:#e6be72;transform-origin:0 0;transform:scaleX(0);transition:transform .42s cubic-bezier(.22,.8,.24,1)}
  nav>a.marca{display:flex;align-items:center;gap:10px;font:510 26px/1 News,serif;letter-spacing:-.8px;color:#e6dfd0;padding-left:0;margin-right:22px;border:0}
- .marca svg{width:32px;height:32px;stroke-width:1.45;color:#e6be72;margin-top:-5px}
+ .marca>svg{width:32px;height:32px;stroke-width:1.45;color:#e6be72;margin-top:-5px}
+ #peg{flex:none;width:36px;height:36px;margin-top:-7px}
  .marca em{font-weight:420;color:#e6be72}
  nav>a[data-k=perfil]{order:1;padding:0;margin:0 2px;border:0;width:42px;height:42px;display:grid;place-items:center}
  nav>a[data-k=perfil] svg{display:block;width:34px;height:34px;padding:6px;border-radius:50%;border:1.5px solid #4a544b;stroke-width:1.8;transition:background .25s,color .25s,border-color .25s}
@@ -115,7 +116,8 @@ window.journeyMenu = true;
  @media(max-width:760px){
   nav{height:54px;padding:0 8px 0 16px;gap:0}
   nav>a.marca{font-size:23px;gap:8px;margin:0;white-space:nowrap}
-  .marca svg{width:27px;height:27px}
+  .marca>svg{width:27px;height:27px}
+  #peg{width:31px;height:31px}
   #reporta,#raya{display:none}
   #entra,:host(:not([data-en=portada])) #entra{min-height:44px;margin:0 0 0 auto}
   :host(:not([data-en=portada])) #entra{padding:0 8px;font-size:15px}
@@ -141,13 +143,15 @@ window.journeyMenu = true;
   :host([data-en=herramienta]) #volver{display:flex;align-items:center;gap:6px;margin:0 auto 0 -8px;padding:0 10px 0 0;min-height:44px;border:0;color:#e6dfd0}
  }
  @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .16s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}
- </style><nav aria-label="Secciones"><a id="volver" href="/">${icon('M15 5l-7 7 7 7')}<span></span></a><a class="marca" href="/">${icon('M8.2 16c0-2.8 4.4-3.2 4.8-6l-4.4 2.4-3.2-2 5.2-5.6.4-2.4 2.4 2.4c4.4.4 6 5.2 4.8 11.2ZM10.8 7.6h.1M6.6 18.8h10.8M4.6 21.6h14.8')}<span>${window.journeySitio.nombre.replace(/ (\S+)$/, ' <em>$1</em>')}</span></a><a id="entra" href="/profile/" hidden><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6Z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6l8-6.2Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48Z"/></svg><span class="por">Iniciar sesión con Google</span><span class="ap">Iniciar sesión</span><span class="cel">Ingresar</span></a>${NAV.map(([k, n, u]) => `<a data-k="${k}" href="${u}" aria-label="${n}">${icon(CEL[k][1])}<span>${n}</span><small>${CEL[k][0]}</small></a>`).join('')}<i id="raya"></i><button class="otra" data-idioma="${OTRO[0]}" lang="${OTRO[0]}">${OTRO[1]}</button><button id="reporta" title="Informar un problema o sugerir un cambio">Reportar</button><button id="guia" aria-label="Guía de esta página" title="Guía de esta página">?</button><button id="abre" aria-expanded="false" aria-label="Ajustes">${icon('M4 7h9m5 0h2M4 17h2m5 0h9M18 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z')}<span>Ajustes</span></button><div id="aj" hidden></div></nav>
+ </style><nav aria-label="Secciones"><a id="volver" href="/">${icon('M15 5l-7 7 7 7')}<span></span></a><a class="marca" href="/">${window.journeyPegasus ? '<i id="peg"></i>' : icon(CEL.jugar[1])}<span>${window.journeySitio.nombre.replace(/ (\S+)$/, ' <em>$1</em>')}</span></a><a id="entra" href="/profile/" hidden><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5Z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6Z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6l8-6.2Z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48Z"/></svg><span class="por">Iniciar sesión con Google</span><span class="ap">Iniciar sesión</span><span class="cel">Ingresar</span></a>${NAV.map(([k, n, u]) => `<a data-k="${k}" href="${u}" aria-label="${n}">${icon(CEL[k][1])}<span>${n}</span><small>${CEL[k][0]}</small></a>`).join('')}<i id="raya"></i><button class="otra" data-idioma="${OTRO[0]}" lang="${OTRO[0]}">${OTRO[1]}</button><button id="reporta" title="Informar un problema o sugerir un cambio">Reportar</button><button id="guia" aria-label="Guía de esta página" title="Guía de esta página">?</button><button id="abre" aria-expanded="false" aria-label="Ajustes">${icon('M4 7h9m5 0h2M4 17h2m5 0h9M18 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM11 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z')}<span>Ajustes</span></button><div id="aj" hidden></div></nav>
  <dialog aria-label="Todas las herramientas">${window.journeyTools.map(([g, L]) => `<h3>${g}</h3>` + L.map(([n, u, h, d]) => `<a href="${u}">${icon(d)}${n}<span>${h}</span></a>`).join('')).join('')}</dialog><dialog id="rep" aria-label="Reportar"></dialog>`;
   const $ = s => root.querySelector(s),
     panel = $('#aj'),
     abre = $('#abre'),
     dialog = $('dialog');
   document.body.prepend(host);
+  // Pegasus (pegasus.js) vive en el logo.
+  window.journeyPegasus?.casa($('#peg'));
 
   // El pie, igual en todas las páginas. Con poco contenido queda abajo de la pantalla. Mientras se juega o se resuelve no aparece:
   // en las herramientas, cuando el tablero está a la vista; en Maia y en la sesión, por local/tokens.css.
@@ -258,7 +262,7 @@ window.journeyMenu = true;
   function pintar() {
     const si = k => (aj.get(k) === false ? 'No' : 'Sí'),
       s = son();
-    panel.innerHTML = `<div class="lengua" role="group" aria-label="Idioma"><p class="${window.ChessJourney.idioma}"><i></i>${LENGUAS.map(([k, n]) => `<button lang="${k}" data-idioma="${k}" aria-pressed="${k === window.ChessJourney.idioma}">${n}</button>`).join('')}</p></div><button data-si="coord"><span>Coordenadas</span><b>${si('coord')}</b></button><button data-si="desliza"><span>Animación de piezas</span><b>${si('desliza')}</b></button>
+    panel.innerHTML = `<div class="lengua" role="group" aria-label="Idioma"><p class="${window.ChessJourney.idioma}"><i></i>${LENGUAS.map(([k, n]) => `<button lang="${k}" data-idioma="${k}" aria-pressed="${k === window.ChessJourney.idioma}">${n}</button>`).join('')}</p></div><button data-si="coord"><span>Coordenadas</span><b>${si('coord')}</b></button><button data-si="desliza"><span>Animación de piezas</span><b>${si('desliza')}</b></button>${window.journeyPegasus ? `<button data-si="pegasus"><span>Pegasus, la mascota</span><b>${si('pegasus')}</b></button>` : ''}
  ${s ? `<div class="son"><small>Sonido</small><input type="range" min="0" max="100" step="5" value="${s.muted ? 0 : Math.round(s.volume * 100)}" aria-label="Volumen"><p>${s.sets.map((k, i) => `<button data-son="${k}" aria-pressed="${k === s.set}">${s.setNames[i]}</button>`).join('')}</p></div>` : ''}
  ${host.dataset.sesion === 'no' ? '<a href="/profile/">Perfil</a>' : ''}<a href="/profile/#tablero">Tablero</a><a href="/tools/tilt-guard/">Pausa mental</a><a href="/creditos/">Créditos y licencias</a>${window.ChessJourney.web ? '<a href="/privacy/">Privacidad</a><a href="/terms/">Términos de uso</a>' : ''}<button data-todas><span>Todas las herramientas</span><small>K</small></button><button data-reporta>Reportar</button>`;
   }
@@ -282,7 +286,7 @@ window.journeyMenu = true;
     if (!b) return;
     const d = b.dataset;
     if (d.idioma) return hablar(d.idioma);
-    if (d.si) aj.set(d.si, aj.get(d.si) === false);
+    if (d.si) aj.set(d.si, aj.get(d.si) === false), d.si === 'pegasus' && window.journeyPegasus.volver();
     else if (d.son) {
       son().set = d.son;
       if (son().muted) son().muted = false;

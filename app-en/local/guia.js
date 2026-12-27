@@ -125,6 +125,9 @@ window.journeyGuia = (() => {
  #luz{position:absolute;box-shadow:0 0 0 200vmax #0a0d0bc4;outline:1.5px solid #e6be72;pointer-events:none}
  #nota{position:absolute;outline:0;width:min(352px,calc(100vw - 32px));background:#29302a;padding:18px 18px 8px;box-shadow:0 10px 30px #0008}
  p{margin:0 0 8px;text-wrap:pretty}
+ .peg{float:left;width:42px;height:42px;margin:2px 14px 4px 0}
+ #linea .peg{float:none;flex:none;width:30px;height:30px;margin:0 -6px 0 0}
+ .peg[hidden]{display:none}
  div>div{display:flex;align-items:center;gap:16px;white-space:nowrap}
  small{color:#aaaa9e;font-size:14px;margin-right:auto;font-variant-numeric:tabular-nums}
  button{font:500 16px DM,system-ui;color:#aaaa9e;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
@@ -146,7 +149,7 @@ window.journeyGuia = (() => {
   .anda #luz{transition:left .32s,top .32s,width .32s,height .32s;transition-timing-function:cubic-bezier(.22,.8,.24,1)}
   .anda p{animation:ve .32s ease-out}
  }
- </style><dialog aria-label="Guide to this page"><div id="luz"></div><div id="nota" tabindex="-1"><p aria-live="polite"></p><div><small></small><button id="deja">Close</button><button id="sigue"></button></div></div></dialog><div id="linea" role="status" hidden><p></p><button id="toda">View guide</button><button id="quita" aria-label="Close">✕</button></div>`;
+ </style><dialog aria-label="Guide to this page"><div id="luz"></div><div id="nota" tabindex="-1"><i class="peg"></i><p aria-live="polite"></p><div><small></small><button id="deja">Close</button><button id="sigue"></button></div></div></dialog><div id="linea" role="status" hidden><i class="peg"></i><p></p><button id="toda">View guide</button><button id="quita" aria-label="Close">✕</button></div>`;
   // La línea va en la página, justo debajo de la barra; la guía completa se abre encima de todo.
   const barra = document.getElementById('v2navigation');
   barra ? barra.after(host) : document.body.prepend(host);
@@ -157,6 +160,7 @@ window.journeyGuia = (() => {
     i = 0,
     alto = 0; // dónde estaba la página, para dejarla igual al cerrar
 
+  // Pegasus (pegasus.js), el caballo del logo, salta a la línea y a la guía, y vuelve al cerrarlas.
   function ubicar() {
     if (!dialog.open) return;
     const e = busca(L[i][0]);
@@ -192,6 +196,7 @@ window.journeyGuia = (() => {
     if (r.top < 0 || r.bottom > innerHeight) e.scrollIntoView({ block: r.height > innerHeight * 0.6 ? 'start' : 'center', behavior: 'instant' });
     ubicar();
     $('#nota').focus({ preventScroll: true });
+    window.journeyPegasus?.animo('talk');
   }
   const vistas = () => aj.get('guias') || [];
   function anotar(k) {
@@ -209,6 +214,7 @@ window.journeyGuia = (() => {
     dialog.className = '';
     dialog.showModal();
     paso();
+    $('#nota .peg').hidden = !window.journeyPegasus?.ir($('#nota .peg'), { capa: dialog });
     requestAnimationFrame(() => (dialog.className = 'anda'));
   }
   $('#sigue').onclick = () => (i < L.length - 1 ? (i++, paso()) : dialog.close());
@@ -221,6 +227,7 @@ window.journeyGuia = (() => {
     const s = PASOS[k][0][0];
     $('#linea p').textContent = PASOS[k][0][1];
     linea.hidden = false;
+    $('#linea .peg').hidden = !window.journeyPegasus?.ir($('#linea .peg'));
     // Si lo que explica deja de estar a la vista (empezó la partida, cambió la pantalla), se va sola.
     const t = setInterval(() => {
       if (linea.hidden || !busca(s)) (linea.hidden = true), clearInterval(t);
@@ -232,7 +239,10 @@ window.journeyGuia = (() => {
     e.stopPropagation();
     if (e.key === 'ArrowRight' || (e.key === 'Enter' && !e.composedPath()[0].matches('button'))) $('#sigue').click();
   };
-  dialog.onclose = () => scrollTo({ top: alto, behavior: 'instant' });
+  dialog.onclose = () => {
+    scrollTo({ top: alto, behavior: 'instant' });
+    window.journeyPegasus?.volver();
+  };
   addEventListener('resize', ubicar);
   addEventListener('scroll', ubicar, { passive: true });
 

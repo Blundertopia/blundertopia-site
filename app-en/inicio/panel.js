@@ -71,6 +71,8 @@ const inicioPanel = (() => {
       { n, hoy } = diasSeguidos();
     $('#racha').hidden = !n;
     $('#racha').innerHTML = `<b>Streak: ${plural(n, 'day', 'days')}</b><span class="mut">${hoy ? 'Days in a row with moves played.' : 'No moves yet today.'}</span>`;
+    // Una vez por día, Pegasus salta del logo a la racha y vuelve.
+    if (n && hoy) setTimeout(() => window.journeyPegasus?.junto($('#racha'), { animo: 'happy', emo: '★', ms: 3600, una: 'racha', suave: true }), 900);
     if (!G.length) vacias();
     else $('#ultimas').innerHTML = `<div class="fila cab"><h2>Latest games</h2><a class="lk" href="/secciones/#partidas">See all ${miles(G.length)}</a></div><div>${G.slice(0, 5)
       .map(g => filaP(g, 1))

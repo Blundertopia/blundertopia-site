@@ -519,6 +519,9 @@ const FLUJOS = {
       assert.equal(await nota.isVisible(), false, 'la guía se abre sola en ' + u);
       const l = await linea.boundingBox();
       assert.ok(l.x >= 0 && l.x + l.width <= v.width + 1 && l.y + l.height <= v.height + 1 && l.height < 130, 'la línea de la guía no entra en ' + u);
+      // Pegasus salta del logo a la línea, después a la guía, y al cerrarla vuelve al logo.
+      const pegasus = (donde, falla) => p.locator(donde + ' svg').waitFor({ state: 'attached', timeout: 4000 }).catch(() => { throw Error(falla + ' en ' + u); });
+      await pegasus('#linea .peg', 'Pegasus no llega a la línea de la guía');
       if (u === '/') {
         await p.locator('#quita').click();
         await linea.waitFor({ state: 'hidden' });
@@ -526,6 +529,7 @@ const FLUJOS = {
       } else await p.locator('#toda').click();
       await nota.waitFor({ state: 'visible' });
       assert.equal(await linea.isVisible(), false, 'queda la línea con la guía abierta en ' + u);
+      await pegasus('#nota .peg', 'Pegasus no llega a la guía');
       for (let i = 0; i < 6 && (await nota.isVisible()); i++) {
         await p.waitForTimeout(450);
         const b = await nota.boundingBox();
@@ -533,6 +537,7 @@ const FLUJOS = {
         await p.locator('#sigue').click();
       }
       assert.ok(!(await nota.isVisible()), 'la guía no se cierra en ' + u);
+      await pegasus('.marca #peg', 'Pegasus no vuelve al logo');
       await p.revisar('la página ' + u);
     }
   },

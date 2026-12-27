@@ -35,10 +35,12 @@ function partidas() {
   };
 }
 // Los pasos del análisis de ejemplo.
-ACC.ejPaso = i => {
+ACC.ejPaso = (i, b) => {
   const [, idea, , ult, fen] = journeyEjemplo.PASOS[i];
   T.ver({ fen, ...(+i === 3 ? { flechas: [[ult, 'var(--fmal)']] } : { ult }) });
   $('#ejIdea').innerHTML = idea;
+  // Pegasus acompaña cada paso cuando lo elegís vos: se asusta con el error y asiente con la regla.
+  if (b) window.journeyPegasus?.junto($('#ejIdea'), { animo: ['oops', 'think', 'talk', 'happy'][i], emo: ['!', '', '', '✓'][i] });
   document.querySelectorAll('[data-k=ejPaso]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(i)));
 };
 function pintaL() {
@@ -54,13 +56,16 @@ function pintaL() {
         ? ''
         : '<p class="mut">No hay partidas con esos filtros.</p>');
 }
-const aviso = t => {
+// Pegasus (local/pegasus.js) se para al lado del aviso: animo es su expresión y signo, lo que muestra en su burbujita.
+const aviso = (t, animo = 'talk', signo = '') => {
   const p = $('#pg');
-  if (p) p.innerHTML = `<p class="not" style="min-height:0;margin-top:16px" role="status">${X(t)}</p>`;
+  if (!p) return;
+  p.innerHTML = t && `<p class="not" style="min-height:0;margin-top:16px" role="status">${X(t)}</p>`;
+  window.journeyPegasus?.junto(p.firstChild, { animo, emo: signo, ms: animo === 'think' ? 0 : 5000 });
 };
 ACC.nuevas = async (_, b) => {
   b.disabled = true;
-  aviso('Buscando en Lichess y Chess.com…');
+  aviso('Buscando en Lichess y Chess.com…', 'think', '…');
   let r;
   try {
     r = await journeySync.sync({ force: true });
@@ -73,7 +78,7 @@ ACC.nuevas = async (_, b) => {
     r = { added: 0, failed: ['Lichess', 'Chess.com'] };
   }
   const mal = r.failed?.length ? ' No se pudo consultar ' + r.failed.join(' ni ') + '.' : '';
-  aviso(r.sinCuentas ? 'Conectá una cuenta de Lichess o Chess.com en Perfil para importar partidas.' : r.skipped ? 'Las partidas nuevas se buscan desde la computadora.' : (r.added ? (r.added === 1 ? 'Se importó 1 partida nueva.' : `Se importaron ${r.added} partidas nuevas.`) + ' Seleccioná una para analizarla.' : mal ? '' : 'No hay partidas nuevas.') + mal);
+  aviso(r.sinCuentas ? 'Conectá una cuenta de Lichess o Chess.com en Perfil para importar partidas.' : r.skipped ? 'Las partidas nuevas se buscan desde la computadora.' : (r.added ? (r.added === 1 ? 'Se importó 1 partida nueva.' : `Se importaron ${r.added} partidas nuevas.`) + ' Seleccioná una para analizarla.' : mal ? '' : 'No hay partidas nuevas.') + mal, mal ? 'oops' : r.added ? 'happy' : 'talk', mal ? '!' : r.added ? '✓' : '');
   if (b.isConnected) b.disabled = false;
 };
 // El PGN se lee y se analiza en la herramienta de análisis.
