@@ -70,6 +70,7 @@ window.journeyPegasus = (() => {
   const S = { mood: 'idle', hop: null, landT: -1e9, burstT: -1e9, shakeT: -1e9, nodT: -1e9, popT: -1e9, talkT1: -1e9, emo: null, hasta: 0, last: 0, anda: false };
   let casa = null,
     lugar = null,
+    donde = null, // dónde se lo vio por última vez fuera del logo: desde ahí salta de vuelta aunque su lugar ya se haya cerrado
     vigia = 0,
     vuelta = 0;
 
@@ -160,6 +161,7 @@ window.journeyPegasus = (() => {
     (h.hacia.isConnected ? h.hacia : casa)?.append(cuerpo);
     if (!h.hacia.isConnected) lugar = casa;
     if (lugar === casa) animo('idle');
+    else donde = caja(cuerpo);
   }
   function animo(m, g) {
     if (!POSES[m]) m = 'idle';
@@ -176,8 +178,14 @@ window.journeyPegasus = (() => {
     clearTimeout(vuelta);
     if (S.hop) llegar();
     if (lugar === hacia && cuerpo.parentNode === hacia) return;
+    const viejo = lugar, b = caja(hacia), t = performance.now();
+    let a = cuerpo.isConnected ? caja(cuerpo) : null;
+    // Su lugar se cerró (la guía, la línea): vuelve saltando desde donde estaba.
+    if (!a?.width && hacia === casa && donde) a = donde;
     lugar = hacia;
-    const a = cuerpo.isConnected ? caja(cuerpo) : null, b = caja(hacia), t = performance.now();
+    donde = null;
+    // El lugar que le hicieron al lado de un texto se cierra cuando se va.
+    if (viejo?.className === 'pegaqui' && viejo !== hacia) Object.assign(viejo.style, { transition: quieto() ? 'none' : 'width .3s, margin .3s', width: 0, marginRight: 0 });
     if (quieto() || !a?.width || !b.width || a.bottom < 0 || a.top > innerHeight) {
       hacia.append(cuerpo);
       S.popT = t;
@@ -195,15 +203,21 @@ window.journeyPegasus = (() => {
     clearInterval(vigia);
     if (casa && lugar !== casa) mover(casa);
   }
-  // o: { animo, emo, ms (vuelve solo), capa (dónde volar si hay algo abierto encima), suave (no interrumpe si está ocupado) }
+  // o: { animo, emo, ms (cuánto se queda; 4,5 s si no se dice), queda, capa (dónde volar si hay algo abierto encima), suave (no interrumpe si está ocupado) }
   function ir(hacia, o = {}) {
     if (!casa || !hacia || !activo() || (o.suave && lugar !== casa)) return false;
     mover(hacia, o.capa);
     animo(o.animo || 'talk', o.emo);
     // Si su lugar desaparece (cambió la pantalla), vuelve al logo.
     clearInterval(vigia);
-    vigia = setInterval(() => (lugar === casa ? clearInterval(vigia) : S.hop || (cuerpo.isConnected && hacia.getClientRects().length) || volver()), 400);
-    if (o.ms) vuelta = setTimeout(volver, o.ms);
+    vigia = setInterval(() => {
+      if (lugar === casa) return clearInterval(vigia);
+      if (S.hop) return;
+      if (cuerpo.isConnected && hacia.getClientRects().length) donde = caja(cuerpo);
+      else volver();
+    }, 250);
+    // Cuando termina, vuelve al logo. queda: se queda mientras su lugar siga abierto (la guía).
+    if (!o.queda) vuelta = setTimeout(volver, o.ms || 4500);
     return true;
   }
   // Le hace lugar al principio de un texto y va ahí. una: no más de una vez por día con esa clave.

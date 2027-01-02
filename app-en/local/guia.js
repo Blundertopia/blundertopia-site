@@ -214,7 +214,7 @@ window.journeyGuia = (() => {
     dialog.className = '';
     dialog.showModal();
     paso();
-    $('#nota .peg').hidden = !window.journeyPegasus?.ir($('#nota .peg'), { capa: dialog });
+    $('#nota .peg').hidden = !window.journeyPegasus?.ir($('#nota .peg'), { capa: dialog, queda: true });
     requestAnimationFrame(() => (dialog.className = 'anda'));
   }
   $('#sigue').onclick = () => (i < L.length - 1 ? (i++, paso()) : dialog.close());
@@ -227,7 +227,7 @@ window.journeyGuia = (() => {
     const s = PASOS[k][0][0];
     $('#linea p').textContent = PASOS[k][0][1];
     linea.hidden = false;
-    $('#linea .peg').hidden = !window.journeyPegasus?.ir($('#linea .peg'));
+    $('#linea .peg').hidden = !window.journeyPegasus?.ir($('#linea .peg'), { queda: true });
     // Si lo que explica deja de estar a la vista (empezó la partida, cambió la pantalla), se va sola.
     const t = setInterval(() => {
       if (linea.hidden || !busca(s)) (linea.hidden = true), clearInterval(t);

@@ -262,7 +262,7 @@ input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:v
 .cb-hover{box-shadow:inset 0 0 0 3px #6eb4a4cc!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
 </style>
-<link rel="stylesheet" href="/local/v2.css?v=d7c637b13b"><link rel="stylesheet" href="vista.css?v=1412286b4b"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=71a5a26437"></script><script defer src="/local/guia.js?v=b71d989cd0"></script><script defer src="/local/pegasus.js?v=bd8bf72995"></script><script defer src="/local/v2.js?v=39486e321f"></script></head>
+<link rel="stylesheet" href="/local/v2.css?v=d7c637b13b"><link rel="stylesheet" href="vista.css?v=1412286b4b"><script defer src="/local/ink.js?v=a32ca9f3f0"></script><script defer src="/local/directory.js?v=71a5a26437"></script><script defer src="/local/guia.js?v=e9260ee83a"></script><script defer src="/local/pegasus.js?v=0913e63e08"></script><script defer src="/local/v2.js?v=39486e321f"></script></head>
 <!--cj-restyled-->
 <body data-studio="review">
 <header class="band"><div class="in">
@@ -1363,9 +1363,8 @@ function bindPanel() {
   }
   if (cur.step === 'why') {
     const i = errPly(), g = cur.g, q = g.pos[i + 1] || {}, p = g.pos[i];
-    // Pegasus (local/pegasus.js) se para al lado de la explicación; se asusta la primera vez que se muestra cada error.
-    const visto = cur.pegasus === i; cur.pegasus = i;
-    window.journeyPegasus?.junto(document.querySelector('#panel .q'), { animo: visto ? 'idle' : 'oops', emo: visto ? '' : '!' });
+    // Pegasus (local/pegasus.js) salta al lado de la explicación la primera vez que se muestra cada error, y vuelve al logo.
+    if (cur.pegasus !== i) { cur.pegasus = i; window.journeyPegasus?.junto(document.querySelector('#panel .q'), { animo: 'oops', emo: '!' }); }
     on('lPun', () => playLine(i, [g.s[i], ...(q.pv || [])], 'Jugada de la partida'));
     on('lBest', () => playLine(i, p.pv || [], 'La mejor línea'));
     on('allR', () => { cur.allReasons = true; render(); });

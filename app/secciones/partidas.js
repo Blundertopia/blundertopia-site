@@ -61,7 +61,7 @@ const aviso = (t, animo = 'talk', signo = '') => {
   const p = $('#pg');
   if (!p) return;
   p.innerHTML = t && `<p class="not" style="min-height:0;margin-top:16px" role="status">${X(t)}</p>`;
-  window.journeyPegasus?.junto(p.firstChild, { animo, emo: signo, ms: animo === 'think' ? 0 : 5000 });
+  window.journeyPegasus?.junto(p.firstChild, { animo, emo: signo, queda: animo === 'think', ms: 5000 });
 };
 ACC.nuevas = async (_, b) => {
   b.disabled = true;
